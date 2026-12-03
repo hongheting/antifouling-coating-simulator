@@ -1032,8 +1032,8 @@
       <ul id="ov-ind-high"></ul>
     </div>
     <div class="card">
-      <h2>怎么用（一页流程）</h2>
-      <ol style="margin:8px 0 0 18px; font-size:.9rem; color:var(--text);">
+      <h2 id="ov-howto-h2">怎么用（一页流程）</h2>
+      <ol id="ov-howto-list" style="margin:8px 0 0 18px; font-size:.9rem; color:var(--text);">
         <li>打开<strong>轨 A</strong>：按路线芯片看 JF-602 / 自配丙烯酸 / 粉体表征 / UV-C·超声；性能空格为待测，劣势摘自课题 KB。</li>
         <li>打开<strong>轨 B</strong>：点选全球走廊或冷端桩，看相对污损压力（1–5）与策略提示。</li>
         <li>打开<strong>轨 C</strong>：按航线筛选短名单 — 排序是工况拟合，<em>不是</em>魔法最优分。</li>
@@ -1042,7 +1042,7 @@
         <li>打开<strong>行业动态</strong>：按周查看法规/企业/产品/技术动态（来自「防污行业周报」，公开资料，非性能数据）。</li>
         <li>任何数值旁看标签颜色：实测 / 待测 / 厂家标称 / 粗估观察 / 文献界 / 相对等级 …</li>
       </ol>
-      <details class="help">
+      <details class="help" id="ov-tag-legend">
         <summary>标签图例</summary>
         <div style="margin-top:8px;">
           <span class="tag tag-实测">实测</span>
@@ -1264,13 +1264,13 @@
       <p class="muted">数据来自 <code>data/lab-proxy-table.csv</code>（课题 KB + 笔记）。空性能格 = 尚无点。<strong>未编造</strong>拉拔/EIS/HPLC 实测数；劣势摘自 KB，标签诚实。</p>
       <div class="chip-row lab-chips" id="lab-base-chips" aria-label="基漆/路线筛选"></div>
       <div class="toolbar">
-        <label>筛选标签
+        <label><span data-i18n="lbl_lab_tag">筛选标签</span>
           <select id="lab-tag-filter">
             <option value="">全部标签</option>
-            <option>厂家标称</option>
-            <option>待测</option>
-            <option>粗估观察</option>
-            <option>方案非实测</option>
+            <option value="厂家标称">厂家标称</option>
+            <option value="待测">待测</option>
+            <option value="粗估观察">粗估观察</option>
+            <option value="方案非实测">方案非实测</option>
           </select>
         </label>
         <label><span data-i18n="lbl_search">搜索</span>
@@ -1338,7 +1338,7 @@
       <h2>轨 C · 推荐短名单（按航线）</h2>
       <p class="muted">同产品集四候选；排序 = 工况相对拟合 + 证据标签。<strong>无单一最优分。</strong></p>
       <div class="toolbar">
-        <label>航线剖面
+        <label><span data-i18n="lbl_rec_profile">航线剖面</span>
           <select id="rec-profile"></select>
         </label>
       </div>
@@ -1354,10 +1354,10 @@
       <p class="muted">来自 <code>data/literature-bounds.csv</code> + <code>literature-taxonomy.md</code>；作者/机构/概要/被引来自 OpenAlex（<code>data/literature-enrichment.csv</code>，2026-10-20 获取）；「重要度评估（主观）」为透明规则打分，悬停查看依据，<strong>非实测</strong>。全部 tag=<span class="tag tag-文献界">文献界</span> — <strong>≠</strong> 用户 JF-602 实测，≠ 航次污损率。</p>
       <div class="chip-row" id="lit-cat-chips" aria-label="技术分类"></div>
       <div class="toolbar">
-        <label>指标关键词
+        <label><span data-i18n="lbl_lit_metric">指标关键词</span>
           <input type="search" id="lit-search" placeholder="Cu / barnacle / UV / laser / hydrogel…" />
         </label>
-        <label>技术分类
+        <label><span data-i18n="lbl_tech_cat">技术分类</span>
           <select id="lit-cat-filter">
             <option value="">全部分类</option>
           </select>
@@ -1397,7 +1397,7 @@
       <p class="muted">厂家标称 / 公开资料 / 文献界。禁止与课题微宇宙「Hempel 对照」或 JF-602 实测混读。分类见 <code>commercial-taxonomy.md</code>。</p>
       <div class="chip-row" id="comm-cat-chips"></div>
       <div class="toolbar" style="margin-top:8px;">
-        <label>技术分类
+        <label><span data-i18n="lbl_tech_cat">技术分类</span>
           <select id="comm-cat-filter"><option value="">全部分类</option></select>
         </label>
       </div>
@@ -1417,10 +1417,10 @@
     <div id="tech-sub-brands" class="tech-sub" style="display:none;">
       <div class="card">
         <div class="toolbar">
-          <label>品牌
+          <label><span data-i18n="lbl_brand">品牌</span>
             <select id="brand-filter"><option value="">全部品牌</option></select>
           </label>
-          <label>搜索
+          <label><span data-i18n="lbl_search">搜索</span>
             <input type="search" id="brand-search" placeholder="产品线 / SPC / FRC…" />
           </label>
         </div>
@@ -1733,17 +1733,29 @@
       return '<span class="tag ' + c + '">' + escapeHtml(label) + '</span>';
     }).join('');
   }
+  function labelEn(l) {
+    if (l === '打开 DOI 原文') return 'Open DOI Source';
+    return String(l || '')
+      .replace(/（品牌级，含 X7）/g, ' (brand level, incl. X7)')
+      .replace(/（品牌级）/g, ' (brand level)')
+      .replace(/产品页/g, 'product page')
+      .replace(/系列页/g, 'series page')
+      .replace(/目录 PDF/g, 'catalog PDF');
+  }
   function linksHtml(links) {
+    const en = window.CUR_LANG === 'en';
     const ok = (links || []).filter(l => /^https?:\/\//i.test(l.url || ''));
     if (!ok.length) return '';
     return '<div class="ext-links">' + ok.map(l =>
       '<a class="ext-link" href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer" title="' +
-      escapeHtml((l.origin ? '来源：' + l.origin + ' · ' : '') + l.url) + '">↗ ' + escapeHtml(l.label || l.url) + '</a>'
+      escapeHtml((l.origin ? (en ? 'Source: ' : '来源：') + l.origin + ' · ' : '') + l.url) + '">↗ ' + escapeHtml(en ? labelEn(l.label || l.url) : (l.label || l.url)) + '</a>'
     ).join('') + '</div>';
   }
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
+  /* Bilingual field picker: in EN mode prefer the *_en companion field. */
+  function F(r, f) { return (window.CUR_LANG === 'en' && r && r[f + '_en']) ? r[f + '_en'] : ((r && r[f]) || ''); }
   function cellVal(v, tag) {
     if (v == null || String(v).trim() === '') {
       return '<span class="empty">—</span>' + (tag ? ' ' + tagHtml(tag) : '');
@@ -1868,23 +1880,25 @@
       }
       return true;
     });
+    const enL = window.CUR_LANG === 'en';
     tbody.innerHTML = rows.map(r => {
-      const disadv = (r.disadvantage_notes || '').trim();
-      const meta = [(r.uncertainty || ''), (r.note || '')].filter(Boolean).join(' · ');
+      const disadv = F(r, 'disadvantage_notes').trim();
+      const meta = [F(r, 'uncertainty'), F(r, 'note')].filter(Boolean).join(' · ');
+      const safety = F(r, 'safety_flags');
       return `<tr>
       <td><div class="id">${escapeHtml(r.formulation_id)}</div>${labBasePill(r.basecoat)}</td>
-      <td>${escapeHtml(r.CA_MSiO2_wt_pct||'—')}</td>
-      <td>${escapeHtml(r.BYK_rel_to_particle_pct||'—')}</td>
-      <td>${cellVal(r.pull_off_MPa, r.pull_off_tag)}</td>
-      <td>${cellVal(r.eis_note, r.eis_tag)}</td>
-      <td>${cellVal(r.hplc_CA_ug_mL_or_flux, r.hplc_tag)}</td>
-      <td>${cellVal(r.microcosm_relative_fouling, r.microcosm_tag)}</td>
+      <td>${escapeHtml(F(r, 'CA_MSiO2_wt_pct')||'—')}</td>
+      <td>${escapeHtml(F(r, 'BYK_rel_to_particle_pct')||'—')}</td>
+      <td>${cellVal(F(r, 'pull_off_MPa'), r.pull_off_tag)}</td>
+      <td>${cellVal(F(r, 'eis_note'), r.eis_tag)}</td>
+      <td>${cellVal(F(r, 'hplc_CA_ug_mL_or_flux'), r.hplc_tag)}</td>
+      <td>${cellVal(F(r, 'microcosm_relative_fouling'), r.microcosm_tag)}</td>
       <td><div class="lab-meta">${escapeHtml(meta)}</div>
-          ${disadv ? '<div class="disadv"><strong>劣势/边界：</strong>' + escapeHtml(disadv) + '</div>' : ''}
-          ${r.safety_flags ? '<div class="muted" style="margin-top:4px;font-size:.68rem;">安全：' + escapeHtml(r.safety_flags) + '</div>' : ''}
+          ${disadv ? '<div class="disadv"><strong>' + (enL ? 'Caveats / Bounds: ' : '劣势/边界：') + '</strong>' + escapeHtml(disadv) + '</div>' : ''}
+          ${safety ? '<div class="muted" style="margin-top:4px;font-size:.68rem;">' + (enL ? 'Safety: ' : '安全：') + escapeHtml(safety) + '</div>' : ''}
       </td>
     </tr>`;
-    }).join('') || '<tr><td colspan="8" class="empty">无匹配行</td></tr>';
+    }).join('') || '<tr><td colspan="8" class="empty">' + (enL ? 'No matching rows' : '无匹配行') + '</td></tr>';
   }
   buildLabBaseChips();
   document.getElementById('lab-tag-filter').addEventListener('change', renderLab);
@@ -1985,22 +1999,23 @@
       .filter(r => r.matched_profile_id === pid)
       .sort((a,b) => Number(a.rank) - Number(b.rank));
     const box = document.getElementById('rank-list');
+    const enR = window.CUR_LANG === 'en';
     if (!items.length) {
-      box.innerHTML = '<p class="empty">该剖面暂无短名单行。</p>';
+      box.innerHTML = '<p class="empty">' + (enR ? 'No shortlist rows for this profile yet.' : '该剖面暂无短名单行。') + '</p>';
       return;
     }
     box.innerHTML = items.map(r => `
       <div class="rank-item rank-${escapeHtml(r.rank)}">
         <div class="rank-num">${escapeHtml(r.rank)}</div>
         <div>
-          <div class="title">${escapeHtml(r.name)}
+          <div class="title">${escapeHtml(F(r, 'name'))}
             <span class="type-chip ${typeChipClass(r.type)}">${escapeHtml(typeLabel(r.type))}</span>
           </div>
-          <div class="meta">证据标签 ${tagHtml(r.evidence_tag)}
-            ${r.matched_track_A_id ? ' · 关联轨 A：<code>'+escapeHtml(r.matched_track_A_id)+'</code>' : ''}
+          <div class="meta">${enR ? 'Evidence Tags ' : '证据标签 '}${tagHtml(r.evidence_tag)}
+            ${r.matched_track_A_id ? (enR ? ' · Track A: <code>' : ' · 关联轨 A：<code>') + escapeHtml(r.matched_track_A_id)+'</code>' : ''}
           </div>
-          <div class="caveat"><strong>局限：</strong>${escapeHtml(r.caveats||'')}</div>
-          <div class="note">${escapeHtml(r.note||'')}</div>
+          <div class="caveat"><strong>${enR ? 'Caveats: ' : '局限：'}</strong>${escapeHtml(F(r, 'caveats'))}</div>
+          <div class="note">${escapeHtml(F(r, 'note'))}</div>
           ${linksHtml(r.links)}
         </div>
       </div>
@@ -2088,7 +2103,7 @@
       if (r.subcategory) subs.add(r.subcategory);
     });
     const keep = subSel.value;
-    subSel.innerHTML = '<option value="">全部工艺</option>';
+    subSel.innerHTML = '<option value="">' + (window.CUR_LANG === 'en' ? 'All Processes' : '全部工艺') + '</option>';
     [...subs].sort().forEach(s => {
       const o = document.createElement('option');
       o.value = s; o.textContent = s;
@@ -2098,18 +2113,30 @@
   }
 
   const LIT_RUBRIC = '重要度评估（主观，非实测）：基础 1 星；+ 年均被引（OpenAlex cited_by_count ÷ 发表至今年数）≥4 得 1、≥15 得 2、≥50 得 3；+ 期刊在本面板列出的防污/涂层/材料主流期刊清单内得 1；+ 题名直接涉及 antifouling/fouling 得 1；封顶 5 星。数据获取于 2026-10-20。';
+  const LIT_RUBRIC_EN = 'Impact rating (subjective, not measured): base 1 star; + mean citations per year (OpenAlex cited_by_count ÷ years since publication) ≥4 → 1, ≥15 → 2, ≥50 → 3; + 1 if the journal is on this panel\'s list of mainstream antifouling/coatings/materials journals; + 1 if the title directly concerns antifouling/fouling; capped at 5 stars. Data fetched 2026-10-20.';
+  function authorsEn(s) {
+    return String(s || '')
+      .replace(/（兼通讯）/g, ' (corresponding author)')
+      .replace(/（OpenAlex 未标通讯）/g, ' (not marked as corresponding in OpenAlex)')
+      .replace(/第一作者\s*/g, 'First author ')
+      .replace(/末位作者\s*/g, 'Last author ')
+      .replace(/通讯\s*/g, 'Corresponding author ');
+  }
   function whoHtml(r) {
     const e = r.enrich;
-    if (!e || e.authors === '未核实') return '<span class="tag tag-待测">未核实</span>';
-    return '<div class="lit-au">' + escapeHtml(e.authors).replace(/；/g, '<br>') + '</div><div class="muted" style="font-size:.7rem;margin-top:3px;">' +
+    const en = window.CUR_LANG === 'en';
+    if (!e || e.authors === '未核实') return '<span class="tag tag-待测">' + (en ? 'Unverified' : '未核实') + '</span>';
+    const au = en ? authorsEn(e.authors) : e.authors;
+    return '<div class="lit-au">' + escapeHtml(au).replace(/；/g, '<br>').replace(/; /g, '<br>') + '</div><div class="muted" style="font-size:.7rem;margin-top:3px;">' +
       escapeHtml(e.affiliation).replace(/；/g, '<br>') + '</div>';
   }
   function starsHtml(r) {
     const e = r.enrich;
+    const en = window.CUR_LANG === 'en';
     const n = e ? parseInt(e.stars, 10) : NaN;
-    if (!e || !n) return '<span class="muted" title="' + escapeHtml(e ? e.star_basis : '无元数据') + '">未评</span>';
-    return '<span class="stars" title="' + escapeHtml(LIT_RUBRIC + '\n本条：' + e.star_basis) + '">' + '★'.repeat(n) + '<span class="off">' + '★'.repeat(5 - n) + '</span></span>' +
-      '<div class="muted" style="font-size:.66rem;">被引 ' + escapeHtml(e.cited_by) + ' · 主观</div>';
+    if (!e || !n) return '<span class="muted" title="' + escapeHtml(e ? F(e, 'star_basis') : (en ? 'No metadata' : '无元数据')) + '">' + (en ? 'Not rated' : '未评') + '</span>';
+    return '<span class="stars" title="' + escapeHtml((en ? LIT_RUBRIC_EN : LIT_RUBRIC) + '\n' + (en ? 'This entry: ' : '本条：') + F(e, 'star_basis')) + '">' + '★'.repeat(n) + '<span class="off">' + '★'.repeat(5 - n) + '</span></span>' +
+      '<div class="muted" style="font-size:.66rem;">' + (en ? 'Cited ' : '被引 ') + escapeHtml(e.cited_by) + (en ? ' · Subjective' : ' · 主观') + '</div>';
   }
   function renderLit() {
     const lit = D.literature || [];
@@ -2129,13 +2156,13 @@
     tbody.innerHTML = rows.map(r => {
       const catLabel = (window.CUR_LANG === 'en' && window.LIT_CAT_EN_MAP && window.LIT_CAT_EN_MAP[r.category_key]) ? window.LIT_CAT_EN_MAP[r.category_key] : (r.category_zh||r.category_key||'');
       const sumText = (window.CUR_LANG === 'en')
-        ? (r.title || (r.enrich && r.enrich.summary_zh) || 'Unverified')
+        ? (F(r, 'title') || (r.enrich && r.enrich.summary_zh) || 'Unverified')
         : ((r.enrich && r.enrich.summary_zh) || r.title || '未核实');
       const venueBadge = (r.enrich && r.enrich.venue) ? '<div class="muted" style="margin-top:3px;font-size:.7rem;font-style:italic;">' + escapeHtml(r.enrich.venue) + '</div>' : '';
       const boundHtml = `<div class="bound-box">
         <div class="bound-metric">${escapeHtml(r.metric || '—')}</div>
-        <div class="bound-val">${escapeHtml(r.value_range || '—')} <span style="font-weight:500;font-size:.74rem;">${escapeHtml(r.unit || '')}</span></div>
-        ${r.organism_or_context ? '<div class="bound-ctx">' + escapeHtml(r.organism_or_context) + '</div>' : ''}
+        <div class="bound-val">${escapeHtml(F(r, 'value_range') || '—')} <span style="font-weight:500;font-size:.74rem;">${escapeHtml(F(r, 'unit'))}</span></div>
+        ${r.organism_or_context ? '<div class="bound-ctx">' + escapeHtml(F(r, 'organism_or_context')) + '</div>' : ''}
       </div>`;
       return `<tr>
       <td class="lit-who">${whoHtml(r)}</td>
@@ -2146,10 +2173,10 @@
       <td>${escapeHtml(r.year||'')}</td>
       <td>${starsHtml(r)}</td>
       <td>${tagHtml(r.tag)}</td>
-      <td><div class="muted">${escapeHtml(r.title||'')}</div>
-          <div class="muted" style="margin-top:4px;">${escapeHtml(r.DOI_or_source||'')}</div>${linksHtml(r.links)}
+      <td><div class="muted">${escapeHtml(F(r, 'title'))}</div>
+          <div class="muted" style="margin-top:4px;">${escapeHtml(F(r, 'DOI_or_source'))}</div>${linksHtml(r.links)}
           <div class="muted" style="margin-top:3px;font-size:.66rem;">${escapeHtml(r.bound_id||'')}</div>
-          <div style="margin-top:4px;font-size:.75rem;">${escapeHtml(r.note||'')}</div></td>
+          <div style="margin-top:4px;font-size:.75rem;">${escapeHtml(F(r, 'note'))}</div></td>
     </tr>`;
     }).join('') || '<tr><td colspan="8" class="empty">无匹配文献界行 / No matching literature rows</td></tr>';
   }
@@ -2211,21 +2238,22 @@
     if (commCatActive) items = items.filter(r => r.category_key === commCatActive);
     const box = document.getElementById('catalog-list');
     if (!box) return;
+    const enC = window.CUR_LANG === 'en';
     if (!items.length) {
-      box.innerHTML = '<p class="empty">无匹配目录行（试试其他技术分类）。</p>';
+      box.innerHTML = '<p class="empty">' + (enC ? 'No matching catalog rows (try another technology category).' : '无匹配目录行（试试其他技术分类）。') + '</p>';
       return;
     }
     box.innerHTML = items.map(r => `
       <div class="rank-item rank-${escapeHtml(String(Math.min(4, Number(r.rank)||4)))}">
         <div class="rank-num">${escapeHtml(r.rank)}</div>
         <div>
-          <div class="title">${escapeHtml(r.name)}
+          <div class="title">${escapeHtml(F(r, 'name'))}
             <span class="type-chip ${typeChipClass(r.type)}">${escapeHtml(typeLabel(r.type))}</span>
-            ${r.category_zh ? '<span class="cat-pill">' + escapeHtml(r.category_zh) + '</span>' : ''}
+            ${r.category_zh ? '<span class="cat-pill">' + escapeHtml((enC && window.COMM_CAT_EN_MAP && window.COMM_CAT_EN_MAP[r.category_key]) ? window.COMM_CAT_EN_MAP[r.category_key] : r.category_zh) + '</span>' : ''}
           </div>
-          <div class="meta">证据标签 ${tagHtml(r.evidence_tag)}</div>
-          <div class="caveat"><strong>局限：</strong>${escapeHtml(r.caveats||'')}</div>
-          <div class="note">${escapeHtml(r.note||'')}</div>
+          <div class="meta">${enC ? 'Evidence Tags ' : '证据标签 '}${tagHtml(r.evidence_tag)}</div>
+          <div class="caveat"><strong>${enC ? 'Caveats: ' : '局限：'}</strong>${escapeHtml(F(r, 'caveats'))}</div>
+          <div class="note">${escapeHtml(F(r, 'note'))}</div>
           ${linksHtml(r.links)}
         </div>
       </div>`).join('');
@@ -2253,65 +2281,68 @@
         return hay.includes(q);
       });
       if (!items.length) return '';
+      const enB = window.CUR_LANG === 'en';
       return `<div class="brand-block">
-        <h3>${escapeHtml(b.brand)}</h3>
+        <h3>${escapeHtml(F(b, 'brand'))}</h3>
         <div class="table-wrap"><table class="data">
-          <thead><tr><th>产品线</th><th>技术分类</th><th>技术类型</th><th>公开宣称（摘录）</th><th>来源</th><th>标签</th></tr></thead>
+          <thead><tr>${(enB ? ['Product Line', 'Technology Category', 'Technology Type', 'Published Claims (Excerpt)', 'Source', 'Tag'] : ['产品线', '技术分类', '技术类型', '公开宣称（摘录）', '来源', '标签']).map(h => '<th>' + h + '</th>').join('')}</tr></thead>
           <tbody>${items.map(it => `<tr>
-            <td><strong>${escapeHtml(it.product)}</strong></td>
-            <td>${it.category_zh ? '<span class="cat-pill">' + escapeHtml(it.category_zh) + '</span>' : '—'}</td>
-            <td>${escapeHtml(it.tech_type)}</td>
-            <td>${escapeHtml(it.claims)}</td>
-            <td class="muted">${escapeHtml(it.source)}${linksHtml(it.links)}</td>
+            <td><strong>${escapeHtml(F(it, 'product'))}</strong></td>
+            <td>${it.category_zh ? '<span class="cat-pill">' + escapeHtml((enB && window.COMM_CAT_EN_MAP && window.COMM_CAT_EN_MAP[it.category_key]) ? window.COMM_CAT_EN_MAP[it.category_key] : it.category_zh) + '</span>' : '—'}</td>
+            <td>${escapeHtml(F(it, 'tech_type'))}</td>
+            <td>${escapeHtml(F(it, 'claims'))}</td>
+            <td class="muted">${escapeHtml(F(it, 'source'))}${linksHtml(it.links)}</td>
             <td>${tagHtml(it.tag)}</td>
           </tr>`).join('')}</tbody>
         </table></div>
       </div>`;
-    }).join('') || '<p class="empty">无匹配产品线</p>';
+    }).join('') || '<p class="empty">' + (window.CUR_LANG === 'en' ? 'No matching product lines' : '无匹配产品线') + '</p>';
 
     const tl = document.querySelector('#type-lookup-table tbody');
     if (tl) {
       tl.innerHTML = (CP.type_lookup||[]).map(r => `<tr>
-        <td>${escapeHtml(r.type)}</td>
-        <td>${escapeHtml(r.products)}</td>
-        <td class="muted">${escapeHtml(r.hint)}</td>
+        <td>${escapeHtml(F(r, 'type'))}</td>
+        <td>${escapeHtml(F(r, 'products'))}</td>
+        <td class="muted">${escapeHtml(F(r, 'hint'))}</td>
       </tr>`).join('');
     }
   }
 
   function renderAuxTech() {
     const T = D.tech_aux || {};
+    const enA = window.CUR_LANG === 'en';
     const ul = (id, arr) => {
       const el = document.getElementById(id);
       if (el) el.innerHTML = (arr||[]).map(x => '<li>' + escapeHtml(x) + '</li>').join('');
     };
-    ul('uvc-principles', T.uvc_principles);
-    ul('us-principles', T.us_principles);
+    ul('uvc-principles', (enA && T.uvc_principles_en) ? T.uvc_principles_en : T.uvc_principles);
+    ul('us-principles', (enA && T.us_principles_en) ? T.us_principles_en : T.us_principles);
     const fillTech = (tbodySel, kind) => {
       const tb = document.querySelector(tbodySel + ' tbody');
       if (!tb) return;
       const rows = (T.entries||[]).filter(e => e.kind === kind);
       tb.innerHTML = rows.map(e => `<tr>
-        <td>${escapeHtml(e.entry)}</td>
-        <td>${escapeHtml(e.points)}</td>
-        <td class="muted">${escapeHtml(e.citation)}${linksHtml(e.links)}</td>
+        <td>${escapeHtml(F(e, 'entry'))}</td>
+        <td>${escapeHtml(F(e, 'points'))}</td>
+        <td class="muted">${escapeHtml(F(e, 'citation'))}${linksHtml(e.links)}</td>
         <td>${tagHtml(e.tag)}</td>
-      </tr>`).join('') || '<tr><td colspan="4" class="empty">暂无条目</td></tr>';
+      </tr>`).join('') || '<tr><td colspan="4" class="empty">' + (enA ? 'No entries yet' : '暂无条目') + '</td></tr>';
     };
     fillTech('#uvc-table', 'uvc');
     fillTech('#us-table', 'ultrasound');
     const hg = document.getElementById('hybrid-grid');
     if (hg) {
       hg.innerHTML = (T.hybrids||[]).map(h => `<div class="hybrid-card">
-        <strong>${escapeHtml(h.combo)}</strong>
-        <div>${escapeHtml(h.logic)}</div>
-        <div class="muted" style="margin-top:6px;">注意：${escapeHtml(h.caution)}</div>
+        <strong>${escapeHtml(F(h, 'combo'))}</strong>
+        <div>${escapeHtml(F(h, 'logic'))}</div>
+        <div class="muted" style="margin-top:6px;">${enA ? 'Note: ' : '注意：'}${escapeHtml(F(h, 'caution'))}</div>
       </div>`).join('');
     }
     const sf = document.getElementById('tech-safety');
     if (sf) {
-      sf.innerHTML = '<strong>安全常驻</strong><ul style="margin:6px 0 0 16px;">' +
-        (T.safety||[]).map(s => '<li>' + escapeHtml(s) + '</li>').join('') + '</ul>';
+      const safetyArr = (enA && T.safety_en) ? T.safety_en : (T.safety || []);
+      sf.innerHTML = '<strong>' + (enA ? 'Standing Safety Notes' : '安全常驻') + '</strong><ul style="margin:6px 0 0 16px;">' +
+        safetyArr.map(s => '<li>' + escapeHtml(s) + '</li>').join('') + '</ul>';
     }
   }
 
@@ -2546,6 +2577,7 @@
     document.getElementById('sch-meta').innerHTML = '共 ' + R.length + ' 位学者 · 排序指标：<strong>领域内 h 指数</strong>（并列时按领域内被引次数）。领域内 = OpenAlex 中标题/摘要含 “marine antifouling” 或 “marine biofouling” 的作品；数据来源 OpenAlex，获取日期 ' + escapeHtml(r0.fetched || '—') + '。文件：<code>data/researcher-ranking.csv</code>';
     document.getElementById('sch-note').textContent = '仅反映 OpenAlex 收录与作者消歧结果、以及上述检索口径；不同数据库（Scopus/WoS/Google Scholar）或指标下排序会不同。机构为 OpenAlex「最近机构」，可能滞后。主页链接：仅「机构主页」为本次抓取核对；其余为 OpenAlex 记录的 ORCID 或 OpenAlex 作者页。';
     function render() {
+      const en = window.CUR_LANG === 'en';
       const q = (document.getElementById('sch-search').value || '').trim().toLowerCase();
       const onlyLit = document.getElementById('sch-inlit').checked;
       const rows = R.filter(r => (!onlyLit || r.in_our_literature) &&
@@ -2553,19 +2585,21 @@
       tb.innerHTML = rows.map(r => {
         const u = safeHttpUrl(r.profile_url);
         const doi = safeHttpUrl(r.representative_doi);
+        const repWork = en ? String(r.representative_work || '').replace(/被引\s*/g, 'cited ') : (r.representative_work || '');
         return `<tr>
         <td><span class="rank-num" style="width:30px;height:30px;font-size:.85rem;background:#e0f4f2;color:var(--accent-d);">${escapeHtml(r.rank)}</span></td>
-        <td><strong>${escapeHtml(r.name)}</strong>${r.in_our_literature ? '<div><span class="cat-pill">本面板文献界作者</span></div>' : ''}</td>
+        <td><strong>${escapeHtml(r.name)}</strong>${r.in_our_literature ? '<div><span class="cat-pill">' + (en ? 'Featured in this panel\u2019s Literature Bounds' : '本面板文献界作者') + '</span></div>' : ''}</td>
         <td>${escapeHtml(r.institution || '—')}<div class="muted">${escapeHtml(r.country || '')}</div></td>
         <td><strong style="font-size:1rem;color:#0b3550;">${escapeHtml(r.field_h_index)}</strong></td>
         <td>${escapeHtml(r.field_citations)}</td>
         <td>${escapeHtml(r.field_works)}</td>
         <td class="muted">${escapeHtml(r.overall_h_index)} / ${escapeHtml(r.overall_citations)}</td>
-        <td style="max-width:300px;">${escapeHtml(r.representative_work)}${doi ? '<div class="ext-links"><a class="ext-link" href="' + escapeHtml(doi) + '" target="_blank" rel="noopener noreferrer">↗ DOI</a></div>' : ''}</td>
-        <td>${u ? '<a class="ext-link" href="' + escapeHtml(u) + '" target="_blank" rel="noopener noreferrer">↗ ' + escapeHtml(r.profile_type) + '</a>' : '—'}<div class="muted" style="font-size:.64rem;">OpenAlex ${escapeHtml(r.openalex_id)} · ${escapeHtml(r.fetched)}</div></td>
+        <td style="max-width:300px;">${escapeHtml(repWork)}${doi ? '<div class="ext-links"><a class="ext-link" href="' + escapeHtml(doi) + '" target="_blank" rel="noopener noreferrer">↗ DOI</a></div>' : ''}</td>
+        <td>${u ? '<a class="ext-link" href="' + escapeHtml(u) + '" target="_blank" rel="noopener noreferrer">↗ ' + escapeHtml(F(r, 'profile_type')) + '</a>' : '—'}<div class="muted" style="font-size:.64rem;">OpenAlex ${escapeHtml(r.openalex_id)} · ${escapeHtml(r.fetched)}</div></td>
       </tr>`;
-      }).join('') || '<tr><td colspan="9" class="empty">无匹配学者</td></tr>';
+      }).join('') || '<tr><td colspan="9" class="empty">' + (en ? 'No matching scholars' : '无匹配学者') + '</td></tr>';
     }
+    window.__renderScholars = render;
     document.getElementById('sch-search').addEventListener('input', render);
     document.getElementById('sch-inlit').addEventListener('change', render);
     render();
@@ -2612,7 +2646,9 @@
           const c = opts.single ? pColor(pNum(leg.pressure)) : pColor(Number(r.overall_num));
           paths.forEach(pts => {
             body += '<path class="trk' + (opts.single ? '' : ' dim') + '" stroke="' + c + '" stroke-width="' + sw + '" d="' + pathD(pts) + '"><title>' +
-              escapeHtml(r.name_zh + ' · ' + (leg.segment || '') + ' · 相对压力 ' + (leg.pressure || r.overall_pressure)) + '</title></path>';
+              escapeHtml(window.CUR_LANG === 'en'
+                ? ((r.name_en || r.name_zh) + ' · ' + (leg.segment_en || leg.segment || '') + ' · Relative Stress ' + (leg.pressure_en || leg.pressure || r.overall_pressure_en || r.overall_pressure))
+                : (r.name_zh + ' · ' + (leg.segment || '') + ' · 相对压力 ' + (leg.pressure || r.overall_pressure))) + '</title></path>';
             if (opts.single) body += '<path class="flow" stroke-width="' + (sw * 0.35) + '" d="' + pathD(pts) + '"/>';
           });
         });
@@ -2640,7 +2676,11 @@
   document.getElementById('ov-legend').innerHTML = LEGEND.replace('该航段', '整条航线全线');
   document.getElementById('rm-legend').innerHTML = LEGEND;
   const ovIds = D.routes.map(r => r.profile_id).filter(id => GEO.routes[id]);
-  document.getElementById('ov-map').innerHTML = mapSvg(ovIds, [0, 8, 360, 160], { sw: 0.9, wrap: true, ports: true });
+  function renderOvMap() {
+    document.getElementById('ov-map').innerHTML = mapSvg(ovIds, [0, 8, 360, 160], { sw: 0.9, wrap: true, ports: true });
+  }
+  window.__renderOvMap = renderOvMap;
+  renderOvMap();
   document.getElementById('ov-map').addEventListener('click', e => {
     const g = e.target.closest('g[data-id]'); if (g) { selectRoute(g.dataset.id); openRouteModal(g.dataset.id); }
   });
@@ -2878,7 +2918,7 @@
     if (bestRow) {
       matchBox.innerHTML = (en ? '🔗 <strong>Closest Track A Benchmark Slot:</strong> ' : '🔗 <strong>最邻近的轨 A 实验室槽位：</strong> ') +
         '<code>' + escapeHtml(bestRow.formulation_id) + '</code> ' + tagHtml(bestRow.pull_off_tag || '待测') +
-        '<div class="muted" style="margin-top:4px;">' + escapeHtml(bestRow.note || bestRow.uncertainty || '') + '</div>' +
+        '<div class="muted" style="margin-top:4px;">' + escapeHtml(F(bestRow, 'note') || F(bestRow, 'uncertainty') || '') + '</div>' +
         '<button type="button" class="linkbtn" style="margin-top:6px;padding:4px 10px;font-size:.75rem;" id="sb-jump-lab-btn">' +
         (en ? 'Inspect in Track A Table →' : '在轨 A 表中定位该槽位 →') + '</button>';
       const jb = document.getElementById('sb-jump-lab-btn');
@@ -3360,6 +3400,11 @@
       c2_in_sr: '溶剂密度 ρ_solv (g/cm³)',
       c2_in_dft: '目标干膜厚度 DFT (μm)',
       lbl_search: '搜索',
+      lbl_lab_tag: '筛选标签',
+      lbl_rec_profile: '航线剖面',
+      lbl_lit_metric: '指标关键词',
+      lbl_tech_cat: '技术分类',
+      lbl_brand: '品牌',
       btn_lab_sandbox: '⚡ 在交互沙盒中推演配方',
       btn_export_csv: '⬇ 导出 CSV',
       lbl_route_type: '类型',
@@ -3476,6 +3521,11 @@
       c2_in_sr: 'Solvent Density ρ_solv (g/cm³)',
       c2_in_dft: 'Target Dry Film Thickness DFT (μm)',
       lbl_search: 'Search',
+      lbl_lab_tag: 'Filter by Tag',
+      lbl_rec_profile: 'Route Profile',
+      lbl_lit_metric: 'Metric Keyword',
+      lbl_tech_cat: 'Technology Category',
+      lbl_brand: 'Brand',
       btn_lab_sandbox: '⚡ Simulate in Formulation Sandbox',
       btn_export_csv: '⬇ Export CSV',
       lbl_route_type: 'Corridor Type',
@@ -3661,6 +3711,141 @@
     setTxt('#ind-mode button[data-mode="week"]', '按周', 'By Week');
     setTxt('#ind-mode button[data-mode="all"]', '全部周次', 'All Weeks');
 
+    /* Panel headings, intros & remaining static strings (i18n completion pass) */
+    const setNodeText = (sel, zh, enTxt) => {
+      const el = document.querySelector(sel);
+      if (el) el.childNodes.forEach(n => { if (n.nodeType === 3 && n.textContent.trim()) n.textContent = en ? enTxt : zh; });
+    };
+    const setH = (sel, zh, enTxt) => {
+      const el = document.querySelector(sel);
+      if (el) el.innerHTML = en ? enTxt : zh;
+    };
+    setNodeText('#panel-lab .card h2', '轨 A · 剂量 → 代理性能表', 'Track A · Dose → Proxy Performance Table');
+    setH('#panel-lab .card > p.muted',
+      '数据来自 <code>data/lab-proxy-table.csv</code>（课题 KB + 笔记）。空性能格 = 尚无点。<strong>未编造</strong>拉拔/EIS/HPLC 实测数；劣势摘自 KB，标签诚实。',
+      'Data from <code>data/lab-proxy-table.csv</code> (project KB + notes). Empty performance cells = no data point yet. <strong>No fabricated</strong> pull-off/EIS/HPLC measurements; caveats are drawn from the KB and tags are honest.');
+    setNodeText('#panel-routes .card h2', '轨 B · 全球航线相对污损压力', 'Track B · Global Route Relative Fouling Stress');
+    setH('#panel-routes .card > p.muted',
+      '全部为 GCB 框架<strong>相对等级</strong>（非现场实测污损率）。点选查看航段；可联动轨 C。',
+      'All values are GCB-framework <strong>relative tiers</strong> (not field-measured fouling rates). Click a route to view its legs; linked with Track C.');
+    setH('#panel-lit .card > p.muted',
+      '来自 <code>data/literature-bounds.csv</code> + <code>literature-taxonomy.md</code>；作者/机构/概要/被引来自 OpenAlex（<code>data/literature-enrichment.csv</code>，2026-10-20 获取）；「重要度评估（主观）」为透明规则打分，悬停查看依据，<strong>非实测</strong>。全部 tag=<span class="tag tag-文献界">文献界</span> — <strong>≠</strong> 用户 JF-602 实测，≠ 航次污损率。',
+      'From <code>data/literature-bounds.csv</code> + <code>literature-taxonomy.md</code>; authors / affiliations / summaries / citations from OpenAlex (<code>data/literature-enrichment.csv</code>, fetched 2026-10-20). The “Impact Rating (Subjective)” is a transparent rule-based score — hover to see the basis; <strong>not measured</strong>. All entries are tagged <span class="tag tag-文献界">Lit. Bound</span> — <strong>≠</strong> the user\u2019s measured JF-602 data, ≠ voyage fouling rates.');
+    setH('#panel-tech > .card > p.muted',
+      '厂家标称 / 公开资料 / 文献界。禁止与课题微宇宙「Hempel 对照」或 JF-602 实测混读。分类见 <code>commercial-taxonomy.md</code>。',
+      'OEM nominal / public sources / literature bounds. Never read these together with the project microcosm “Hempel control” or measured JF-602 data. Categories: see <code>commercial-taxonomy.md</code>.');
+    setTxt('#tech-sub-catalog .card > p.muted', '目录序 ≠ 航线魔法最优分；作扩展对照。可用上方分类芯片筛选。', 'Catalog order ≠ a route “magic score”; use as an extended reference. Filter with the category chips above.');
+    setTxt('#tech-sub-brands .card > h3', '技术类型速查（框架提示）', 'Technology Type Quick Reference (Framework Hints)');
+    document.querySelectorAll('#type-lookup-table thead th').forEach((th, i) => {
+      const zhT = ['类型', '代表产品', '对轨 B 定性提示'], enT = ['Type', 'Representative Products', 'Qualitative Hint for Track B'];
+      th.textContent = en ? enT[i] : zhT[i];
+    });
+    const auxCards = document.querySelectorAll('#tech-sub-aux .card');
+    if (auxCards[1]) setNodeText('#tech-sub-aux .card:nth-child(2) h2', '超声 / 导波', 'Ultrasound / Guided Wave');
+    if (auxCards[2]) setNodeText('#tech-sub-aux .card:nth-child(3) h2', '混合主动体系（框架）', 'Hybrid Active Systems (Framework)');
+    const auxH3 = document.querySelectorAll('#tech-sub-aux .card h3');
+    if (auxH3[0]) auxH3[0].textContent = en ? 'Literature / Pilot Excerpts' : '文献 / 试点摘录';
+    if (auxH3[1]) auxH3[1].textContent = en ? 'Literature / Field Excerpts' : '文献 / 现场摘录';
+    ['#uvc-table', '#us-table'].forEach(selT => {
+      document.querySelectorAll(selT + ' thead th').forEach((th, i) => {
+        const zhT = ['条目', '要点', '引用', '标签'], enT = ['Entry', 'Key Points', 'Citation', 'Tag'];
+        th.textContent = en ? enT[i] : zhT[i];
+      });
+    });
+    setTxt('#panel-standards .ind-banner strong', '标准目录信息，非标准全文', 'Standards catalog information — not the full texts');
+    setTxt('#panel-standards .ind-banner .muted', '状态以发布机构官方记录为准 · 核对日期 2026-11-08 · 来源：全国标准信息公共服务平台 / ISO / ASTM / IMO · 点击标准编号前往官方页面查看 / 获取全文', 'Status follows the issuing bodies\u2019 official records · Verified 2026-11-08 · Sources: National Standard Information Public Service Platform / ISO / ASTM / IMO · Click a standard number to view / obtain the full text on the official page');
+    setTxt('#panel-standards .card h2', '防污标准 · 设计、评价与合规依据', 'Antifouling Standards · Basis for Design, Evaluation & Compliance');
+    setH('#panel-standards .card > p.muted',
+      '本页汇总防污涂层配方设计、性能评价与合规所依据的主要标准：中国国家标准、ISO 与 ASTM 方法标准，以及 IMO 国际公约。右列标注每项标准与本模拟器的对应关系；模拟器输出为带诚实标签的估计，标准的试验方法才是实测对照（模拟 ≠ 实测）。',
+      'This page collects the main standards behind antifouling coating formulation design, performance evaluation, and compliance: Chinese national standards, ISO and ASTM method standards, and IMO conventions. The right column maps each standard to this simulator; simulator outputs are honestly tagged estimates — the standards\u2019 test methods are the measured reference (simulation ≠ measurement).');
+    document.querySelectorAll('#panel-standards thead th').forEach((th, i) => {
+      const zhT = ['标准编号', '标准名称', '类别', '状态', '与本模拟器的关联'], enT = ['Standard No.', 'Standard Title', 'Category', 'Status', 'Relation to This Simulator'];
+      if (enT[i]) th.textContent = en ? enT[i] : zhT[i];
+    });
+    if (window.__applyStandardsLang) window.__applyStandardsLang(en);
+    setTxt('#panel-scholars .ind-banner strong', '排行依赖数据库覆盖与所选指标', 'Rankings depend on database coverage and the chosen metrics');
+    setNodeText('#panel-scholars .card h2', '防污学者排行 · 影响力', 'Antifouling Scholar Ranking · Impact');
+    setTxt('#rm-close', '关闭 ✕', 'Close ✕');
+    /* Route type filter: values stay zh keys, labels follow language */
+    if (typeSel) {
+      const typeEnMap = {};
+      D.routes.forEach(r => { if (r.type) typeEnMap[r.type] = r.type_en || r.type; });
+      const keepT = typeSel.value;
+      typeSel.querySelectorAll('option').forEach(o => {
+        o.textContent = !o.value ? (en ? 'All Corridors / Stubs' : '全部走廊 / 桩') : (en ? (typeEnMap[o.value] || o.value) : o.value);
+      });
+      typeSel.value = keepT;
+    }
+    /* Lab tag filter: values stay zh tags, labels follow language */
+    const labTagSel = document.getElementById('lab-tag-filter');
+    if (labTagSel) {
+      const keepLT = labTagSel.value;
+      labTagSel.querySelectorAll('option').forEach(o => {
+        o.textContent = !o.value ? (en ? 'All Tags' : '全部标签') : (en ? (TAG_EN_MAP[o.value] || o.value) : o.value);
+      });
+      labTagSel.value = keepLT;
+    }
+    /* Commercial category select: rebuild options with language labels */
+    if (commSel) {
+      const cats2 = CT.categories || [];
+      const keepC = commSel.value;
+      commSel.innerHTML = '<option value="">' + (en ? 'All Categories' : '全部分类') + '</option>' + cats2.map(c =>
+        '<option value="' + escapeHtml(c.key) + '">' + escapeHtml((en && (c.en || window.COMM_CAT_EN_MAP[c.key])) ? (c.en || window.COMM_CAT_EN_MAP[c.key]) : c.zh) + '</option>').join('');
+      commSel.value = keepC;
+    }
+    /* Round-2 i18n: document title, overview workflow, contrib modal, misc defaults */
+    document.title = en
+      ? 'MarineCoatSim · Antifouling Coating Simulator | Open Antifouling Coating Simulator & Evidence Benchmark'
+      : 'MarineCoatSim · 防污涂料配方模拟器 | Open Antifouling Coating Simulator & Evidence Benchmark';
+    setTxt('#ov-howto-h2', '怎么用（一页流程）', 'How to Use (One-Page Workflow)');
+    setH('#ov-howto-list',
+      '<li>打开<strong>轨 A</strong>：按路线芯片看 JF-602 / 自配丙烯酸 / 粉体表征 / UV-C·超声；性能空格为待测，劣势摘自课题 KB。</li><li>打开<strong>轨 B</strong>：点选全球走廊或冷端桩，看相对污损压力（1–5）与策略提示。</li><li>打开<strong>轨 C</strong>：按航线筛选短名单 — 排序是工况拟合，<em>不是</em>魔法最优分。</li><li>打开<strong>文献界</strong>：按技术分类筛选（金属熔覆/喷涂、硅改性、FRC、SPC 铜、水凝胶、UV-C、超声、天然杀生剂等；DOI 可溯源）。</li><li>打开<strong>商用·技术</strong>：主流市售产品线 + UV-C/超声辅助技术 + 全球目录候选。</li><li>打开<strong>行业动态</strong>：按周查看法规/企业/产品/技术动态（来自「防污行业周报」，公开资料，非性能数据）。</li><li>任何数值旁看标签颜色：实测 / 待测 / 厂家标称 / 粗估观察 / 文献界 / 相对等级 …</li>',
+      '<li>Open <strong>Track A</strong>: browse by route chip — JF-602 / custom acrylic / powder characterization / UV-C · ultrasound; empty performance cells are pending, and caveats come from the project KB.</li><li>Open <strong>Track B</strong>: click a global corridor or cold-end stub to see relative fouling stress (1–5) and strategy hints.</li><li>Open <strong>Track C</strong>: filter shortlists by route — the ranking is operational fit, <em>not</em> a magic best score.</li><li>Open <strong>Literature Bounds</strong>: filter by technology category (metal cladding/spraying, silicone-modified, FRC, copper SPC, hydrogels, UV-C, ultrasound, natural biocides, etc.; DOIs traceable).</li><li>Open <strong>Commercial &amp; Tech</strong>: mainstream commercial product lines + UV-C/ultrasound auxiliary tech + global catalog candidates.</li><li>Open <strong>Industry Feed</strong>: weekly regulation / company / product / technology updates (from the weekly antifouling industry brief; public sources, not performance data).</li><li>Check the tag color next to any value: Measured / Pending / OEM Nominal / Rough Obs. / Lit. Bound / Relative Tier …</li>');
+    setTxt('#ov-tag-legend summary', '标签图例', 'Tag Legend');
+    document.querySelectorAll('#ov-tag-legend .tag').forEach(sp => {
+      const m = [...sp.classList].find(c => c.startsWith('tag-') && c !== 'tag-public');
+      if (m) { const zhTag = m.slice(4); sp.textContent = en ? (TAG_EN_MAP[zhTag] || zhTag) : zhTag; }
+    });
+    const contribH3 = document.querySelectorAll('#contrib-modal .sim-cta-card h3');
+    if (contribH3[0]) contribH3[0].textContent = en ? '💬 GitHub Discussions (Technical Exchange & Submissions)' : '💬 GitHub Discussions（技术交流与投稿）';
+    if (contribH3[1]) contribH3[1].textContent = en ? '🎓 Scholar Profile Updates / Data Corrections (GitHub Issue)' : '🎓 学者画像更新 / 数据勘误 (GitHub Issue)';
+    const contribP = document.querySelectorAll('#contrib-modal .sim-cta-card p');
+    if (contribP[0]) contribP[0].textContent = en ? 'Submit new paper DOIs, antifouling performance bounds (e.g., critical release rates, pull-off adhesion, marine raft data), or join formulation discussions.' : '直接提交新论文 DOI、防污性能上下界（如临界释放率、拉拔附着力、海洋挂板数据）或参与防污配方讨论。';
+    if (contribP[1]) contribP[1].textContent = en ? 'If you spot an affiliation change, or an ORCID / representative work that needs updating in the Scholar Ranking or Literature Bounds, submit an Issue for verification in one click.' : '如果您在「防污学者排行」或「文献界」中发现机构变动、ORCID/代表作需要更新，可一键提交 Issue 核对。';
+    const contribGo = document.querySelectorAll('#contrib-modal .sim-cta-card .cta-go');
+    if (contribGo[0]) contribGo[0].textContent = en ? 'Go to GitHub Discussions ↗' : '前往 GitHub Discussions ↗';
+    if (contribGo[1]) contribGo[1].textContent = en ? 'Submit a Data-Correction Issue ↗' : '提交数据修订 Issue ↗';
+    const tplPre = document.querySelector('#contrib-modal pre.cite-pre');
+    if (tplPre) {
+      if (tplPre.dataset.zhTpl === undefined) tplPre.dataset.zhTpl = tplPre.textContent;
+      tplPre.textContent = en ? tplPre.dataset.zhTpl.replace('(文献界)', '').replace('(实测)', '').replace('Literature Bound  /', 'Literature Bound /').replace('Measured ', 'Measured') : tplPre.dataset.zhTpl;
+    }
+    setTxt('#panel-standards .table-wrap + p', '共 15 项。标准条目的新增与勘误通过「防污模拟器网站管理」维护后同步至本页。', '15 standards in total. Additions and corrections are maintained via the simulator site-management workflow and synced to this page.');
+    setTxt('#route-detail-title', '航段明细', 'Route Leg Details');
+    const rmTitle = document.getElementById('rm-title');
+    const rmModal = document.getElementById('route-modal');
+    if (rmTitle && rmModal && rmModal.hidden) rmTitle.textContent = en ? 'Route Map' : '航线示意图';
+    if (indWeekSel) {
+      const keepW = indWeekSel.value;
+      indWeekSel.querySelectorAll('option').forEach((o, i) => {
+        const w = IND_WEEKS[i];
+        if (w) o.textContent = en ? ('Week of ' + w.week + (i === 0 ? ' (latest)' : '') + ' · ' + (w.entries || []).length + ' items') : (w.week + ' 周' + (i === 0 ? '（最新）' : '') + ' · ' + (w.entries || []).length + ' 条');
+      });
+      indWeekSel.value = keepW;
+    }
+
+    /* Brand filter: values stay brand keys, labels follow language */
+    const bfSel = document.getElementById('brand-filter');
+    if (bfSel) {
+      const keepB = bfSel.value;
+      bfSel.querySelectorAll('option').forEach(o => {
+        if (!o.value) { o.textContent = en ? 'All Brands' : '全部品牌'; return; }
+        const b = ((D.commercial_products || {}).brands || []).find(x => x.brand === o.value);
+        o.textContent = b ? F(b, 'brand') : o.value;
+      });
+      bfSel.value = keepB;
+    }
+
     const labThs = document.querySelectorAll('#lab-table thead th');
     const labThText = en
       ? ['ID / Route', 'CA wt%', 'BYK %', 'Pull-off (MPa)', 'EIS Impedance', 'HPLC Flux', 'Microcosm / Char.', 'Notes · Caveats · Safety']
@@ -3699,9 +3884,13 @@
     renderRoutes();
     if (selectedRoute) selectRoute(selectedRoute);
     renderRec();
+    refreshLitSubOptions();
     renderLit();
     renderCatalog();
     renderBrands();
+    renderAuxTech();
+    if (window.__renderOvMap) window.__renderOvMap();
+    if (window.__renderScholars) window.__renderScholars();
     renderSandbox();
     window.renderCoupler();
     renderCalc1();
@@ -3730,6 +3919,34 @@
 
   tabFromHash();
 })();
+</script>
+<script>
+/* Standards table EN swap: zh originals are captured from the static HTML on first use. */
+window.__STD_EN = [{"name": "Antifouling and anticorrosive paint systems for hulls", "cat": "Chinese National Standard", "status": "Current (implemented 2025-06-01)", "rel": "Current version of the product standard for hull antifouling paints — the target product system for this simulator's formulation design; fully replaces GB/T 6822-2014", "cur": true}, {"name": "Antifouling and anticorrosive paint systems for hulls", "cat": "Chinese National Standard", "status": "Withdrawn (fully replaced by GB/T 6822-2024)", "rel": "Historical version, retained for reference", "cur": false}, {"name": "Method of shallow-sea immersion test for antifouling paint panels", "cat": "Chinese National Standard", "status": "Current", "rel": "Real-sea panel validation: panels 350×250×3 mm, immersion depth 0.2–2 m, comprehensive rating ≥85 points — the final measured benchmark against simulation results", "cur": true}, {"name": "Dynamic test method for antifouling performance of marine antifouling paints", "cat": "Chinese National Standard", "status": "Current", "rel": "Dynamic test: panel linear speed 20 knots, continuous operation for 200 h, then transferred to a real-sea raft for 1 month of immersion per cycle", "cur": true}, {"name": "Determination of total copper content in marine antifouling paints", "cat": "Chinese National Standard", "status": "Current", "rel": "Method for determining total copper content in formulations — the verification basis for the simulator's copper-content input", "cur": true}, {"name": "Determination of erosion rate of marine antifouling paints", "cat": "Chinese National Standard", "status": "Current", "rel": "Self-polishing erosion-rate determination — corresponds to the simulator's erosion / polishing-rate module", "cur": true}, {"name": "Testing and determination of DDT content in marine antifouling paints", "cat": "Chinese National Standard", "status": "Current", "rel": "DDT determination: content ≤1000 mg/kg is judged as not using DDT as an antifouling agent", "cur": true}, {"name": "Testing and determination of total tin in marine antifouling paints", "cat": "Chinese National Standard", "status": "Current", "rel": "Total tin determination: total tin in the dry paint sample &lt;2500 mg/kg is judged as not using organotin as an antifouling agent", "cur": true}, {"name": "Limits of hazardous substances in coatings — Part 2: Industrial coatings", "cat": "Chinese National Standard", "status": "Current", "rel": "From 2026-06-01 fully replaces GB 38469-2019 — the current compliance basis for hazardous-substance limits in marine coatings", "cur": true}, {"name": "Limits of hazardous substances in marine coatings", "cat": "Chinese National Standard", "status": "Withdrawn (replaced by GB 30981.2-2025)", "rel": "Historical limits basis, retained for reference", "cur": false}, {"name": "Paints and varnishes — Determination of release rate of biocides from antifouling paints — Part 1: General method for extraction of biocides", "cat": "International ISO", "status": "Current", "rel": "General extraction method for determining biocide release rates — the methodological basis of the release-rate module", "cur": true}, {"name": "Part 2: Determination of copper-ion concentration in the extract and calculation of the release rate (copper-ion release rate)", "cat": "International ISO", "status": "Current", "rel": "Standard method for copper-ion release rate, quantitative range 1.8–500 µg·cm⁻²·d⁻¹ — directly corresponds to the simulator's copper release-rate module", "cur": true}, {"name": "Part 3: Calculation of the zineb release rate by determination of ethylenethiourea in the extract (zineb release rate)", "cat": "International ISO", "status": "Current", "rel": "Calculation method for the zineb release rate", "cur": true}, {"name": "Standard Test Method for Determination of Copper Release Rate from Antifouling Coatings in Substitute Ocean Water (copper release rate in substitute ocean water)", "cat": "International ASTM", "status": "Current", "rel": "The ASTM counterpart method for copper release rate, cross-referenced with ISO 15181-2", "cur": true}, {"name": "International Convention on the Control of Harmful Anti-Fouling Systems on Ships", "cat": "International Convention", "status": "Current (including amendments such as MEPC.331(76))", "rel": "The convention basis for the global ban on organotin (TBT) antifouling systems — the top-level regulation for formulation compliance", "cur": true}];
+window.__applyStandardsLang = function (en) {
+  var rows = document.querySelectorAll('#panel-standards tbody tr');
+  rows.forEach(function (tr, i) {
+    var d = window.__STD_EN[i];
+    if (!d) return;
+    var tds = tr.querySelectorAll('td');
+    if (tds.length < 5) return;
+    [1, 2, 4].forEach(function (ci) {
+      var td = tds[ci];
+      if (td.dataset.zhHtml === undefined) td.dataset.zhHtml = td.innerHTML;
+      var key = ci === 1 ? 'name' : (ci === 2 ? 'cat' : 'rel');
+      td.innerHTML = en ? d[key].replace(/&/g, '&amp;').replace(/</g, '&lt;') : td.dataset.zhHtml;
+    });
+    var td = tds[3];
+    if (td.dataset.zhHtml === undefined) td.dataset.zhHtml = td.innerHTML;
+    if (en) {
+      var esc = d.status.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      td.innerHTML = d.cur ? ('<strong>' + esc + '</strong>') : ('<span class="muted">' + esc + '</span>');
+    } else {
+      td.innerHTML = td.dataset.zhHtml;
+    }
+  });
+};
+if (window.CUR_LANG === 'en') window.__applyStandardsLang(true);
 </script>
 </body>
 </html>

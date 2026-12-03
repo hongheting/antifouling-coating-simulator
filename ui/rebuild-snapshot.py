@@ -646,6 +646,82 @@ def _clean_workspace_paths(obj):
 
 snap = _clean_workspace_paths(snap)
 
+def apply_i18n_overlay(snap, overlay):
+    """Merge English companion fields from ui/i18n-en.json into the snapshot.
+
+    Adds *_en fields next to the Chinese source fields; renderers pick the
+    *_en variant when the UI language is English. Keyed by stable record ids
+    so source-data edits keep their translations as long as ids persist.
+    """
+    for row in snap.get('lab', []):
+        o = overlay.get('lab', {}).get(row.get('formulation_id'))
+        if o:
+            row.update(o)
+    for sec in ('recommendations', 'catalog'):
+        for row in snap.get(sec, []):
+            key = str(row.get('matched_profile_id')) + '#' + str(row.get('rank'))
+            o = overlay.get('recommendations', {}).get(key)
+            if o:
+                row.update(o)
+    for row in snap.get('literature', []):
+        o = overlay.get('literature', {}).get(row.get('bound_id'))
+        if o:
+            for k, v in o.items():
+                if k == 'star_basis_en':
+                    row.setdefault('enrich', {})['star_basis_en'] = v
+                else:
+                    row[k] = v
+    cp = snap.get('commercial_products', {})
+    for b in cp.get('brands', []):
+        o = overlay.get('brands', {}).get(b.get('brand'))
+        if o:
+            if o.get('brand_en'):
+                b['brand_en'] = o['brand_en']
+            for it in b.get('items', []):
+                io = o.get('items', {}).get(it.get('product'))
+                if io:
+                    it.update(io)
+    for t in cp.get('type_lookup', []):
+        o = overlay.get('type_lookup', {}).get(t.get('type'))
+        if o:
+            t.update(o)
+    if overlay.get('commercial_honesty_en') and cp.get('honesty'):
+        m = overlay['commercial_honesty_en']
+        cp['honesty_en'] = [m.get(str(i), '') for i in range(len(cp['honesty']))]
+    ta = snap.get('tech_aux', {})
+    toa = overlay.get('tech_aux', {})
+    for arr_key in ('uvc_principles', 'us_principles', 'safety'):
+        m = toa.get(arr_key + '_en')
+        if m and ta.get(arr_key):
+            ta[arr_key + '_en'] = [m.get(str(i), '') for i in range(len(ta[arr_key]))]
+    for i, e in enumerate(ta.get('entries', [])):
+        o = toa.get('entries', {}).get(str(i))
+        if o:
+            e.update(o)
+    for i, hb in enumerate(ta.get('hybrids', [])):
+        o = toa.get('hybrids', {}).get(str(i))
+        if o:
+            hb.update(o)
+    for tax_key, prefix in (('literature_taxonomy', 'LIT:'), ('commercial_taxonomy', 'COMM:')):
+        for c in snap.get(tax_key, {}).get('categories', []):
+            en = overlay.get('taxonomy', {}).get(prefix + str(c.get('key', '')))
+            if en:
+                c['en'] = en
+    ct = snap.get('commercial_taxonomy', {})
+    if overlay.get('comm_taxonomy_honesty_en') and ct.get('honesty'):
+        m = overlay['comm_taxonomy_honesty_en']
+        ct['honesty_en'] = [m.get(str(i), '') for i in range(len(ct['honesty']))]
+    for row in snap.get('researchers', []):
+        o = overlay.get('researchers', {}).get(row.get('name'))
+        if o:
+            row.update(o)
+    return snap
+
+_overlay_path = UI / "i18n-en.json"
+if _overlay_path.exists():
+    snap = apply_i18n_overlay(snap, json.loads(_overlay_path.read_text(encoding="utf-8")))
+    print("i18n EN overlay applied from", _overlay_path)
+
 (UI / "data-snapshot.json").write_text(
     json.dumps(snap, ensure_ascii=False, indent=2), encoding="utf-8"
 )
