@@ -15,11 +15,14 @@ PUBLIC_KEYS = ["industry", "literature", "literature_taxonomy", "catalog", "comm
 # Private-term blocklist is loaded from a local, untracked file (one regex per line).
 import os as _os
 _bl = _os.environ.get("PRIVATE_TERMS_FILE", "private-terms.txt")
-_terms = [t.strip() for t in open(_bl, encoding="utf-8") if t.strip()] if _os.path.exists(_bl) else [r"thesis"]
+_terms = [t.strip() for t in open(_bl, encoding="utf-8") if t.strip()] if _os.path.exists(_bl) else [
+    r"JF-?602", r"CA@MSiO", r"CA_MSiO2", r"BYK", r"microcosm", r"微宇宙", r"/workspace", r"/home/box",
+    r"thesis", r"课题", r"research-knowledge-base", r"D202481717", r"hust"]
 PRIVATE = re.compile("|".join(_terms), re.I)
 SUBS = [(re.compile(r"JF-?602\s*\+\s*CA@MSiO₂"), "功能化配方"), (re.compile(r"JF-?602"), "研究配方"),
         (re.compile(r"CA@MSiO₂|CA@MSiO2"), "功能填料"), (re.compile(r"BYK-?\d*"), "分散剂"),
-        (re.compile(r"微宇宙"), "室内对照"), (re.compile(r"课题\s*(KB|知识库)?"), "内部"),
+        (re.compile(r"微宇宙"), "室内对照"), (re.compile(r"microcosm", re.I), "indoor control"),
+        (re.compile(r"课题\s*(KB|知识库)?"), "内部"),
         (re.compile(r"/workspace/[^\s;,)\"'`]*|/home/box/[^\s;,)\"'`]*"), "")]
 
 def clean(o):

@@ -2,12 +2,12 @@
   "meta": {
     "title": "防污涂料配方模拟器",
     "version": "V1.0-global",
-    "updated": "2026-11-30",
+    "updated": "2026-12-07",
     "honesty": "模拟 ≠ 实测。输出为带标签的区间/相对等级与证据短名单，不是实验室报告值或航次污损率。",
     "safety": "溶剂通风；B 料查 SDS（可能含 NCO）；现配现用；UV-C 护目与皮肤防护。",
-    "industry_weeks": 33,
-    "industry_entries": 143,
-    "industry_latest_week": "2026-11-30",
+    "industry_weeks": 34,
+    "industry_entries": 151,
+    "industry_latest_week": "2026-12-07",
     "industry_latest_count": 8,
     "industry_latest_high": 2,
     "counts": {
@@ -5671,9 +5671,9 @@
             "source": "PRODUCT-REFERENCE-GUIDE Marine (Hempel NA)",
             "tag": "公开资料",
             "links": [],
+            "product_en": "Dynamic / Globic / Oceanic+ (North America manual excerpt)",
             "tech_type_en": "Same family as above",
-            "claims_en": "Dynamic series: medium–high speed, short–medium idle, **90 month**; Globic/NAT: slow steaming and frequent idle, **90 month**; Oceanic+: **60 month**, etc., by segment",
-            "product_en": "Dynamic / Globic / Oceanic+ (North America manual excerpt)"
+            "claims_en": "Dynamic series: medium–high speed, short–medium idle, **90 month**; Globic/NAT: slow steaming and frequent idle, **90 month**; Oceanic+: **60 month**, etc., by segment"
           }
         ]
       },
@@ -5750,10 +5750,10 @@
             "source": "公开历史 TDS PDF",
             "tag": "厂家标称;公开资料",
             "links": [],
+            "product_en": "**SeaQuantum Plus / Classic / FB** (earlier TDS)",
             "tech_type_en": "Silicone-based hydrolysing SPC; tin-free",
             "claims_en": "Plus: medium/high speed **up to 60 months**; Classic: medium speed **60 months**; FB: flat bottom **60 months**; volume solids approx. **47 ± 2%**; DFT **75–150 µm**",
-            "source_en": "Public historical TDS PDF",
-            "product_en": "**SeaQuantum Plus / Classic / FB** (earlier TDS)"
+            "source_en": "Public historical TDS PDF"
           }
         ]
       },
@@ -6026,9 +6026,9 @@
                 "origin": "新核验 2026-10-19"
               }
             ],
+            "product_en": "**SEAJET 039 Platinum Mono** (yacht)",
             "tech_type_en": "SPC; Japanese resin narrative",
-            "claims_en": "Yachts in high-fouling areas; substrates **except aluminium**; additional-coat description **up to 3 years**; maximum speed context **40 knots**",
-            "product_en": "**SEAJET 039 Platinum Mono** (yacht)"
+            "claims_en": "Yachts in high-fouling areas; substrates **except aluminium**; additional-coat description **up to 3 years**; maximum speed context **40 knots**"
           }
         ]
       },
@@ -7319,6 +7319,190 @@
       "Low"
     ],
     "weeks": [
+      {
+        "week": "2026-12-07",
+        "source_file": "data/industry-feed/2026-12-07.md",
+        "title": "行业进展｜2026-12-07",
+        "coverage": "2026-11-23 至 2026-12-07（北京时间；近 7 天为主，国际产品动态轻度放宽至 14 天）",
+        "coverage_start": "2026-11-23",
+        "coverage_end": "2026-12-07",
+        "nature": "行业动态/公开资料，非性能数据。内容摘自「防污行业周报」，均已在原始来源核对日期与内容。",
+        "trend_summary": "本周的主题是「规则时间表继续后移，技术端向静态防污与无毒路线集中」：IMO MEPC 85 未能就净零框架达成法律文本，全球碳定价的表决推迟至 2027 年、实施延至 2030 年，船体阻力转化为合规成本的时点再度延后；但框架本身仍在谈判桌上，2027 年 1 月传阅法律文本、4 月与 10 月两次 MEPC 会议的时间表已定。与此同时，杀生剂路线的区域准入分化进一步加深：欧盟不续批 medetomidine 仅两周后，新西兰 EPA 即就同一成分的进口与使用公开征求意见，同一活性成分在不同法域走向相反的审查程序。技术端则以「静态」与「无毒」为主线：可降解丙烯酸酯共聚物涂层在静态下持续表面更新且不释放微塑料，并拿出南海实海数据；阴离子两亲共聚物把抗污与抗泥沙合二为一；美国海军则资助可规模化的两性离子涂层研发——三条路线都还在实验室或单点试验阶段，耐久性与多工况验证仍是共同的短板。产品与企业层面相对平淡：International 的冰区涂层改进落在施工效率而非防污机理，AkzoNobel 与 Axalta 的合并进入收尾，而 Hempel 与 Teekay 的合作显示硅酮涂层的竞争正从产品参数转向第三方实船验证。",
+        "entries": [
+          {
+            "no": 6,
+            "title": "IMO MEPC 85 闭幕：净零框架未获通过，表决推迟至 2027 年，实施延至 2030 年",
+            "date": "2026-12-04",
+            "category": "Regulation",
+            "summary": "IMO 海洋环境保护委员会第 85 届会议（MEPC 85）12 月 4 日在伦敦闭幕，未能就中长期温室气体减排措施达成法律文本：原定 12 月 4 日复会的特别会议（MEPC/ES.2）未获召开，净零框架（NZF）本年度通过的希望落空。会议通过了温室气体工作组主席提出的大纲与 2027 年谈判时间表：2027 年 1 月传阅拟议法律文本，3 月 31 日至 4 月 6 日召开闭会期间工作组（ISWG-GHG 24），4 月 8 日召开一日制的 MEPC 86 审议批准文本，2027 年 10 月的 MEPC 会议有望表决通过；框架拟于 2029 年生效、2030 年起实施。国际航运公会（ICS）对未能敲定框架表示失望，同时承认各国政府间外交合作有所恢复；环保组织则警告一再推迟将削弱 2023 年 IMO 温室气体战略目标。本轮分歧焦点包括化石 LNG 的处理、IMO 净零基金的设计，以及美国等国对全球碳定价的反对。",
+            "url": "https://safety4sea.com/mepc-85-imo-pushes-adoption-of-global-shipping-emissions-framework-to-2027/",
+            "relevance": "High",
+            "relevance_reason": "全球碳定价时间表二度后移，船体阻力转化为合规成本的时点进一步延后，2030 年实施的新时间表成为船东与涂料选型的远期锚点；但 2027 年谈判路径已定，框架本身仍在桌上",
+            "note": "",
+            "source_text": "https://safety4sea.com/mepc-85-imo-pushes-adoption-of-global-shipping-emissions-framework-to-2027/",
+            "week": "2026-12-07",
+            "tag": "Public sources",
+            "title_en": "IMO MEPC 85 closes: net-zero framework not adopted, vote pushed to 2027, implementation delayed to 2030",
+            "summary_en": "The IMO Marine Environment Protection Committee's 85th session (MEPC 85) closed in London on 4 December without an agreed legal text on mid-term greenhouse gas reduction measures: the extraordinary session (MEPC/ES.2) pencilled in for 4 December was not reconvened, ending hopes of adopting the Net-Zero Framework (NZF) this year. The meeting approved an outline from the chair of the GHG working group and a 2027 negotiating timetable: circulation of a proposed legal text in January 2027, an intersessional working group (ISWG-GHG 24) from 31 March to 6 April, a one-day MEPC 86 on 8 April to consider and approve the text, and a possible adoption vote at the MEPC meeting in October 2027; the framework is proposed to enter into force in 2029 and apply from 2030. The International Chamber of Shipping (ICS) expressed disappointment at the failure to finalise a framework while acknowledging that diplomatic cooperation among governments had returned; environmental groups warned that repeated delays would weaken the objectives of the IMO's 2023 GHG Strategy. The sticking points in this round included the treatment of fossil LNG, the design of the IMO Net-Zero Fund, and opposition from the United States and others to a global carbon price.",
+            "relevance_reason_en": "the timetable for global carbon pricing has slipped for a second time, pushing back the point at which hull resistance translates into compliance cost, with the new 2030 implementation date becoming the long-term anchor for owners and coating selection; but the 2027 negotiating path is set, and the framework itself remains on the table",
+            "note_en": "",
+            "source_text_en": "https://safety4sea.com/mepc-85-imo-pushes-adoption-of-global-shipping-emissions-framework-to-2027/"
+          },
+          {
+            "no": 7,
+            "title": "可降解丙烯酸酯共聚物防污涂层论文刊出：静态下持续表面更新，且不释放微塑料",
+            "date": "2026-12-04",
+            "category": "Technology",
+            "summary": "ACS Applied Polymer Materials 12 月 4 日在线刊出论文（DOI: 10.1021/acsapm.6c04329）：华南理工大学与常州大学团队以 ε-己内酯（CL）、甲基丙烯酸甲酯（MMA）与甲基丙烯酸三异丙基硅酯（TMA）经阴离子杂化共聚合合成可降解丙烯酸酯共聚物涂层；主链降解与侧基水解使涂层表面即使在静态条件下也能持续更新，因而具高防污效率；动态表面平滑均匀，有利于降低船舶阻力；海水中降解产物数均分子量仅 0.40–0.60 kg/mol，表明涂层不释放微塑料；涂层附着力高于 2.0 MPa；南海高污损压力下的实海试验表明涂层可抑制生物污损。研究仍为单点实海试验，未见多船验证。",
+            "url": "https://doi.org/10.1021/acsapm.6c04329",
+            "relevance": "High",
+            "relevance_reason": "静态自更新+无微塑料两点同时命中当前防污研发的核心关切，且已有南海实海数据；降解速率与长期耐久性的平衡仍是规模化前的关键验证项",
+            "note": "",
+            "source_text": "https://doi.org/10.1021/acsapm.6c04329",
+            "week": "2026-12-07",
+            "tag": "Public sources",
+            "title_en": "Paper on a degradable acrylate copolymer antifouling coating published: continuous surface renewal under static conditions, with no microplastics released",
+            "summary_en": "A paper published online in ACS Applied Polymer Materials on 4 December (DOI: 10.1021/acsapm.6c04329) reports an antifouling coating based on degradable acrylate copolymers synthesized by anionic hybrid copolymerisation of ε-caprolactone (CL), methyl methacrylate (MMA) and triisopropylsilyl methacrylate (TMA), from teams at South China University of Technology and Changzhou University; main-chain degradation and side-group hydrolysis keep the coating surface continuously renewing even under static conditions, giving high antifouling efficiency; the dynamic surface is smooth and uniform, which helps reduce ship drag; degradation products in seawater have a number-average molar mass of only 0.40–0.60 kg/mol, indicating that the coating releases no microplastics; coating adhesion exceeds 2.0 MPa; and marine field tests show the coating inhibits biofouling in the South China Sea under high fouling pressure. The study remains a single-site sea trial, with no multi-vessel validation.",
+            "relevance_reason_en": "static self-renewal plus no microplastics hits two of the core concerns in current antifouling research at once, and the paper already has South China Sea field data; balancing degradation rate against long-term durability remains the key validation item before scale-up",
+            "note_en": "",
+            "source_text_en": "https://doi.org/10.1021/acsapm.6c04329"
+          },
+          {
+            "no": 8,
+            "title": "新西兰 EPA 就 Selektope（medetomidine）防污漆公开征求意见，12 月 17 日截止",
+            "date": "2026-12-04",
+            "category": "Regulation",
+            "summary": "新西兰环境保护局（EPA）正就两项申请公开征求意见：I-Tech AB 申请进口或生产 Selektope（medetomidine）作为新型防污活性成分，Altex Coatings 申请进口或生产含该成分的 Altex Ablative Antifoul（TFS）系列防污漆；公众提交意见截止 2026 年 12 月 17 日 23:59。EPA 已完成 medetomidine 及配方产品的定量人体健康与环境风险评估；若获批，Selektope 仅限专业人员在商业环境中用于制造防污漆，TFS 系列则可供专业与非专业用户使用。值得注意的是，medetomidine 在欧盟与英国已获批，但在澳大利亚、加拿大与美国未获批——欧盟 11 月 19 日刚决定不予续批该成分，新西兰的征询与欧盟方向形成对照。EPA 决策委员会将在征询结束后审议并公布决定。",
+            "url": "https://www.boatingnz.co.nz/2026/11/epa-seeks-feedback-on-antifouling-paint/",
+            "relevance": "Medium",
+            "relevance_reason": "欧盟不续批后首个主要法域对同一成分的准入征询，凸显杀生剂路线的区域准入分化；但征询本身不等于批准，决定尚待公布",
+            "note": "待复核（短名单含 Selektope 产品的区域准入表述；未改评级）",
+            "source_text": "https://www.boatingnz.co.nz/2026/11/epa-seeks-feedback-on-antifouling-paint/",
+            "week": "2026-12-07",
+            "tag": "Public sources",
+            "title_en": "New Zealand EPA opens public consultation on Selektope (medetomidine) antifouling paint; submissions close 17 December",
+            "summary_en": "New Zealand's Environmental Protection Authority (EPA) is seeking public submissions on two applications: I-Tech AB has applied to import or manufacture Selektope (medetomidine) as a new antifouling active ingredient, and Altex Coatings has applied to import or manufacture the Altex Ablative Antifoul (TFS) range of antifouling paints containing it; submissions close at 11.59 pm on 17 December 2026. The EPA has completed quantitative human health and environmental risk assessments for medetomidine and the formulated product; if approved, Selektope would be restricted to professional use in manufacturing antifouling paints in commercial settings, while the TFS range would be available to professional and non-professional users. Notably, medetomidine is approved in the EU and the United Kingdom but not in Australia, Canada or the United States — and the EU decided on 19 November not to renew approval for the substance, so New Zealand's consultation runs counter to the EU's direction. The EPA's decision-making committee will consider the submissions and publish its decision.",
+            "relevance_reason_en": "the first major jurisdiction to consult on market access for the same substance since the EU's non-renewal, underlining how regional market access for biocide routes is diverging; but a consultation is not an approval, and the decision is still to come",
+            "note_en": "Pending review (shortlist wording on regional market access for Selektope products; ratings unchanged)",
+            "source_text_en": "https://www.boatingnz.co.nz/2026/11/epa-seeks-feedback-on-antifouling-paint/"
+          },
+          {
+            "no": 4,
+            "title": "International 推出 Intershield 8163：冰区船体环氧涂层改用单组分无气喷涂",
+            "date": "2026-12-03",
+            "category": "Product",
+            "summary": "AkzoNobel 船舶涂料品牌 International 在新奥尔良国际工作船展推出 Intershield 8163，一款高固体分、低 VOC 环氧耐磨涂层，用于冰区船舶水线以下船体。产品沿用 1976 年上市的 Intershield 163 Inerta 160 的冰磨耐受技术，关键变化是兼容单组分无气喷涂设备，不再需要专用复配设备，从而缩短施工时间、降低成本、提高船厂 throughput；与常规环氧涂层相比，耐磨与防腐性能更优（企业自述）。发布正值冰区新船订单放量：美国海岸警卫队 2026 年已完成 11 艘北极安全巡逻舰的合同授予，首舰预计 2028 年交付；加拿大海岸警卫队两艘新极地破冰船在建，计划 2030 年与 2032 年交付。",
+            "url": "https://www.shipmanagementinternational.com/news/3hhb4w9e95pmzap-4blbm-7wcf6-bm53s-7kzex-fegyr-87743-laxwk-9ddlb-p6g38-y7dhk-lxm2z",
+            "relevance": "Medium",
+            "relevance_reason": "冰区船体防护的施工效率改进，与极地航运升温直接相关；但属于防腐耐磨涂层而非防污漆，配方选型关联有限",
+            "note": "",
+            "source_text": "https://www.shipmanagementinternational.com/news/3hhb4w9e95pmzap-4blbm-7wcf6-bm53s-7kzex-fegyr-87743-laxwk-9ddlb-p6g38-y7dhk-lxm2z",
+            "week": "2026-12-07",
+            "tag": "Public sources",
+            "title_en": "International launches Intershield 8163: ice-going vessel epoxy hull coating switches to single-feed airless spray",
+            "summary_en": "International, AkzoNobel's marine coatings brand, has launched Intershield 8163 at the International WorkBoat Show in New Orleans, a high-solids, low-VOC epoxy abrasion-resistant coating for the underwater hulls of ice-going vessels. The product carries forward the ice-abrasion technology of Intershield 163 Inerta 160, introduced in 1976; the key change is compatibility with single-feed airless spray equipment, removing the need for specialist plural-component equipment and thereby cutting application time and cost and raising shipyard throughput; compared with conventional epoxy coatings it delivers superior abrasion and corrosion protection (company-stated). The launch comes as ice-going newbuilding gathers pace: the US Coast Guard completed contract awards for 11 Arctic Security Cutters in 2026, with the first delivery expected in 2028, and the Canadian Coast Guard has two new polar icebreakers under construction, scheduled for delivery in 2030 and 2032.",
+            "relevance_reason_en": "an application-efficiency improvement for ice-going hull protection, directly relevant as polar shipping grows; but it is an anticorrosive, abrasion-resistant coating rather than an antifouling paint, so its relevance to formulation selection is limited",
+            "note_en": "",
+            "source_text_en": "https://www.shipmanagementinternational.com/news/3hhb4w9e95pmzap-4blbm-7wcf6-bm53s-7kzex-fegyr-87743-laxwk-9ddlb-p6g38-y7dhk-lxm2z"
+          },
+          {
+            "no": 5,
+            "title": "波多黎各大学获美国海军 52.5 万美元资助，开发可规模化两性离子防污涂层",
+            "date": "2026-12-03",
+            "category": "Technology",
+            "summary": "波多黎各大学里奥·皮耶德拉斯分校获美国海军研究办公室（ONR）52.5 万美元、为期三年的资助，项目为「可规模化两性离子涂层以降低海军平台生物污损与燃油损耗」（Scalable Zwitterionic Coatings to Reduce Biofouling and Fuel Penalties in Naval Platforms），负责人为 Eduardo Nicolau 教授。项目拟开发无毒两性离子聚合物涂层，以分子水合屏障阻止初期附着而不释放有毒物质，用于海军舰船；同时培养本科生、研究生与博士后参与聚合物合成、表面工程与海洋材料评价。资助来自 ONR 面向传统黑人高校/少数族裔院校（HBCU/MI）的项目。项目尚处立项阶段，未公布具体测试方案与产业化路径。",
+            "url": "https://www.puertorico.com/news/upr-rio-piedras-receives-525-000-navy-grant-for-eco-friendly-ship-coatings",
+            "relevance": "Low",
+            "relevance_reason": "两性离子无毒防污路线再获军方资助，方向与无杀生剂趋势一致；但金额小、周期三年，离实船应用尚远",
+            "note": "",
+            "source_text": "https://www.puertorico.com/news/upr-rio-piedras-receives-525-000-navy-grant-for-eco-friendly-ship-coatings",
+            "week": "2026-12-07",
+            "tag": "Public sources",
+            "title_en": "University of Puerto Rico receives USD 525,000 US Navy grant to develop scalable zwitterionic antifouling coatings",
+            "summary_en": "The University of Puerto Rico's Río Piedras campus has received a USD 525,000, three-year grant from the US Office of Naval Research (ONR) for the project \"Scalable Zwitterionic Coatings to Reduce Biofouling and Fuel Penalties in Naval Platforms\", directed by Professor Eduardo Nicolau. The project will develop non-toxic zwitterionic polymer coatings that use a molecular hydration barrier to prevent initial attachment without releasing toxic compounds, for use on naval vessels; it will also train undergraduate, graduate and postdoctoral researchers in polymer chemistry, surface engineering and marine materials evaluation. The funding comes from ONR's programme for Historically Black Colleges and Universities / Minority Institutions (HBCU/MI). The project is at the launch stage, with no test protocol or commercialisation path announced.",
+            "relevance_reason_en": "another military-funded vote for the non-toxic zwitterionic antifouling route, consistent with the biocide-free trend; but the amount is small, the term is three years, and in-service application is still far off",
+            "note_en": "",
+            "source_text_en": "https://www.puertorico.com/news/upr-rio-piedras-receives-525-000-navy-grant-for-eco-friendly-ship-coatings"
+          },
+          {
+            "no": 3,
+            "title": "阴离子两亲共聚物涂层论文刊出：同步抗生物污损与泥沙吸附",
+            "date": "2026-12-01",
+            "category": "Technology",
+            "summary": "Biomacromolecules 12 月 1 日在线刊出论文（DOI: 10.1021/acs.biomac.6c01755）：针对两性离子-疏水两亲共聚物易吸附海洋泥沙的问题，韩国忠北大学团队以阴离子 3-磺丙基甲基丙烯酸酯（SPMA）与疏水性 2,2,2-三氟乙基甲基丙烯酸酯（TFEMA）经 RAFT 聚合合成两亲共聚物 poly(SPMA-co-TFEMA)，再经 Zr(IV) 配位固定于聚多巴胺涂层基材。动态海洋硅藻附着试验（含泥沙）显示，poly(SPMA) 均聚物靠强水合短期抗污最优，引入适量 TFEMA 后以低表面能污损释放机理提升长期性能；阴离子水合域与疏水单元的组合可同时抑制生物污损与无机泥沙沉积。研究为实验室与动态模拟条件下的结果，未见实船验证。",
+            "url": "https://doi.org/10.1021/acs.biomac.6c01755",
+            "relevance": "Medium",
+            "relevance_reason": "「抗污+抗泥沙」双效设计切中浑浊水域与近岸工况的实际痛点，机理组合有启发性；但仍为实验室阶段，涂层耐久性与实海数据均未验证",
+            "note": "",
+            "source_text": "https://doi.org/10.1021/acs.biomac.6c01755",
+            "week": "2026-12-07",
+            "tag": "Public sources",
+            "title_en": "Paper on an anionic amphiphilic copolymer coating published: simultaneous resistance to biofouling and sediment adsorption",
+            "summary_en": "A paper published online in Biomacromolecules on 1 December (DOI: 10.1021/acs.biomac.6c01755) addresses the tendency of zwitterionic-hydrophobic amphiphilic copolymers to adsorb marine sediment: a team at Chungbuk National University in South Korea synthesized the amphiphilic copolymer poly(SPMA-co-TFEMA) by RAFT polymerisation of anionic 3-sulfopropyl methacrylate (SPMA) and hydrophobic 2,2,2-trifluoroethyl methacrylate (TFEMA), then immobilised it on polydopamine-coated substrates via Zr(IV)-mediated coordination. Dynamic marine diatom adhesion tests with sediments showed that the poly(SPMA) homopolymer gives the best short-term resistance through robust surface hydration, while adding a moderate TFEMA fraction improves long-term performance through a low-surface-energy fouling-release mechanism; combining anionic hydration domains with hydrophobic units can suppress both biofouling and inorganic sediment deposition. The results are from laboratory and dynamic-simulation conditions, with no in-service ship validation.",
+            "relevance_reason_en": "a dual-action \"antifouling plus anti-sediment\" design addresses a real pain point for turbid waters and near-shore operation, and the mechanism combination is instructive; but the work is still at laboratory stage, with coating durability and real-sea data unverified",
+            "note_en": "",
+            "source_text_en": "https://doi.org/10.1021/acs.biomac.6c01755"
+          },
+          {
+            "no": 2,
+            "title": "AkzoNobel 股东批准与 Axalta 合并的全部决议，合并后公司拟称 Axanzo",
+            "date": "2026-11-30",
+            "category": "Company",
+            "summary": "AkzoNobel 11 月 30 日临时股东大会高票通过与 Axalta Coating Systems 全股票合并的全部决议，包括合并批准、公司章程修订、增发股份授权、董事会任命与薪酬政策；Axalta 同日特别股东大会亦通过合并。合并后公司拟命名为 Axanzo N.V.，计划在阿姆斯特丹泛欧交易所与纽交所以 AXZ 为代码上市；Denise Johnson、Stephan Tanda 与 Robert Schuchna 获任合并后公司非执行董事。合并完成仍待监管批准及其他交割条件，AkzoNobel 预计 2026 年底或 2027 年初完成；英国竞争与市场管理局 11 月 25 日确认，出售欧洲汽车修补漆业务的方案原则上可消除其顾虑，但尚未作出最终决定，欧盟委员会已附条件批准。",
+            "url": "https://www.akzonobel.com/en/media/media-releases/akzonobel-shareholders-vote-in-favor-of-intended-merger-with-axalta",
+            "relevance": "Low",
+            "relevance_reason": "全球两大涂料商合并进入收尾阶段，International 船舶涂料品牌短期内不受影响；但合并后产品线整合与定价仍是远期变量，值得记一笔",
+            "note": "",
+            "source_text": "https://www.akzonobel.com/en/media/media-releases/akzonobel-shareholders-vote-in-favor-of-intended-merger-with-axalta",
+            "week": "2026-12-07",
+            "tag": "Public sources",
+            "title_en": "AkzoNobel shareholders approve all resolutions for the Axalta merger; combined company to be named Axanzo",
+            "summary_en": "At an extraordinary general meeting on 30 November, AkzoNobel shareholders voted overwhelmingly in favour of all resolutions for the proposed all-share merger with Axalta Coating Systems, covering approval of the merger, amendment of the articles of association, authorisation to issue shares, board appointments and the remuneration policy; Axalta's special general meeting on the same day also approved the merger. The combined company is to be named Axanzo N.V. and is planned to list on Euronext Amsterdam and the New York Stock Exchange under the ticker AXZ; Denise Johnson, Stephan Tanda and Robert Schuchna were appointed non-executive directors of the combined company. Completion still requires regulatory approvals and other closing conditions, and AkzoNobel expects it at the end of 2026 or the beginning of 2027; the UK Competition and Markets Authority confirmed on 25 November that a proposal to sell the European vehicle refinish coatings business could in principle address its concerns, but has yet to issue a final decision, while the European Commission has granted conditional approval.",
+            "relevance_reason_en": "the merger of two of the world's largest coatings makers is entering its final phase, with the International marine coatings brand unaffected in the near term; but post-merger product-line integration and pricing remain longer-term variables worth noting",
+            "note_en": "",
+            "source_text_en": "https://www.akzonobel.com/en/media/media-releases/akzonobel-shareholders-vote-in-favor-of-intended-merger-with-axalta"
+          },
+          {
+            "no": 1,
+            "title": "Force Technology、Hempel 与 Teekay 深化船舶性能合作，以实船数据验证 Hempaguard 硅酮涂层",
+            "date": "2026-11-27",
+            "category": "Company",
+            "summary": "三方延长自 2017 年起的合作，以 Force Technology 的 SeaTrend 船舶性能监测平台，在 Teekay 船队实船运营中测量并验证燃油效率提升与排放表现，重点是船体状况与防污涂层在役性能的归因。Hempel 将用该数据评估其硅酮基 Hempaguard 船体涂层在 Teekay 船队的表现，支持客户在涂层与维护决策上更有依据；Teekay 称合作提供了独立的实船运营视角，有助于在法规落地前就涂层、维护与航次做出决策。平台通过水动力模型对运营数据做归一化处理，以区分涂层效果与航速、海况等干扰因素。",
+            "url": "https://www.shipmanagementinternational.com/news/tbrmz45hnwada7t-czyek-6xhk3-7nld4-ln6lp-86xpj-katwy-dc8nj-dgek5-c8zgn",
+            "relevance": "Medium",
+            "relevance_reason": "硅酮污损释放涂层正从船厂应用数据走向第三方实船验证，性能归因方法本身对选型有参考价值；但合作是既有关系的延续，未发布新涂层产品或性能数字",
+            "note": "待复核（短名单硅酮污损释放体系的在役性能表述；未改评级）",
+            "source_text": "https://www.shipmanagementinternational.com/news/tbrmz45hnwada7t-czyek-6xhk3-7nld4-ln6lp-86xpj-katwy-dc8nj-dgek5-c8zgn",
+            "week": "2026-12-07",
+            "tag": "Public sources",
+            "title_en": "Force Technology, Hempel and Teekay deepen vessel performance collaboration to verify Hempaguard silicone coating with in-service data",
+            "summary_en": "The three partners have extended a collaboration running since 2017, using Force Technology's SeaTrend vessel performance monitoring platform to measure and verify fuel-efficiency gains and emissions performance across Teekay's fleet in real operation, with the focus on attributing hull condition and in-service antifouling coating performance. Hempel will use the data to assess how its silicone-based Hempaguard hull coating performs across Teekay's fleet, giving customers a firmer basis for coating and maintenance decisions; Teekay says the partnership provides an independent view from real operations that helps it decide on coatings, maintenance and voyages well ahead of regulation. The platform normalises operating data through hydrodynamic models to separate coating effects from confounding factors such as speed and sea state.",
+            "relevance_reason_en": "silicone foul-release coatings are moving from shipyard application data towards independent in-service verification, and the performance-attribution method itself is useful for coating selection; but the collaboration extends an existing relationship, with no new coating product or performance figures released",
+            "note_en": "Pending review (shortlist wording on in-service performance of silicone foul-release systems; ratings unchanged)",
+            "source_text_en": "https://www.shipmanagementinternational.com/news/tbrmz45hnwada7t-czyek-6xhk3-7nld4-ln6lp-86xpj-katwy-dc8nj-dgek5-c8zgn"
+          }
+        ],
+        "backfill": false,
+        "counts": {
+          "total": 8,
+          "by_relevance": {
+            "High": 2,
+            "Medium": 4,
+            "Low": 2
+          },
+          "by_category": {
+            "Regulation": 2,
+            "Company": 2,
+            "Product": 1,
+            "Technology": 3
+          }
+        },
+        "title_en": "Industry Feed | 2026-12-07",
+        "coverage_en": "2026-11-23 to 2026-12-07 (Beijing time; mainly the last 7 days, with international product news slightly widened to 14 days)",
+        "nature_en": "Industry news / public sources, not performance data. Content drawn from the \"Antifouling Industry Weekly\", with dates and content checked against the original sources.",
+        "trend_summary_en": "This week's theme is \"the regulatory timetable keeps slipping while technology concentrates on static antifouling and non-toxic routes\": MEPC 85 failed to agree a legal text for the Net-Zero Framework, pushing the vote to 2027 and implementation to 2030, so the point at which hull resistance turns into compliance cost slips again; but the framework itself remains on the table, with a legal text to circulate in January 2027 and MEPC meetings in April and October already timetabled. Meanwhile, regional market access for biocide routes is diverging further: only two weeks after the EU decided not to renew medetomidine, New Zealand's EPA opened a public consultation on importing and using the same substance, with one active ingredient now facing opposite review procedures in different jurisdictions. On technology, \"static\" and \"non-toxic\" are the running themes: a degradable acrylate copolymer coating renews its surface continuously under static conditions without releasing microplastics, and already has South China Sea field data; an anionic amphiphilic copolymer combines antifouling with anti-sediment performance; and the US Navy is funding scalable zwitterionic coatings — but all three routes are still at laboratory or single-site trial stage, with durability and multi-condition validation the shared gap. Products and companies were quieter: International's ice-going coating improves application efficiency rather than antifouling chemistry, the AkzoNobel–Axalta merger is entering its final phase, and Hempel's work with Teekay shows competition in silicone coatings shifting from product parameters towards independent in-service verification.",
+        "source_file_en": "data/industry-feed/2026-12-07.en.md"
+      },
       {
         "week": "2026-11-30",
         "source_file": "data/industry-feed/2026-11-30.md",

@@ -965,7 +965,9 @@
      "claims_en": "Volume solids **64 ± 2%**; typical DFT approx. **80–175 µm** (table lists typical **100 µm**, theoretical spreading rate approx. **6.4 m²/L**); service-period manual states **60 months**; idle on the order of **28–30** days (Oceanic+ series table); issue note April 2026"
     },
     "Dynamic / Globic / Oceanic+（北美手册摘要）": {
-     "product_en": "Dynamic / Globic / Oceanic+ (North America manual excerpt)"
+     "product_en": "Dynamic / Globic / Oceanic+ (North America manual excerpt)",
+     "tech_type_en": "Same family as above",
+     "claims_en": "Dynamic series: medium–high speed, short–medium idle, **90 month**; Globic/NAT: slow steaming and frequent idle, **90 month**; Oceanic+: **60 month**, etc., by segment"
     }
    }
   },
@@ -990,7 +992,10 @@
      "claims_en": "High speed, medium–high activity; as part of a complete system can reach **up to 90 months**; IMO AFS + MEPC.331(76); DFT approx. **75–175 µm** per coat; multi-coat system max total DFT **600 µm** (US TDS 2024-06-27)"
     },
     "**SeaQuantum Plus / Classic / FB**（较早 TDS）": {
-     "product_en": "**SeaQuantum Plus / Classic / FB** (earlier TDS)"
+     "product_en": "**SeaQuantum Plus / Classic / FB** (earlier TDS)",
+     "tech_type_en": "Silicone-based hydrolysing SPC; tin-free",
+     "claims_en": "Plus: medium/high speed **up to 60 months**; Classic: medium speed **60 months**; FB: flat bottom **60 months**; volume solids approx. **47 ± 2%**; DFT **75–150 µm**",
+     "source_en": "Public historical TDS PDF"
     }
    }
   },
@@ -1073,7 +1078,9 @@
      "claims_en": "Volume solids **55.0 ± 2%**; VOC **408 g/L**"
     },
     "**SEAJET 039 Platinum Mono**（游艇）": {
-     "product_en": "**SEAJET 039 Platinum Mono** (yacht)"
+     "product_en": "**SEAJET 039 Platinum Mono** (yacht)",
+     "tech_type_en": "SPC; Japanese resin narrative",
+     "claims_en": "Yachts in high-fouling areas; substrates **except aluminium**; additional-coat description **up to 3 years**; maximum speed context **40 knots**"
     }
    }
   },
