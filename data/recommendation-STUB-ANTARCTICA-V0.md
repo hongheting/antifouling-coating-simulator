@@ -6,7 +6,7 @@
 ## 方法（公开、可复核）
 
 1. 读取 `climate-route-profile.md` / `gcb-route-inventory.md` 中的相对压力与气候带叙述（相对等级，非航次实测）。
-2. 在 `commercial-products.md` 的公开品类中做**定性**拟合（铜系 SPC / 水解 SPC / 污损释放 / 混合），不编造 DFT、污损率或魔法分数。
+2. 在 `commercial-products.md` 的公开品类中做**定性**拟合（冰级耐磨 / 污损释放 / 水解 SPC / 铜系 SPC），不编造 DFT、污损率或魔法分数。
 3. 每条短名单行的 `evidence_tag` 必须保留诚实标签。
 
 ## 禁止
