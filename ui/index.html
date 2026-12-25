@@ -1034,7 +1034,7 @@
     <div class="card">
       <h2 id="ov-howto-h2">怎么用（一页流程）</h2>
       <ol id="ov-howto-list" style="margin:8px 0 0 18px; font-size:.9rem; color:var(--text);">
-        <li>打开<strong>轨 A</strong>：按路线芯片看 JF-602 / 自配丙烯酸 / 粉体表征 / UV-C·超声；性能空格为待测，劣势摘自课题 KB。</li>
+        <li>打开<strong>轨 A</strong>：按体系芯片筛选（环氧 / SPC / 有机硅 / 方法槽）；性能空格为待测。</li>
         <li>打开<strong>轨 B</strong>：点选全球走廊或冷端桩，看相对污损压力（1–5）与策略提示。</li>
         <li>打开<strong>轨 C</strong>：按航线筛选短名单 — 排序是工况拟合，<em>不是</em>魔法最优分。</li>
         <li>打开<strong>文献界</strong>：按技术分类筛选（金属熔覆/喷涂、硅改性、FRC、SPC 铜、水凝胶、UV-C、超声、天然杀生剂等；DOI 可溯源）。</li>
@@ -1218,16 +1218,17 @@
           <h3 style="margin-top:0;" data-i18n="calc1_title">⏱️ A. 杀生剂浸出率与有效防污期计算器 (ISO 10890 / CEPE Mass-Balance)</h3>
           <p class="muted" data-i18n="calc1_desc">根据涂层干膜内活性防污剂总储量与目标临界释放通量，推算理论有效防污寿命与所需的最低干膜厚度（DFT）。</p>
           <div class="preset-row" style="margin-top:8px;margin-bottom:8px;">
-            <button type="button" class="preset-btn calc1-pre" data-wt="40" data-rho="1.85" data-dft="150" data-eff="75" data-flux="10" data-i18n="c1_pre_cu">Cu₂O 控释抗藤壶 (Flux=10 μg/cm²/d)</button>
-            <button type="button" class="preset-btn calc1-pre" data-wt="45" data-rho="1.90" data-dft="180" data-eff="75" data-flux="20" data-i18n="c1_pre_alg">Cu₂O 热带抗藻席 (Flux=20 μg/cm²/d)</button>
-            <button type="button" class="preset-btn calc1-pre" data-wt="3.0" data-rho="1.35" data-dft="60" data-eff="65" data-flux="1.5" data-i18n="c1_pre_ca">CA@MSiO₂ 天然防污微胶囊 (Flux=1.5)</button>
+            <button type="button" class="preset-btn calc1-pre" data-wt="40" data-af="88.8" data-rho="1.85" data-dft="150" data-eff="75" data-flux="10" data-i18n="c1_pre_cu">Cu₂O 控释抗藤壶 (Flux=10 μg/cm²/d)</button>
+            <button type="button" class="preset-btn calc1-pre" data-wt="45" data-af="88.8" data-rho="1.90" data-dft="180" data-eff="75" data-flux="20" data-i18n="c1_pre_alg">Cu₂O 热带抗藻席 (Flux=20 μg/cm²/d)</button>
+            <button type="button" class="preset-btn calc1-pre" data-wt="3.0" data-af="100" data-rho="1.35" data-dft="60" data-eff="65" data-flux="1.5" data-i18n="c1_pre_ca">CA@MSiO₂ 天然防污微胶囊 (Flux=1.5)</button>
           </div>
           <div class="calc-inputs">
-            <label><span data-i18n="c1_in_wt">干膜活性杀生剂质量分数 (wt%)</span><input type="number" id="c1-wt" value="40" min="0.1" max="85" step="0.5" /></label>
+            <label><span data-i18n="c1_in_wt">干膜杀生剂原料含量，如 Cu₂O (wt%)</span><input type="number" id="c1-wt" value="40" min="0.1" max="85" step="0.5" /></label>
+            <label><span data-i18n="c1_in_af">活性成分占原料比例 a (%)</span><input type="number" id="c1-af" value="88.8" min="0.1" max="100" step="0.1" /></label>
             <label><span data-i18n="c1_in_rho">干膜密度 ρ_dry (g/cm³)</span><input type="number" id="c1-rho" value="1.85" min="0.9" max="3.5" step="0.05" /></label>
             <label><span data-i18n="c1_in_dft">干膜厚度 DFT (μm)</span><input type="number" id="c1-dft" value="150" min="10" max="600" step="5" /></label>
             <label><span data-i18n="c1_in_eff">可浸出有效利用率 La (%)</span><input type="number" id="c1-eff" value="75" min="10" max="100" step="5" /></label>
-            <label style="grid-column:1 / -1;"><span data-i18n="c1_in_flux">目标维持浸出通量 J_crit (μg·cm⁻²·d⁻¹)</span><input type="number" id="c1-flux" value="10.0" min="0.1" max="100" step="0.5" /></label>
+            <label><span data-i18n="c1_in_flux">目标维持浸出通量 J_crit (μg·cm⁻²·d⁻¹)</span><input type="number" id="c1-flux" value="10.0" min="0.1" max="100" step="0.5" /></label>
           </div>
           <div class="calc-out" id="c1-out"></div>
         </div>
@@ -1237,9 +1238,9 @@
           <h3 style="margin-top:0;" data-i18n="calc2_title">🧪 B. 颜料体积浓度 (PVC / CPVC)、体积固含与理论涂布率计算器</h3>
           <p class="muted" data-i18n="calc2_desc">输入基料树脂、颜填料/微胶囊与溶剂配比，实时计算 PVC、CPVC、约化颜料体积浓度 Λ = PVC/CPVC 及成膜致密/抛光状态诊断。</p>
           <div class="preset-row" style="margin-top:8px;margin-bottom:8px;">
-            <button type="button" class="preset-btn calc2-pre" data-bw="38" data-br="1.15" data-pw="12" data-pr="2.2" data-oa="28" data-sw="50" data-sr="0.88" data-dft="40" data-i18n="c2_pre_barrier">致密防腐/低掺量环氧 (Λ≈0.35)</button>
-            <button type="button" class="preset-btn calc2-pre" data-bw="24" data-br="1.12" data-pw="42" data-pr="3.6" data-oa="22" data-sw="34" data-sr="0.87" data-dft="120" data-i18n="c2_pre_spc">自抛光 SPC 渗流窗 (Λ≈0.75)</button>
-            <button type="button" class="preset-btn calc2-pre" data-bw="16" data-br="1.15" data-pw="54" data-pr="2.6" data-oa="35" data-sw="30" data-sr="0.88" data-dft="80" data-i18n="c2_pre_over">超临界高填料区 (Λ>1.0 脆裂风险)</button>
+            <button type="button" class="preset-btn calc2-pre" data-bw="38" data-br="1.15" data-pw="12" data-pr="2.2" data-oa="28" data-sw="50" data-sr="0.88" data-dft="40" data-i18n="c2_pre_barrier">致密防腐/低掺量环氧</button>
+            <button type="button" class="preset-btn calc2-pre" data-bw="24" data-br="1.12" data-pw="42" data-pr="3.6" data-oa="22" data-sw="34" data-sr="0.87" data-dft="120" data-i18n="c2_pre_spc">自抛光 SPC 渗流窗</button>
+            <button type="button" class="preset-btn calc2-pre" data-bw="16" data-br="1.15" data-pw="54" data-pr="2.6" data-oa="35" data-sw="30" data-sr="0.88" data-dft="80" data-i18n="c2_pre_over">超临界高填料区，脆裂风险</button>
           </div>
           <div class="calc-inputs">
             <label><span data-i18n="c2_in_bw">基料树脂干重 W_binder (g)</span><input type="number" id="c2-bw" value="38" min="1" max="500" step="1" /></label>
@@ -1284,8 +1285,8 @@
           <thead>
             <tr>
               <th>ID / 路线</th>
-              <th>CA%</th>
-              <th>BYK%</th>
+              <th>填料 / CA%</th>
+              <th>分散剂%</th>
               <th>拉拔 MPa</th>
               <th>EIS</th>
               <th>HPLC</th>
@@ -1821,18 +1822,36 @@
 
   /* Lab table + basecoat chips */
   let labBaseActive = '';
+  /* 列名兼容：公开示例 CSV 用新列名（filler_wt_pct 等），完整数据集用旧列名 */
+  const LAB_COLS = {
+    filler: ['CA_MSiO2_wt_pct', 'filler_wt_pct'],
+    dispersant: ['BYK_rel_to_particle_pct', 'dispersant_rel_pct'],
+    hplc: ['hplc_CA_ug_mL_or_flux', 'hplc_analyte_note']
+  };
+  function labCol(r, key) {
+    for (const f of LAB_COLS[key]) {
+      const v = F(r, f);
+      if (String(v).trim() !== '') return v;
+    }
+    return '';
+  }
   function labBaseKey(basecoat) {
     const b = (basecoat || '');
     if (b.includes('JF-602') || b.startsWith('JF-602')) return 'jf602';
     if (b.includes('丙烯酸') || b.includes('松香')) return 'acrylic';
     if (b.includes('粉体') || b.includes('CA@MSiO')) return 'powder';
     if (b.includes('UV-C') || b.includes('超声') || b.includes('主动')) return 'active';
+    if (/SPC|自抛光/.test(b)) return 'spc';
+    if (/有机硅|硅酮|污损释放|FRC/.test(b)) return 'frc';
+    if (b.includes('环氧')) return 'epoxy';
+    if (/方法槽|释放几何/.test(b)) return 'method';
     return 'other';
   }
-  function labBasePill(basecoat) {
+  function labBasePill(r) {
+    const basecoat = r.basecoat;
     const k = labBaseKey(basecoat);
     const cls = k === 'acrylic' ? 'acrylic' : k === 'powder' ? 'powder' : k === 'jf602' ? '' : 'other';
-    const lbl = (window.CUR_LANG === 'en' && BASE_EN_MAP[basecoat]) ? BASE_EN_MAP[basecoat] : (basecoat || '—');
+    const lbl = (window.CUR_LANG === 'en' && BASE_EN_MAP[basecoat]) ? BASE_EN_MAP[basecoat] : (F(r, 'basecoat') || '—');
     return '<span class="base-pill ' + cls + '">' + escapeHtml(lbl) + '</span>';
   }
   function buildLabBaseChips() {
@@ -1845,6 +1864,10 @@
       { key: 'acrylic', zh: en ? 'Custom Acrylic' : '自配丙烯酸' },
       { key: 'powder', zh: en ? 'CA@MSiO₂ Powder' : 'CA@MSiO₂粉体' },
       { key: 'active', zh: en ? 'UV-C / Ultrasound' : 'UV-C/超声' },
+      { key: 'epoxy', zh: en ? '2K Epoxy' : '双组分环氧' },
+      { key: 'spc', zh: en ? 'SPC' : '自抛光 SPC' },
+      { key: 'frc', zh: en ? 'Silicone FRC' : '有机硅 FRC' },
+      { key: 'method', zh: en ? 'Method Slots' : '方法槽' },
       { key: 'other', zh: en ? 'Controls / Other' : '对照/其他' },
     ];
     const counts = {};
@@ -1852,7 +1875,7 @@
       const k = labBaseKey(r.basecoat);
       counts[k] = (counts[k] || 0) + 1;
     });
-    chips.innerHTML = groups.map(g => {
+    chips.innerHTML = groups.filter(g => g.key === '' || counts[g.key]).map(g => {
       const n = g.key === '' ? (D.lab || []).length : (counts[g.key] || 0);
       const active = (labBaseActive === g.key) ? ' active' : '';
       return '<button type="button" class="chip' + active + '" data-key="' + g.key + '">' +
@@ -1875,7 +1898,7 @@
       const tags = [r.pull_off_tag, r.eis_tag, r.hplc_tag, r.microcosm_tag].join(' ');
       if (tagF && !tags.includes(tagF)) return false;
       if (q) {
-        const hay = [r.formulation_id, r.basecoat, r.note, r.uncertainty, r.disadvantage_notes, r.safety_flags].join(' ').toLowerCase();
+        const hay = [r.formulation_id].concat(['basecoat', 'note', 'uncertainty', 'disadvantage_notes', 'safety_flags'].flatMap(f => [r[f], r[f + '_en']])).join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -1886,12 +1909,12 @@
       const meta = [F(r, 'uncertainty'), F(r, 'note')].filter(Boolean).join(' · ');
       const safety = F(r, 'safety_flags');
       return `<tr>
-      <td><div class="id">${escapeHtml(r.formulation_id)}</div>${labBasePill(r.basecoat)}</td>
-      <td>${escapeHtml(F(r, 'CA_MSiO2_wt_pct')||'—')}</td>
-      <td>${escapeHtml(F(r, 'BYK_rel_to_particle_pct')||'—')}</td>
+      <td><div class="id">${escapeHtml(r.formulation_id)}</div>${labBasePill(r)}</td>
+      <td>${escapeHtml(labCol(r, 'filler')||'—')}</td>
+      <td>${escapeHtml(labCol(r, 'dispersant')||'—')}</td>
       <td>${cellVal(F(r, 'pull_off_MPa'), r.pull_off_tag)}</td>
       <td>${cellVal(F(r, 'eis_note'), r.eis_tag)}</td>
-      <td>${cellVal(F(r, 'hplc_CA_ug_mL_or_flux'), r.hplc_tag)}</td>
+      <td>${cellVal(labCol(r, 'hplc'), r.hplc_tag)}</td>
       <td>${cellVal(F(r, 'microcosm_relative_fouling'), r.microcosm_tag)}</td>
       <td><div class="lab-meta">${escapeHtml(meta)}</div>
           ${disadv ? '<div class="disadv"><strong>' + (enL ? 'Caveats / Bounds: ' : '劣势/边界：') + '</strong>' + escapeHtml(disadv) + '</div>' : ''}
@@ -2004,9 +2027,10 @@
       box.innerHTML = '<p class="empty">' + (enR ? 'No shortlist rows for this profile yet.' : '该剖面暂无短名单行。') + '</p>';
       return;
     }
-    box.innerHTML = items.map(r => `
-      <div class="rank-item rank-${escapeHtml(r.rank)}">
-        <div class="rank-num">${escapeHtml(r.rank)}</div>
+    /* CSV 的 rank 是全表流水号，界面显示该航线内的名次 */
+    box.innerHTML = items.map((r, i) => `
+      <div class="rank-item rank-${i + 1}">
+        <div class="rank-num">${i + 1}</div>
         <div>
           <div class="title">${escapeHtml(F(r, 'name'))}
             <span class="type-chip ${typeChipClass(r.type)}">${escapeHtml(typeLabel(r.type))}</span>
@@ -2235,6 +2259,7 @@
 
   function renderCatalog() {
     let items = (D.catalog || []).slice().sort((a,b) => Number(a.rank) - Number(b.rank));
+    const posOf = new Map(items.map((r, i) => [r, i + 1]));
     if (commCatActive) items = items.filter(r => r.category_key === commCatActive);
     const box = document.getElementById('catalog-list');
     if (!box) return;
@@ -2244,12 +2269,12 @@
       return;
     }
     box.innerHTML = items.map(r => `
-      <div class="rank-item rank-${escapeHtml(String(Math.min(4, Number(r.rank)||4)))}">
-        <div class="rank-num">${escapeHtml(r.rank)}</div>
+      <div class="rank-item rank-${Math.min(4, posOf.get(r))}">
+        <div class="rank-num">${posOf.get(r)}</div>
         <div>
           <div class="title">${escapeHtml(F(r, 'name'))}
             <span class="type-chip ${typeChipClass(r.type)}">${escapeHtml(typeLabel(r.type))}</span>
-            ${r.category_zh ? '<span class="cat-pill">' + escapeHtml((enC && window.COMM_CAT_EN_MAP && window.COMM_CAT_EN_MAP[r.category_key]) ? window.COMM_CAT_EN_MAP[r.category_key] : r.category_zh) + '</span>' : ''}
+            ${r.category_zh ? '<span class="cat-pill">' + escapeHtml((enC && window.COMM_CAT_EN_MAP && window.COMM_CAT_EN_MAP[r.category_key]) ? window.COMM_CAT_EN_MAP[r.category_key] : F(r, 'category_zh')) + '</span>' : ''}
           </div>
           <div class="meta">${enC ? 'Evidence Tags ' : '证据标签 '}${tagHtml(r.evidence_tag)}</div>
           <div class="caveat"><strong>${enC ? 'Caveats: ' : '局限：'}</strong>${escapeHtml(F(r, 'caveats'))}</div>
@@ -2879,16 +2904,16 @@
       [adhScore, releaseScore, smoothness, barrierScore, staticAfScore]
     );
 
-    /* Find closest Track A lab slot */
-    let bestRow = D.lab[0], bestDist = 1e9;
-    D.lab.forEach(r => {
-      const rKey = labBaseKey(r.basecoat);
+    /* Find closest Track A lab slot — 只在同一树脂体系内比较；没有同体系槽位就如实说明 */
+    const SLOT_FAMILY = { epoxy: ['jf602', 'epoxy'], acrylic: ['acrylic', 'spc'], silicone: ['frc'], hybrid: ['hybrid'] };
+    let bestRow = null, bestDist = 1e9;
+    (D.lab || []).forEach(r => {
+      if (!(SLOT_FAMILY[resin] || []).includes(labBaseKey(r.basecoat))) return;
       let d = 0;
-      if ((resin === 'epoxy' && rKey !== 'jf602') || (resin === 'acrylic' && rKey !== 'acrylic')) d += 15;
-      const rCa = parseFloat(r.CA_MSiO2_wt_pct);
+      const rCa = parseFloat(labCol(r, 'filler'));
       if (!isNaN(rCa)) d += Math.abs(rCa - ca) * 2.5;
-      else if (ca > 0) d += 6;
-      const rByk = parseFloat(r.BYK_rel_to_particle_pct);
+      else if (ca > 0) d += ca * 2.5 + 1; /* 未标填料量的行按 0% 计，再加 1 分不确定度 */
+      const rByk = parseFloat(labCol(r, 'dispersant'));
       if (!isNaN(rByk)) d += Math.abs(rByk - byk) * 1.5;
       if (d < bestDist) { bestDist = d; bestRow = r; }
     });
@@ -2930,6 +2955,10 @@
         renderLab();
         goTab('lab');
       };
+    } else {
+      matchBox.innerHTML = '<div class="muted">' + (en
+        ? 'Track A has no slot for this resin system yet.'
+        : '轨 A 暂无该树脂体系的槽位。') + '</div>';
     }
 
     const cards = [
@@ -3135,23 +3164,32 @@
   });
 
   /* --- Workbench 3: Global Formulator's Engineering Calculators --- */
+  /* 0 是有效输入；只有空白或非数字才用 fallback（旧写法 `|| 默认值` 会把 0 换成默认值） */
+  function numIn(id, fallback, min) {
+    const v = parseFloat(document.getElementById(id).value);
+    return Math.max(min, Number.isFinite(v) ? v : fallback);
+  }
+
   function renderCalc1() {
     const en = window.CUR_LANG === 'en';
-    const wt = Math.max(0.1, parseFloat(document.getElementById('c1-wt').value) || 40);
-    const rho = Math.max(0.5, parseFloat(document.getElementById('c1-rho').value) || 1.85);
-    const dft = Math.max(5, parseFloat(document.getElementById('c1-dft').value) || 150);
-    const eff = Math.max(5, Math.min(100, parseFloat(document.getElementById('c1-eff').value) || 75));
-    const flux = Math.max(0.1, parseFloat(document.getElementById('c1-flux').value) || 10);
+    const wt = numIn('c1-wt', 40, 0.1);
+    const af = Math.min(100, numIn('c1-af', 100, 0.1));
+    const rho = numIn('c1-rho', 1.85, 0.5);
+    const dft = numIn('c1-dft', 150, 5);
+    const eff = Math.min(100, numIn('c1-eff', 75, 5));
+    const flux = numIn('c1-flux', 10, 0.1);
 
+    /* 活性成分在干膜中的 wt% = 原料 wt% × 活性成分占比 a（Cu₂O 以 Cu 计：2×63.546/143.09 = 88.8%） */
+    const wtActive = wt * (af / 100);
     /* Mass per cm2: DFT(um) * 1e-4 cm * rho(g/cm3) * (wt/100) * 1000 mg/g = DFT * rho * wt * 0.001 mg/cm2 */
-    const totalMgCm2 = dft * rho * wt * 0.001;
+    const totalMgCm2 = dft * rho * wtActive * 0.001;
     const effMgCm2 = totalMgCm2 * (eff / 100);
     const lifeDays = (effMgCm2 * 1000) / flux;
     const lifeMonths = lifeDays / 30.4375;
 
     /* Required DFT for 36m (1096d) and 60m (1826d) */
-    const reqDft36 = (1096 * flux) / (rho * wt * (eff / 100));
-    const reqDft60 = (1826 * flux) / (rho * wt * (eff / 100));
+    const reqDft36 = (1096 * flux) / (rho * wtActive * (eff / 100));
+    const reqDft60 = (1826 * flux) / (rho * wtActive * (eff / 100));
 
     document.getElementById('c1-out').innerHTML = `
       <div class="calc-out-grid">
@@ -3160,13 +3198,14 @@
         <div class="calc-stat"><div class="ck">${en ? 'Min. DFT for 36m / 60m Cycle' : '36个月 / 60个月坞期所需最低 DFT'}</div><div class="cv">${Math.ceil(reqDft36)} / ${Math.ceil(reqDft60)} <span style="font-size:.75rem;">μm</span></div></div>
       </div>
       <div class="muted" style="font-size:.74rem;">${en
-        ? 'Formula (ISO 10890 / CEPE Mass-Balance): M_eff = DFT × ρ_dry × (wt%/100) × (La%/100); Service Life t = M_eff / J_crit. Actual field lifetime depends on seawater temperature, pH, salinity, and vessel speed.'
-        : '计算依据（ISO 10890 / CEPE 质量平衡法）：可浸出储量 M_eff = DFT × ρ_dry × wt% × La%，理论寿命 t = M_eff / J_crit。注：低掺量微胶囊体系若无连续补给，难以维持高通量长坞期。'}</div>`;
+        ? 'Formula (ISO 10890 / CEPE Mass-Balance): M_eff = DFT × ρ_dry × wt% × a × La; Service Life t = M_eff / J_crit. a = active fraction in the ingredient (Cu₂O as Cu: 88.8%; for microcapsules enter the CA loading); J_crit must use the same basis. Actual field lifetime depends on seawater temperature, pH, salinity, and vessel speed.'
+        : '计算依据（ISO 10890 / CEPE 质量平衡法）：可浸出储量 M_eff = DFT × ρ_dry × wt% × a × La，理论寿命 t = M_eff / J_crit。a 为活性成分占比（Cu₂O 以 Cu 计为 88.8%；微胶囊请填 CA 负载率），J_crit 须用同一口径。注：低掺量微胶囊体系若无连续补给，难以维持高通量长坞期。'}</div>`;
   }
 
   document.querySelectorAll('.calc1-pre').forEach(btn => {
     btn.addEventListener('click', () => {
       document.getElementById('c1-wt').value = btn.dataset.wt;
+      document.getElementById('c1-af').value = btn.dataset.af;
       document.getElementById('c1-rho').value = btn.dataset.rho;
       document.getElementById('c1-dft').value = btn.dataset.dft;
       document.getElementById('c1-eff').value = btn.dataset.eff;
@@ -3174,34 +3213,40 @@
       renderCalc1();
     });
   });
-  ['c1-wt', 'c1-rho', 'c1-dft', 'c1-eff', 'c1-flux'].forEach(id => {
+  ['c1-wt', 'c1-af', 'c1-rho', 'c1-dft', 'c1-eff', 'c1-flux'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('input', renderCalc1);
   });
 
-  function renderCalc2() {
-    const en = window.CUR_LANG === 'en';
-    const bw = Math.max(0.1, parseFloat(document.getElementById('c2-bw').value) || 38);
-    const br = Math.max(0.5, parseFloat(document.getElementById('c2-br').value) || 1.15);
-    const pw = Math.max(0, parseFloat(document.getElementById('c2-pw').value) || 12);
-    const pr = Math.max(0.3, parseFloat(document.getElementById('c2-pr').value) || 2.2);
-    const oa = Math.max(2, parseFloat(document.getElementById('c2-oa').value) || 28);
-    const sw = Math.max(0, parseFloat(document.getElementById('c2-sw').value) || 50);
-    const sr = Math.max(0.5, parseFloat(document.getElementById('c2-sr').value) || 0.88);
-    const dft = Math.max(5, parseFloat(document.getElementById('c2-dft').value) || 40);
-
-    const vb = bw / br;
-    const vp = pw / pr;
-    const vs = sw / sr;
+  function pvcModel(p) {
+    const vb = p.bw / p.br;
+    const vp = p.pw / p.pr;
+    const vs = p.sw / p.sr;
     const vDry = vb + vp;
     const vWet = vDry + vs;
-
     const pvc = vDry > 0 ? (vp / vDry) * 100 : 0;
-    /* CPVC = 1 / (1 + (OA * rho_pig) / (93.5 * 0.935)) */
-    const cpvc = (1 / (1 + (oa * pr) / 87.4)) * 100;
-    const lambda = cpvc > 0 ? pvc / cpvc : 0;
-    const volSolids = vWet > 0 ? (vDry / vWet) * 100 : 100;
-    const vocGL = vWet > 0 ? (sw / vWet) * 1000 : 0;
+    /* CPVC = 1 / (1 + OA * rho_pig / 93.5)；93.5 = 100 × 亚麻油密度 0.935，不要再乘一次 0.935 */
+    const cpvc = (1 / (1 + (p.oa * p.pr) / 93.5)) * 100;
+    return {
+      pvc, cpvc,
+      lambda: cpvc > 0 ? pvc / cpvc : 0,
+      volSolids: vWet > 0 ? (vDry / vWet) * 100 : 100,
+      vocGL: vWet > 0 ? (p.sw / vWet) * 1000 : 0
+    };
+  }
+
+  function renderCalc2() {
+    const en = window.CUR_LANG === 'en';
+    const dft = numIn('c2-dft', 40, 5);
+    const { pvc, cpvc, lambda, volSolids, vocGL } = pvcModel({
+      bw: numIn('c2-bw', 38, 0.1),
+      br: numIn('c2-br', 1.15, 0.5),
+      pw: numIn('c2-pw', 0, 0),
+      pr: numIn('c2-pr', 2.2, 0.3),
+      oa: numIn('c2-oa', 28, 2),
+      sw: numIn('c2-sw', 0, 0),
+      sr: numIn('c2-sr', 0.88, 0.5)
+    });
     const theoSpread = (volSolids * 10) / dft;
 
     let regimeZh = '致密屏障成膜区（Λ < 0.60）：树脂充分包覆颗粒，高阻抗/高附着，但内部防污剂渗流通道受限。';
@@ -3227,6 +3272,14 @@
       <div style="font-size:.77rem;font-weight:650;color:${regCol};">${escapeHtml(en ? regimeEn : regimeZh)}</div>`;
   }
 
+  /* 预设按钮上的 Λ 由预设参数实时算出，不再手写，避免与结果对不上 */
+  function labelPvcPresets(dict) {
+    document.querySelectorAll('.calc2-pre').forEach(btn => {
+      const d = btn.dataset, p = {};
+      ['bw', 'br', 'pw', 'pr', 'oa', 'sw', 'sr'].forEach(k => { p[k] = parseFloat(d[k]); });
+      btn.textContent = dict[d.i18n] + ' (Λ≈' + pvcModel(p).lambda.toFixed(2) + ')';
+    });
+  }
   document.querySelectorAll('.calc2-pre').forEach(btn => {
     btn.addEventListener('click', () => {
       document.getElementById('c2-bw').value = btn.dataset.bw;
@@ -3258,7 +3311,8 @@
   }
   const labCsvBtn = document.getElementById('lab-export-csv');
   if (labCsvBtn) labCsvBtn.addEventListener('click', () => {
-    const cols = ['formulation_id','basecoat','CA_MSiO2_wt_pct','BYK_rel_to_particle_pct','DFT_um','substrate','pull_off_MPa','pull_off_tag','eis_note','eis_tag','hplc_CA_ug_mL_or_flux','hplc_tag','microcosm_relative_fouling','microcosm_tag','disadvantage_notes','note'];
+    /* 直接取数据里的真实列名，CSV 改列后导出不会变空列 */
+    const cols = Object.keys((D.lab || [])[0] || {}).filter(k => !/_en$/.test(k));
     downloadCsv('marinecoatsim-trackA-lab.csv', cols, (D.lab||[]).map(r => cols.map(c => r[c])));
   });
   const litCsvBtn = document.getElementById('lit-export-csv');
@@ -3381,16 +3435,17 @@
       c1_pre_cu: 'Cu₂O 控释抗藤壶 (Flux=10 μg/cm²/d)',
       c1_pre_alg: 'Cu₂O 热带抗藻席 (Flux=20 μg/cm²/d)',
       c1_pre_ca: 'CA@MSiO₂ 天然防污微胶囊 (Flux=1.5)',
-      c1_in_wt: '干膜活性杀生剂质量分数 (wt%)',
+      c1_in_wt: '干膜杀生剂原料含量，如 Cu₂O (wt%)',
+      c1_in_af: '活性成分占原料比例 a (%)',
       c1_in_rho: '干膜密度 ρ_dry (g/cm³)',
       c1_in_dft: '干膜厚度 DFT (μm)',
       c1_in_eff: '可浸出有效利用率 La (%)',
       c1_in_flux: '目标维持浸出通量 J_crit (μg·cm⁻²·d⁻¹)',
       calc2_title: '🧪 B. 颜料体积浓度 (PVC / CPVC)、体积固含与理论涂布率计算器',
       calc2_desc: '输入基料树脂、颜填料/微胶囊与溶剂配比，实时计算 PVC、CPVC、约化颜料体积浓度 Λ = PVC/CPVC 及成膜致密/抛光状态诊断。',
-      c2_pre_barrier: '致密防腐/低掺量环氧 (Λ≈0.35)',
-      c2_pre_spc: '自抛光 SPC 渗流窗 (Λ≈0.75)',
-      c2_pre_over: '超临界高填料区 (Λ>1.0 脆裂风险)',
+      c2_pre_barrier: '致密防腐/低掺量环氧',
+      c2_pre_spc: '自抛光 SPC 渗流窗',
+      c2_pre_over: '超临界高填料区，脆裂风险',
       c2_in_bw: '基料树脂干重 W_binder (g)',
       c2_in_br: '树脂密度 ρ_binder (g/cm³)',
       c2_in_pw: '颜填料/微胶囊总重 W_pig (g)',
@@ -3502,16 +3557,17 @@
       c1_pre_cu: 'Cu₂O Barnacle Control (Flux=10 μg/cm²/d)',
       c1_pre_alg: 'Cu₂O Tropical Algae Control (Flux=20 μg/cm²/d)',
       c1_pre_ca: 'CA@MSiO₂ Natural Microcapsule (Flux=1.5)',
-      c1_in_wt: 'Dry-Film Active Biocide Mass Fraction (wt%)',
+      c1_in_wt: 'Dry-Film Biocidal Ingredient, e.g. Cu₂O (wt%)',
+      c1_in_af: 'Active Fraction in Ingredient a (%)',
       c1_in_rho: 'Dry-Film Density ρ_dry (g/cm³)',
       c1_in_dft: 'Dry Film Thickness DFT (μm)',
       c1_in_eff: 'Leachable Utilization Fraction La (%)',
       c1_in_flux: 'Target Critical Leaching Flux J_crit (μg·cm⁻²·d⁻¹)',
       calc2_title: '🧪 B. Pigment Volume Concentration (PVC / CPVC), Volume Solids & Coverage Calculator',
       calc2_desc: 'Input binder, pigment/microcapsule, and solvent weights/densities to compute PVC, CPVC, reduced PVC (Λ = PVC/CPVC), and film percolation regime.',
-      c2_pre_barrier: 'Dense Barrier / Low-Filler Epoxy (Λ≈0.35)',
-      c2_pre_spc: 'Self-Polishing SPC Percolation Window (Λ≈0.75)',
-      c2_pre_over: 'Above-CPVC High-Filler Regime (Λ>1.0 Brittle)',
+      c2_pre_barrier: 'Dense Barrier / Low-Filler Epoxy',
+      c2_pre_spc: 'Self-Polishing SPC Percolation Window',
+      c2_pre_over: 'Above-CPVC High-Filler Regime, Brittle',
       c2_in_bw: 'Binder Dry Mass W_binder (g)',
       c2_in_br: 'Binder Density ρ_binder (g/cm³)',
       c2_in_pw: 'Pigment / Filler Total Mass W_pig (g)',
@@ -3561,6 +3617,7 @@
       const k = el.getAttribute('data-i18n');
       if (dict[k]) el.textContent = dict[k];
     });
+    labelPvcPresets(dict);
 
     /* Header & Honesty Banner */
     document.getElementById('app-title-text').textContent = en
@@ -3799,8 +3856,8 @@
       : 'MarineCoatSim · 防污涂料配方模拟器 | Open Antifouling Coating Simulator & Evidence Benchmark';
     setTxt('#ov-howto-h2', '怎么用（一页流程）', 'How to Use (One-Page Workflow)');
     setH('#ov-howto-list',
-      '<li>打开<strong>轨 A</strong>：按路线芯片看 JF-602 / 自配丙烯酸 / 粉体表征 / UV-C·超声；性能空格为待测，劣势摘自课题 KB。</li><li>打开<strong>轨 B</strong>：点选全球走廊或冷端桩，看相对污损压力（1–5）与策略提示。</li><li>打开<strong>轨 C</strong>：按航线筛选短名单 — 排序是工况拟合，<em>不是</em>魔法最优分。</li><li>打开<strong>文献界</strong>：按技术分类筛选（金属熔覆/喷涂、硅改性、FRC、SPC 铜、水凝胶、UV-C、超声、天然杀生剂等；DOI 可溯源）。</li><li>打开<strong>商用·技术</strong>：主流市售产品线 + UV-C/超声辅助技术 + 全球目录候选。</li><li>打开<strong>行业动态</strong>：按周查看法规/企业/产品/技术动态（来自「防污行业周报」，公开资料，非性能数据）。</li><li>任何数值旁看标签颜色：实测 / 待测 / 厂家标称 / 粗估观察 / 文献界 / 相对等级 …</li>',
-      '<li>Open <strong>Track A</strong>: browse by route chip — JF-602 / custom acrylic / powder characterization / UV-C · ultrasound; empty performance cells are pending, and caveats come from the project KB.</li><li>Open <strong>Track B</strong>: click a global corridor or cold-end stub to see relative fouling stress (1–5) and strategy hints.</li><li>Open <strong>Track C</strong>: filter shortlists by route — the ranking is operational fit, <em>not</em> a magic best score.</li><li>Open <strong>Literature Bounds</strong>: filter by technology category (metal cladding/spraying, silicone-modified, FRC, copper SPC, hydrogels, UV-C, ultrasound, natural biocides, etc.; DOIs traceable).</li><li>Open <strong>Commercial &amp; Tech</strong>: mainstream commercial product lines + UV-C/ultrasound auxiliary tech + global catalog candidates.</li><li>Open <strong>Industry Feed</strong>: weekly regulation / company / product / technology updates (from the weekly antifouling industry brief; public sources, not performance data).</li><li>Check the tag color next to any value: Measured / Pending / OEM Nominal / Rough Obs. / Lit. Bound / Relative Tier …</li>');
+      '<li>打开<strong>轨 A</strong>：按体系芯片筛选（环氧 / SPC / 有机硅 / 方法槽）；性能空格为待测。</li><li>打开<strong>轨 B</strong>：点选全球走廊或冷端桩，看相对污损压力（1–5）与策略提示。</li><li>打开<strong>轨 C</strong>：按航线筛选短名单 — 排序是工况拟合，<em>不是</em>魔法最优分。</li><li>打开<strong>文献界</strong>：按技术分类筛选（金属熔覆/喷涂、硅改性、FRC、SPC 铜、水凝胶、UV-C、超声、天然杀生剂等；DOI 可溯源）。</li><li>打开<strong>商用·技术</strong>：主流市售产品线 + UV-C/超声辅助技术 + 全球目录候选。</li><li>打开<strong>行业动态</strong>：按周查看法规/企业/产品/技术动态（来自「防污行业周报」，公开资料，非性能数据）。</li><li>任何数值旁看标签颜色：实测 / 待测 / 厂家标称 / 粗估观察 / 文献界 / 相对等级 …</li>',
+      '<li>Open <strong>Track A</strong>: filter by system chip (epoxy / SPC / silicone / method slots); empty performance cells are pending.</li><li>Open <strong>Track B</strong>: click a global corridor or cold-end stub to see relative fouling stress (1–5) and strategy hints.</li><li>Open <strong>Track C</strong>: filter shortlists by route — the ranking is operational fit, <em>not</em> a magic best score.</li><li>Open <strong>Literature Bounds</strong>: filter by technology category (metal cladding/spraying, silicone-modified, FRC, copper SPC, hydrogels, UV-C, ultrasound, natural biocides, etc.; DOIs traceable).</li><li>Open <strong>Commercial &amp; Tech</strong>: mainstream commercial product lines + UV-C/ultrasound auxiliary tech + global catalog candidates.</li><li>Open <strong>Industry Feed</strong>: weekly regulation / company / product / technology updates (from the weekly antifouling industry brief; public sources, not performance data).</li><li>Check the tag color next to any value: Measured / Pending / OEM Nominal / Rough Obs. / Lit. Bound / Relative Tier …</li>');
     setTxt('#ov-tag-legend summary', '标签图例', 'Tag Legend');
     document.querySelectorAll('#ov-tag-legend .tag').forEach(sp => {
       const m = [...sp.classList].find(c => c.startsWith('tag-') && c !== 'tag-public');
@@ -3846,10 +3903,14 @@
       bfSel.value = keepB;
     }
 
+    [['lab-search', 'ID / 基漆 / 劣势 / 备注…', 'ID / basecoat / caveats / notes…'],
+      ['brand-search', '产品线 / SPC / FRC…', 'Product line / SPC / FRC…'],
+      ['sch-search', '姓名 / 机构 / 国家 / 代表作…', 'Name / affiliation / country / work…']
+    ].forEach(([id, zh, enP]) => { const el = document.getElementById(id); if (el) el.placeholder = en ? enP : zh; });
     const labThs = document.querySelectorAll('#lab-table thead th');
     const labThText = en
-      ? ['ID / Route', 'CA wt%', 'BYK %', 'Pull-off (MPa)', 'EIS Impedance', 'HPLC Flux', 'Microcosm / Char.', 'Notes · Caveats · Safety']
-      : ['ID / 路线', 'CA%', 'BYK%', '拉拔 MPa', 'EIS', 'HPLC', '微宇宙 / 表征', '备注 · 劣势'];
+      ? ['ID / System', 'Filler / CA wt%', 'Dispersant %', 'Pull-off (MPa)', 'EIS Impedance', 'HPLC Flux', 'Microcosm / Char.', 'Notes · Caveats · Safety']
+      : ['ID / 体系', '填料 / CA%', '分散剂%', '拉拔 MPa', 'EIS', 'HPLC', '微宇宙 / 表征', '备注 · 劣势'];
     labThs.forEach((th, i) => { if (labThText[i]) th.textContent = labThText[i]; });
 
     const schThs = document.querySelectorAll('#sch-table thead th');

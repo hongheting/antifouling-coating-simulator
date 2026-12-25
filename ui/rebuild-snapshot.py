@@ -646,6 +646,24 @@ def _clean_workspace_paths(obj):
 
 snap = _clean_workspace_paths(snap)
 
+def is_example_row(row):
+    """公开示例行：轨 A 以 EX- 开头，轨 C / 目录的中文名以「示例」开头。"""
+    return str(row.get('formulation_id') or '').startswith('EX-') or str(row.get('name') or '').startswith('示例')
+
+def apply_example_i18n(snap, texts):
+    """按中文原文匹配示例行译文（ui/i18n-en-example.json）。
+
+    原文改了就匹配不上、回退显示中文，不会像按 rank 匹配那样串到别的条目。
+    """
+    for sec in ('lab', 'recommendations', 'catalog'):
+        for row in snap.get(sec, []):
+            if not is_example_row(row):
+                continue
+            for k, v in list(row.items()):
+                if isinstance(v, str) and not k.endswith(('_en', '_tag')) and v in texts:
+                    row[k + '_en'] = texts[v]
+    return snap
+
 def apply_i18n_overlay(snap, overlay):
     """Merge English companion fields from ui/i18n-en.json into the snapshot.
 
@@ -659,6 +677,9 @@ def apply_i18n_overlay(snap, overlay):
             row.update(o)
     for sec in ('recommendations', 'catalog'):
         for row in snap.get(sec, []):
+            # 译文按「航线#rank」匹配，示例行会撞上课题数据的译文，必须跳过
+            if is_example_row(row):
+                continue
             key = str(row.get('matched_profile_id')) + '#' + str(row.get('rank'))
             o = overlay.get('recommendations', {}).get(key)
             if o:
@@ -721,6 +742,10 @@ _overlay_path = UI / "i18n-en.json"
 if _overlay_path.exists():
     snap = apply_i18n_overlay(snap, json.loads(_overlay_path.read_text(encoding="utf-8")))
     print("i18n EN overlay applied from", _overlay_path)
+_example_path = UI / "i18n-en-example.json"
+if _example_path.exists():
+    snap = apply_example_i18n(snap, json.loads(_example_path.read_text(encoding="utf-8")))
+    print("i18n EN example texts applied from", _example_path)
 
 (UI / "data-snapshot.json").write_text(
     json.dumps(snap, ensure_ascii=False, indent=2), encoding="utf-8"
