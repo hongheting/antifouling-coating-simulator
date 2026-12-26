@@ -969,7 +969,6 @@
       <div>
         <h2>防污涂料配方模拟器</h2>
         <p class="lead">面向海洋防污涂层研究的三轨证据面板：轨 A 实验室剂量—代理性能、轨 B 全球航线相对污损压力、轨 C 证据短名单，并汇集文献界、商用技术与行业动态。</p>
-        <div class="notice">⚠ 模拟 ≠ 实测 · 所有数值均带证据标签，非实验室报告值或航次污损率</div>
       </div>
       <svg class="hero-art" viewBox="0 0 210 130" aria-hidden="true">
         <defs>
@@ -998,7 +997,7 @@
         <h2 style="margin-bottom:0;" data-i18n="ov_sim_title">⚡ 交互式配方沙盒与防污工程计算器（全球同行通用工具箱）</h2>
         <button type="button" class="linkbtn" id="ov-sim-goto" data-i18n="ov_sim_btn">打开完整交互工作台 →</button>
       </div>
-      <p class="muted" style="margin-top:4px;" data-i18n="ov_sim_desc">不仅是静态文献与数据看板——拖动滑块即可实时推演微胶囊/杀生剂掺量、分散剂与干膜厚度包络，耦合航速与港停时间做情景筛选（轨C为静态参考案例），或使用 ISO 10890 质量平衡法与 PVC/CPVC 配方计算器。</p>
+      <p class="muted" style="margin-top:4px;" data-i18n="ov_sim_desc">不仅是静态文献与数据看板——拖动滑块即可实时推演微胶囊/杀生剂掺量、分散剂与干膜厚度包络，耦合航速与港停时间做情景筛选（轨C为静态参考案例），或使用活性物质储量与理想供给上限及 PVC/CPVC 配方计算器。</p>
       <div class="sim-cta-grid">
         <div class="sim-cta-card" data-sim-jump="sandbox">
           <div>
@@ -1010,14 +1009,14 @@
         <div class="sim-cta-card" data-sim-jump="coupler">
           <div>
             <h3 data-i18n="cta2_title">🚢 航线—船速—港停动态耦合器</h3>
-            <p data-i18n="cta2_desc">任选 12 条全球航运走廊，动态调节航速 (4–24 kn)、港口静置率 (5–60%) 与坞期，观察硅酮 FRC、SPC 与混合主动体系的适用度消长。</p>
+            <p data-i18n="cta2_desc">任选 12 条全球航运走廊，动态调节航速 (4–24 kn)、港口静置率 (5%–65%) 与坞期，观察硅酮 FRC、SPC 与混合主动体系的适用度消长。</p>
           </div>
           <div class="cta-go" data-i18n="cta2_go">耦合航线与船速工况 →</div>
         </div>
         <div class="sim-cta-card" data-sim-jump="calculators">
           <div>
             <h3 data-i18n="cta3_title">📐 活性物质储量与理想供给上限 & PVC/CPVC 计算器</h3>
-            <p data-i18n="cta3_desc">海洋涂料工程师高频计算：基于临界浸出率的杀生剂有效寿命/最低干膜厚度推算，以及颜料体积浓度 (PVC/CPVC)、体积固含与理论涂布率计算。</p>
+            <p data-i18n="cta3_desc">海洋涂料工程师高频计算：活性物质储量、理想供给上限与理论干膜厚度核算，以及颜料体积浓度 (PVC/CPVC)、体积固含与理论涂布率计算。</p>
           </div>
           <div class="cta-go" data-i18n="cta3_go">打开通用工程计算器 →</div>
         </div>
@@ -1037,7 +1036,7 @@
         <li>打开<strong>轨 A</strong>：按体系芯片筛选（环氧 / SPC / 有机硅 / 方法槽）；性能空格为待测。</li>
         <li>打开<strong>轨 B</strong>：点选全球走廊或冷端桩，看相对污损压力（1–5）与策略提示。</li>
         <li>打开<strong>轨 C</strong>：按航线筛选短名单 — 排序是工况拟合，<em>不是</em>魔法最优分。</li>
-        <li>打开<strong>文献界</strong>：按技术分类筛选（金属熔覆/喷涂、硅改性、FRC、SPC 铜、水凝胶、UV-C、超声、天然杀生剂等；DOI 可溯源）。</li>
+        <li>打开<strong>文献界</strong>：按技术分类筛选（金属熔覆/喷涂、硅改性、FRC、SPC 铜、水凝胶、UV-C、超声、天然活性物质与纳米载体控释防污等；DOI 可溯源）。</li>
         <li>打开<strong>商用·技术</strong>：主流市售产品线 + UV-C/超声辅助技术 + 全球目录候选。</li>
         <li>打开<strong>行业动态</strong>：按周查看法规/企业/产品/技术动态（来自「防污行业周报」，公开资料，非性能数据）。</li>
         <li>任何数值旁看标签颜色：实测 / 待测 / 厂家标称 / 粗估观察 / 文献界 / 相对等级 …</li>
@@ -1072,7 +1071,7 @@
           <button type="button" class="active" data-simview="all" data-i18n="sim_tab_all">全部模块</button>
           <button type="button" data-simview="sandbox" data-i18n="sim_tab_sb">1. 配方剂量沙盒</button>
           <button type="button" data-simview="coupler" data-i18n="sim_tab_cp">2. 航线-船速-港停耦合</button>
-          <button type="button" data-simview="calculators" data-i18n="sim_tab_calc">3. 释放寿命 & PVC 计算器</button>
+          <button type="button" data-simview="calculators" data-i18n="sim_tab_calc">3. 活性物质储量与理想供给上限 & PVC 计算器</button>
         </div>
       </div>
     </div>
@@ -1209,7 +1208,7 @@
     <!-- Workbench 3: Global Formulator's Engineering Calculators -->
     <div class="card sim-block" id="sim-block-calculators">
       <div class="ov-head" style="margin-bottom:10px;">
-        <h2 style="margin-bottom:0;" data-i18n="calc_main_title">📐 模块 3 · 国际防污涂料工程师通用计算器 (ISO 10890 Leaching & PVC/CPVC Calculators)</h2>
+        <h2 style="margin-bottom:0;" data-i18n="calc_main_title">📐 模块 3 · 活性物质储量与理想供给上限 & PVC/CPVC 计算器</h2>
         <span class="tag tag-文献界" data-i18n="tag_std_calc">标准质量平衡 / 配方体积模型</span>
       </div>
       <div class="calc-grid">
@@ -1249,7 +1248,7 @@
             <label><span data-i18n="c2_in_pr">颜填料平均密度 ρ_pig (g/cm³)</span><input type="number" id="c2-pr" value="2.20" min="0.5" max="6.5" step="0.1" /></label>
             <label><span data-i18n="c2_in_oa">混合颜填料吸油量 OA (g/100g)</span><input type="number" id="c2-oa" value="28" min="5" max="120" step="1" /></label>
             <label><span data-i18n="c2_in_sw">挥发溶剂总重 W_solv (g)</span><input type="number" id="c2-sw" value="50" min="0" max="500" step="1" /></label>
-            <label><span data-i18n="c2_in_sr">溶剂密度 ρ_solv (g/cm³)</span><input type="number" id="c2-sr" value="0.88" min="0.6" max="1.5" step="0.02" /></label>
+            <label><span data-i18n="c2_in_sr">溶剂密度 ρ_solv (g/cm³)</span><input type="number" id="c2-sr" value="0.88" min="0.6" max="1.5" step="0.01" /></label>
             <label><span data-i18n="c2_in_dft">目标干膜厚度 DFT (10–500 μm)</span><input type="number" id="c2-dft" value="40" min="10" max="500" step="5" /></label>
           </div>
           <div class="calc-out" id="c2-out"></div>
@@ -1336,7 +1335,7 @@
   <!-- Recommendations -->
   <section id="panel-rec" class="panel">
     <div class="card">
-      <h2>轨 C · 推荐短名单（按航线）</h2><p class="muted">按航线展示静态案例，未使用本次航速、港停和坞期。Static cases by route; current speed/idle/docking not used.</p>
+      <h2>轨 C · 推荐短名单（按航线）</h2><div id="rec-static-notice" role="note" style="background:#fff4d6;border:2px solid #d69e2e;border-radius:10px;padding:12px 14px;margin:10px 0;font-weight:700;">⚠ 静态案例提示：本页按航线展示预先整理的静态案例，未使用您当前设置的航速、港停比例及坞期；调整这些参数不会改变本页排序。</div>
       <p class="muted">同产品集四候选；排序 = 工况相对拟合 + 证据标签。<strong>无单一最优分。</strong></p>
       <div class="toolbar">
         <label><span data-i18n="lbl_rec_profile">航线剖面</span>
@@ -1536,6 +1535,7 @@
             <tr><td><a href="https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7DA36D3A7E05397BE0A0AB82A" target="_blank" rel="noopener" title="前往官方页面查看"><code>GB/T 26085-2010</code></a></td><td>船舶防污漆锡总量的测试及判定</td><td>中国国标</td><td><strong>现行</strong></td><td>总锡判定：干漆样总锡 &lt;2500 mg/kg 判定未采用有机锡作为防污剂</td></tr>
             <tr><td><a href="https://std.samr.gov.cn/gb/search/gbDetailed?id=36A29D07E29CD444E06397BE0A0ACC4C" target="_blank" rel="noopener" title="前往官方页面查看"><code>GB 30981.2-2025</code></a></td><td>涂料中有害物质限量 第2部分：工业涂料</td><td>中国国标</td><td><strong>现行</strong></td><td>2026-06-01 起全部代替 GB 38469-2019 — 船舶涂料有害物质限量的现行合规依据</td></tr>
             <tr><td><a href="https://std.samr.gov.cn/gb/search/gbDetailed?id=9B70DDA94013A80CE05397BE0A0A84AC" target="_blank" rel="noopener" title="前往官方页面查看"><code>GB 38469-2019</code></a></td><td>船舶涂料中有害物质限量</td><td>中国国标</td><td><span class="muted">已废止（被 GB 30981.2-2025 代替）</span></td><td>历史限量依据，保留备查</td></tr>
+            <tr><td><a href="https://www.iso.org/standard/46281.html" target="_blank" rel="noopener" title="前往官方页面查看"><code>ISO 10890:2010</code></a></td><td>Paints and varnishes — Modelling of biocide release rate from antifouling paints by mass-balance calculation</td><td>国际 ISO</td><td><strong>现行</strong></td><td>质量平衡法估算指定服役期平均释放率 — 对应活性物质储量与理想供给上限计算器；给定通量反推供给时长为本站衍生估算</td></tr>
             <tr><td><a href="https://www.iso.org/standard/42867.html" target="_blank" rel="noopener" title="前往官方页面查看"><code>ISO 15181-1:2007</code></a></td><td>Paints and varnishes — Determination of release rate of biocides from antifouling paints — Part 1: General method for extraction of biocides</td><td>国际 ISO</td><td><strong>现行</strong></td><td>杀生剂释放率测定的通用萃取方法 — 释放率模块的方法学基础</td></tr>
             <tr><td><a href="https://www.iso.org/standard/42868.html" target="_blank" rel="noopener" title="前往官方页面查看"><code>ISO 15181-2:2007</code></a></td><td>Part 2: Determination of copper-ion concentration in the extract and calculation of the release rate（铜离子释放率）</td><td>国际 ISO</td><td><strong>现行</strong></td><td>铜离子释放率标准方法，定量范围 1.8–500 µg·cm⁻²·d⁻¹ — 直接对应模拟器的铜释放率模块</td></tr>
             <tr><td><a href="https://www.iso.org/standard/39164.html" target="_blank" rel="noopener" title="前往官方页面查看"><code>ISO 15181-3:2007</code></a></td><td>Part 3: Calculation of the zineb release rate by determination of ethylenethiourea in the extract（代森锌释放率）</td><td>国际 ISO</td><td><strong>现行</strong></td><td>代森锌（zineb）释放率的计算方法</td></tr>
@@ -1544,7 +1544,7 @@
           </tbody>
         </table>
       </div>
-      <p class="muted" style="margin-top:10px;">共 15 项。标准条目的新增与勘误通过「防污模拟器网站管理」维护后同步至本页。</p>
+      <p class="muted" style="margin-top:10px;">共 16 项。标准条目的新增与勘误通过「防污模拟器网站管理」维护后同步至本页。</p>
     </div>
   </section>
 
@@ -1645,6 +1645,7 @@
 
   <footer>
     <div id="footer-data-line">数据构建自公开基准集 <code>ui/data-snapshot.js</code>（轨 A 实验室代理表 · 轨 B 全球航线 · 轨 C 短名单 · OpenAlex 文献界与学者榜 · 商用目录 · 行业动态周报）。</div>
+    <div id="footer-version-line">数据版本 V1.0-global（2026-12-26）· 软件构建版本 build v0.7.9</div>
     <div class="dev-line" id="footer-dev-line">Developed by <strong>Heting Hong (洪鹤庭 · Jassyhong)</strong> · Open-Source MIT License · Principle: <em>Simulation ≠ Measurement</em></div>
     <div class="footer-links">
       <a href="https://github.com/hongheting/antifouling-coating-simulator" target="_blank" rel="noopener noreferrer">★ GitHub Repository</a>
@@ -1665,7 +1666,7 @@
     return;
   }
 
-  document.getElementById('ver-pill').textContent = D.meta.version;
+  document.getElementById('ver-pill').textContent = '数据 ' + D.meta.version + ' · build v0.7.9';
   document.getElementById('date-pill').textContent = D.meta.updated;
   document.getElementById('honesty-text').textContent = D.meta.honesty;
   document.getElementById('safety-text').textContent = '安全常驻：' + D.meta.safety;
@@ -1720,7 +1721,7 @@
   };
   window.CUR_LANG = 'zh';
   window.LIT_CAT_EN_MAP = {};
-  ((D.literature_taxonomy && D.literature_taxonomy.categories) || []).forEach(c => { if (c.en) window.LIT_CAT_EN_MAP[c.key] = c.en; });
+  ((D.literature_taxonomy && D.literature_taxonomy.categories) || []).forEach(c => { if (c.key==='natural_biocide_ca'){c.zh='天然活性物质与纳米载体控释防污';c.en='Natural Active Substances & Nanocarrier Controlled-Release Antifouling';} if (c.en) window.LIT_CAT_EN_MAP[c.key] = c.en; });
   window.COMM_CAT_EN_MAP = {};
   ((D.commercial_taxonomy && D.commercial_taxonomy.categories) || []).forEach(c => { if (c.en) window.COMM_CAT_EN_MAP[c.key] = c.en; });
 
@@ -2062,7 +2063,7 @@
     {key:'uvc_active', zh:'UV-C 主动防污'},
     {key:'ultrasound', zh:'超声 / 导波'},
     {key:'hybrid', zh:'混合 / 协同体系'},
-    {key:'natural_biocide_ca', zh:'活性物/载体分列（辣椒素·MBT·CA 机理类比）'},
+    {key:'natural_biocide_ca', zh:'天然活性物质与纳米载体控释防污'},
     {key:'regulatory_economic', zh:'监管 / 经济影响'}
   ];
   let litCatActive = '';
@@ -2178,7 +2179,8 @@
     });
     const tbody = document.querySelector('#lit-table tbody');
     tbody.innerHTML = rows.map(r => {
-      const catLabel = (window.CUR_LANG === 'en' && window.LIT_CAT_EN_MAP && window.LIT_CAT_EN_MAP[r.category_key]) ? window.LIT_CAT_EN_MAP[r.category_key] : (r.category_zh||r.category_key||'');
+      const catLabel = r.category_key==='natural_biocide_ca' ? (window.CUR_LANG==='en'?'Natural Active Substances & Nanocarrier Controlled-Release Antifouling':'天然活性物质与纳米载体控释防污') : ((window.CUR_LANG === 'en' && window.LIT_CAT_EN_MAP && window.LIT_CAT_EN_MAP[r.category_key]) ? window.LIT_CAT_EN_MAP[r.category_key] : (r.category_zh||r.category_key||''));
+      const analogyBadge = (r.category_key==='natural_biocide_ca' && /capsaicin|辣椒素|MBT/i.test([r.bound_id,r.subcategory,r.metric,r.title,r.note].join(' '))) ? '<div style="margin-top:4px;"><span class="tag tag-框架推断">'+(window.CUR_LANG==='en'?'Mechanistic analogy evidence':'机理类比证据')+'</span></div>' : '';
       const sumText = (window.CUR_LANG === 'en')
         ? (F(r, 'title') || (r.enrich && r.enrich.summary_zh) || 'Unverified')
         : ((r.enrich && r.enrich.summary_zh) || r.title || '未核实');
@@ -2191,7 +2193,7 @@
       return `<tr>
       <td class="lit-who">${whoHtml(r)}</td>
       <td><span class="cat-pill">${escapeHtml(catLabel)}</span>
-          ${r.subcategory ? '<div class="muted" style="margin-top:3px;font-size:.7rem;">'+escapeHtml(r.subcategory)+'</div>' : ''}</td>
+          ${r.subcategory ? '<div class="muted" style="margin-top:3px;font-size:.7rem;">'+escapeHtml(r.subcategory)+'</div>' : ''}${analogyBadge}</td>
       <td style="min-width:210px;">${boundHtml}</td>
       <td class="lit-sum">${escapeHtml(sumText)}${venueBadge}</td>
       <td>${escapeHtml(r.year||'')}</td>
@@ -3184,13 +3186,22 @@
     if(!(eff>0&&eff<=100))errs.push(en?'releasable fraction η >0–100%':'可释放比例 η >0–100%');
     if(!(flux>0&&flux<=100))errs.push(en?'scenario flux J >0–100':'情景通量 J >0–100');
     if(errs.length){document.getElementById('c1-out').innerHTML='<div class="muted">'+(en?'Invalid/out of range: ':'输入无效/超范围：')+errs.join('; ')+(en?'. No result calculated; original input retained.':'。未生成结果，原始输入保留。')+'</div>';return;}
-    if(wt===0){document.getElementById('c1-out').innerHTML='<div class="muted">'+(en?'Zero loading: inventory 0, ideal supply 0 d, required DFT has no solution.':'零掺量：储量0、理想供给0 d，反求膜厚无解。')+'</div>';return;}
+    if(wt===0){document.getElementById('c1-out').innerHTML='<div class="muted">'+(en?'Zero loading: inventory 0, ideal supply 0 d, required DFT has no solution; usable inventory is zero so no inventory ratio is calculated (no division by zero). Mass balance only.':'零掺量：储量0、理想供给0 d，反求膜厚无解；可用储量为零，储量倍数不计算（禁止除零）。此评价仅针对质量平衡。')+'</div>';return;}
     const M=100*dft*rho*(wt/100)*(af/100), Mu=M*(eff/100), days=Mu/flux, months=days/30.4375;
     const fmt=v=>v>=100?v.toFixed(1):v>=1?v.toFixed(2):v.toFixed(3);
     const dur=days<1?(days*24).toFixed(1)+' h':days.toFixed(days<100?2:0)+' d';
     const req36=1095.75*flux/(100*rho*(wt/100)*(af/100)*(eff/100));
     const req60=1826.25*flux/(100*rho*(wt/100)*(af/100)*(eff/100));
-    const avg36=Mu/1095.75, mult=flux/Math.max(avg36,1e-12);
+    const avg36=Mu/1095.75;
+    const R=Mu>0?(flux*1095.75)/Mu:Infinity;
+    const fmtSig=v=>{if(!Number.isFinite(v))return '∞';if(v===0)return '0.00';const a=Math.abs(v);return a>=0.01?v.toFixed(2):v.toExponential(2);};
+    const fmtAvg=v=>v>=0.0001?v.toFixed(4):v.toExponential(2);
+    let ratioZh='',ratioEn='';
+    if(!(Mu>0)){ratioZh='可用储量为零，无法计算储量倍数（不作除零处理）。';ratioEn='Usable inventory is zero; the inventory ratio is undefined (no division by zero).';}
+    else if(R>1){ratioZh=`维持所设通量36个月需要 ${fmtSig(R)} 倍可用储量，即需要增加 ${fmtSig((R-1)*100)}%。`;ratioEn=`Sustaining scenario J for 36 months requires ${fmtSig(R)}× the usable inventory, i.e. an increase of ${fmtSig((R-1)*100)}%.`;}
+    else if(R<1){ratioZh=`质量平衡储量充足：现有可用储量为36个月需求量的 ${fmtSig(1/R)} 倍。`;ratioEn=`Mass-balance inventory is sufficient: usable inventory is ${fmtSig(1/R)}× the 36-month requirement.`;}
+    else{ratioZh='理论储量刚好满足36个月需求（R=1.00）。';ratioEn='Theoretical inventory exactly meets the 36-month requirement (R=1.00).';}
+    ratioZh+=' 此评价仅针对质量平衡，不证明释放动力学或防污效果。';ratioEn+=' This assessment covers mass balance only, not release kinetics or antifouling efficacy.';
     const over=(req36>600||req60>600);
     document.getElementById('c1-out').innerHTML=`
       <div class="calc-out-grid">
@@ -3199,8 +3210,8 @@
         <div class="calc-stat"><div class="ck">${en?'Theoretical DFT 36/60 mo':'反算理论膜厚 36/60个月'}</div><div class="cv">${req36>=1000?(req36/1000).toFixed(2)+' mm':Math.ceil(req36)+' μm'} / ${req60>=1000?(req60/1000).toFixed(2)+' mm':Math.ceil(req60)+' μm'}</div></div>
       </div>
       <div class="muted" style="font-size:.74rem;">${en
-        ? `At current inventory, 36 months (1095.75 d) allows average flux ≤ ${avg36.toFixed(4)} μg·cm⁻²·d⁻¹; sustaining scenario J needs ~${mult.toFixed(0)}× usable inventory. ${over?'Required DFT exceeds this tool range (600 μm); inventory check only, not a coating-thickness recommendation. ':''}M=100·h·ρ·w·a, M usable=M·η, t=M usable/J. Scenario flux only (Cu₂O as Cu; CA as cinnamaldehyde), not a verified critical value or antifouling lifetime. ISO 10890:2010 estimates average release over a specified service period by mass balance; inverting a given flux is this site's derived estimate. <a href="https://www.iso.org/standard/46281.html" target="_blank" rel="noopener">ISO 10890 official abstract</a>`
-        : `以当前储量维持36个月（1095.75 d），平均可供通量上限约 ${avg36.toFixed(4)} μg·cm⁻²·d⁻¹；维持所设通量需要约 ${mult.toFixed(0)} 倍可用储量。${over?'反算膜厚超出本工具设定范围（600 μm），仅供核对储量，不作为施工膜厚建议。':''}M=100·h·ρ·w·a，M可用=M·η，t=M可用/J。通量为情景假设（Cu₂O按Cu计，CA按肉桂醛计），非已验证临界值或实际防污寿命。ISO 10890:2010在指定服役期内以质量平衡估算平均释放率；给定通量反推供给时长是本站衍生估算。<a href="https://www.iso.org/standard/46281.html" target="_blank" rel="noopener">ISO 10890官方摘要</a>`}</div>`;
+        ? `At current inventory, 36 months (1095.75 d) allows average flux ≤ ${fmtAvg(avg36)} μg·cm⁻²·d⁻¹. ${ratioEn} ${over?'Required DFT exceeds this tool range (600 μm); inventory check only, not a coating-thickness recommendation. ':''}M=100·h·ρ·w·a, M usable=M·η, t=M usable/J. Scenario flux only (Cu₂O as Cu; CA as cinnamaldehyde), not a verified critical value or antifouling lifetime. ISO 10890:2010 estimates average release over a specified service period by mass balance; inverting a given flux is this site's derived estimate. <a href="https://www.iso.org/standard/46281.html" target="_blank" rel="noopener">ISO 10890 official abstract</a>`
+        : `以当前储量维持36个月（1095.75 d），平均可供通量上限约 ${fmtAvg(avg36)} μg·cm⁻²·d⁻¹。${ratioZh}${over?'反算膜厚超出本工具设定范围（600 μm），仅供核对储量，不作为施工膜厚建议。':''}M=100·h·ρ·w·a，M可用=M·η，t=M可用/J。通量为情景假设（Cu₂O按Cu计，CA按肉桂醛计），非已验证临界值或实际防污寿命。ISO 10890:2010在指定服役期内以质量平衡估算平均释放率；给定通量反推供给时长是本站衍生估算。<a href="https://www.iso.org/standard/46281.html" target="_blank" rel="noopener">ISO 10890官方摘要</a>`}</div>`;
   }
 
   document.querySelectorAll('.calc1-pre').forEach(btn => {
@@ -3379,22 +3390,22 @@
       tab_scholars: '防污学者排行',
       ov_sim_title: '⚡ 交互式配方沙盒与防污工程计算器（全球同行通用工具箱）',
       ov_sim_btn: '打开完整交互工作台 →',
-      ov_sim_desc: '不仅是静态文献与数据看板——拖动滑块即可实时推演微胶囊/杀生剂掺量、分散剂与干膜厚度包络，耦合航速与港停时间做情景筛选（轨C为静态参考案例），或使用 ISO 10890 质量平衡法与 PVC/CPVC 配方计算器。',
+      ov_sim_desc: '不仅是静态文献与数据看板——拖动滑块即可实时推演微胶囊/杀生剂掺量、分散剂与干膜厚度包络，耦合航速与港停时间做情景筛选（轨C为静态参考案例），或使用活性物质储量与理想供给上限及 PVC/CPVC 配方计算器。',
       cta1_title: '🧪 配方剂量—代理性能包络沙盒',
       cta1_desc: '调节树脂基体、CA@MSiO₂ / 活性填料掺量 (0–12 wt%)、BYK 分散剂与 DFT，实时生成五维能力包络雷达图、团聚粗糙风险与轨 A 邻近锚点。',
       cta1_go: '进入配方沙盒推演 →',
       cta2_title: '🚢 航线—船速—港停动态耦合器',
-      cta2_desc: '任选 12 条全球航运走廊，动态调节航速 (4–24 kn)、港口静置率 (5–60%) 与坞期，观察硅酮 FRC、SPC 与混合主动体系的适用度消长。',
+      cta2_desc: '任选 12 条全球航运走廊，动态调节航速 (4–24 kn)、港口静置率 (5%–65%) 与坞期，观察硅酮 FRC、SPC 与混合主动体系的适用度消长。',
       cta2_go: '耦合航线与船速工况 →',
       cta3_title: '📐 活性物质储量与理想供给上限 & PVC/CPVC 计算器',
-      cta3_desc: '海洋涂料工程师高频计算：基于临界浸出率的杀生剂有效寿命/最低干膜厚度推算，以及颜料体积浓度 (PVC/CPVC)、体积固含与理论涂布率计算。',
+      cta3_desc: '海洋涂料工程师高频计算：活性物质储量、理想供给上限与理论干膜厚度核算，以及颜料体积浓度 (PVC/CPVC)、体积固含与理论涂布率计算。',
       cta3_go: '打开通用工程计算器 →',
       sim_main_title: '交互式防污涂料模拟工作台 · Interactive Workbench',
       sim_main_sub: '所有推演基于胶体分散规律、Fick/质量平衡扩散机制与 GCB 污损增长–脱附框架。输出均带「框架推断 / 模型包络」诚实标签，绝不伪装成实验室实测报告。',
       sim_tab_all: '全部模块',
       sim_tab_sb: '1. 配方剂量沙盒',
       sim_tab_cp: '2. 航线-船速-港停耦合',
-      sim_tab_calc: '3. 释放寿命 & PVC 计算器',
+      sim_tab_calc: '3. 活性物质储量与理想供给上限 & PVC 计算器',
       sb_title: '🧪 模块 1 · 配方剂量—代理性能包络沙盒 (Formulation Dose–Response Sandbox)',
       tag_model_env: '模型包络推演 · 非实测真值',
       pre_oem: '⚓ JF-602 原漆边界锚点 (0% CA)',
@@ -3432,7 +3443,7 @@
       cp_btn_route: '在轨 B 海图中查看该航线 →',
       cp_btn_rec: '查看该航线静态参考案例（未采用航速/港停/坞期）→',
       cp_rank_title: '工况耦合后：各技术路线相对拟合度动态排序（非实测打分）',
-      calc_main_title: '📐 模块 3 · 国际防污涂料工程师通用计算器 (ISO 10890 Leaching & PVC/CPVC Calculators)',
+      calc_main_title: '📐 模块 3 · 活性物质储量与理想供给上限 & PVC/CPVC 计算器',
       tag_std_calc: '标准质量平衡 / 配方体积模型',
       calc1_title: '⏱️ A. 活性物质储量与理想供给上限 (Active inventory and ideal supply duration)',
       calc1_desc: '按质量平衡计算活性物质储量与理想供给上限；预设通量为情景假设（Cu₂O 按 Cu 计，CA 按肉桂醛计），非已验证临界值，不能证明实际释放曲线或有效防污期。',
@@ -3501,22 +3512,22 @@
       tab_scholars: 'Scholar Ranking',
       ov_sim_title: '⚡ Interactive Formulation Sandbox & Engineering Calculators',
       ov_sim_btn: 'Open Full Interactive Workbench →',
-      ov_sim_desc: 'Go beyond static tables — drag sliders to simulate microcapsule/biocide loading, dispersant balance & DFT envelopes, couple vessel speed & port idle time across global shipping corridors, or run ISO 10890 mass-balance & PVC/CPVC calculations.',
+      ov_sim_desc: 'Go beyond static tables — drag sliders to simulate microcapsule/biocide loading, dispersant balance & DFT envelopes, couple vessel speed & port idle time across global shipping corridors, or run the active-inventory and ideal-supply-duration & PVC/CPVC calculators.',
       cta1_title: '🧪 Formulation Dose–Response Sandbox',
       cta1_desc: 'Adjust resin matrix, CA@MSiO₂ / filler loading (0–12 wt%), BYK dispersant & DFT to generate a 5-axis capability radar chart, agglomeration risk diagnosis, and closest Track A lab slot.',
       cta1_go: 'Launch Formulation Sandbox →',
       cta2_title: '🚢 Route–Speed–Idle Fouling Coupler',
-      cta2_desc: 'Pick any of the 12 global shipping corridors and vary steaming speed (4–24 kn), port idle ratio (5–60%) & docking cycle to dynamically re-rank SPC, Silicone FRC & hybrid systems.',
+      cta2_desc: 'Pick any of the 12 global shipping corridors and vary steaming speed (4–24 kn), port idle ratio (5%–65%) & docking cycle to dynamically re-rank SPC, Silicone FRC & hybrid systems.',
       cta2_go: 'Launch Route–Speed Coupler →',
       cta3_title: '📐 Active inventory and ideal supply duration & PVC/CPVC Calculators',
-      cta3_desc: 'Daily utilities for global marine coating formulators: biocide reservoir & service lifetime mass-balance calculator, plus PVC, CPVC, Λ = PVC/CPVC, volume solids & spreading rate.',
+      cta3_desc: 'Daily utilities for global marine coating formulators: active-inventory and ideal-supply-duration mass-balance calculator, plus PVC, CPVC, Λ = PVC/CPVC, volume solids & spreading rate.',
       cta3_go: 'Open Engineering Calculators →',
       sim_main_title: 'Interactive Marine Antifouling Workbench · MarineCoatSim',
       sim_main_sub: 'Mechanistic envelopes built on colloidal dispersion rules, Fickian/mass-balance leaching, and the GCB fouling growth–adhesion framework. All outputs carry transparent "Framework Inference" tags—never presented as measured lab reports.',
       sim_tab_all: 'All Modules',
       sim_tab_sb: '1. Formulation Sandbox',
       sim_tab_cp: '2. Route–Speed–Idle Coupler',
-      sim_tab_calc: '3. Leaching & PVC Calculators',
+      sim_tab_calc: '3. Active Inventory & Ideal Supply Duration & PVC Calculators',
       sb_title: '🧪 Module 1 · Interactive Formulation Dose–Response Sandbox',
       tag_model_env: 'Model Envelope · Not Measured',
       pre_oem: '⚓ JF-602 OEM Baseline (0% CA)',
@@ -3554,10 +3565,10 @@
       cp_btn_route: 'Inspect Route on Track B World Map →',
       cp_btn_rec: 'View Static Route Reference Cases (speed/idle/dock not applied) →',
       cp_rank_title: 'Coupled Suitability Ranking by Coating Technology Archetype (Relative Fit)',
-      calc_main_title: '📐 Module 3 · Global Formulator\'s Engineering Calculators (ISO 10890 & PVC/CPVC)',
+      calc_main_title: '📐 Module 3 · Active Inventory and Ideal Supply Duration & PVC/CPVC Calculators',
       tag_std_calc: 'Mass-Balance / Volumetric Formulation Models',
       calc1_title: '⏱️ A. Active inventory and ideal supply duration',
-      calc1_desc: 'Estimate theoretical effective service life and minimum required dry film thickness (DFT) from active biocide loading and critical leaching flux.',
+      calc1_desc: 'Mass-balance active inventory and ideal supply duration; preset flux is a scenario assumption (Cu₂O as Cu, CA as cinnamaldehyde), not a verified critical value, and does not prove a release curve or effective antifouling period.',
       c1_pre_cu: 'Cu₂O Barnacle Control (Flux=10 μg/cm²/d)',
       c1_pre_alg: 'Cu₂O Tropical Algae Control (Flux=20 μg/cm²/d)',
       c1_pre_ca: 'CA@MSiO₂ Natural Microcapsule (Flux=1.5)',
@@ -3628,7 +3639,7 @@
       ? 'MarineCoatSim · Antifouling Coating Simulator & Benchmark'
       : '防污涂料配方模拟器 · MarineCoatSim';
     document.getElementById('app-sub-text').textContent = en
-      ? 'Interactive Formulation Sandbox · Global Route Stress Coupler · ISO 10890 & PVC Calculators · Literature Bounds · Scholar Impact'
+      ? 'Interactive Formulation Sandbox · Global Route Stress Coupler · Active Inventory and Ideal Supply Duration & PVC Calculators · Literature Bounds · Scholar Impact'
       : '交互式配方沙盒 · 全球航线污损压力耦合 · 活性物质储量与理想供给上限 & PVC 计算器 · 文献上下界 · 学者影响力基准';
     document.getElementById('lang-toggle-btn').textContent = en ? '🌐 中文 / EN' : '🌐 EN / 中文';
 
@@ -3860,8 +3871,8 @@
       : 'MarineCoatSim · 防污涂料配方模拟器 | Open Antifouling Coating Simulator & Evidence Benchmark';
     setTxt('#ov-howto-h2', '怎么用（一页流程）', 'How to Use (One-Page Workflow)');
     setH('#ov-howto-list',
-      '<li>打开<strong>轨 A</strong>：按体系芯片筛选（环氧 / SPC / 有机硅 / 方法槽）；性能空格为待测。</li><li>打开<strong>轨 B</strong>：点选全球走廊或冷端桩，看相对污损压力（1–5）与策略提示。</li><li>打开<strong>轨 C</strong>：按航线筛选短名单 — 排序是工况拟合，<em>不是</em>魔法最优分。</li><li>打开<strong>文献界</strong>：按技术分类筛选（金属熔覆/喷涂、硅改性、FRC、SPC 铜、水凝胶、UV-C、超声、天然杀生剂等；DOI 可溯源）。</li><li>打开<strong>商用·技术</strong>：主流市售产品线 + UV-C/超声辅助技术 + 全球目录候选。</li><li>打开<strong>行业动态</strong>：按周查看法规/企业/产品/技术动态（来自「防污行业周报」，公开资料，非性能数据）。</li><li>任何数值旁看标签颜色：实测 / 待测 / 厂家标称 / 粗估观察 / 文献界 / 相对等级 …</li>',
-      '<li>Open <strong>Track A</strong>: filter by system chip (epoxy / SPC / silicone / method slots); empty performance cells are pending.</li><li>Open <strong>Track B</strong>: click a global corridor or cold-end stub to see relative fouling stress (1–5) and strategy hints.</li><li>Open <strong>Track C</strong>: filter shortlists by route — the ranking is operational fit, <em>not</em> a magic best score.</li><li>Open <strong>Literature Bounds</strong>: filter by technology category (metal cladding/spraying, silicone-modified, FRC, copper SPC, hydrogels, UV-C, ultrasound, natural biocides, etc.; DOIs traceable).</li><li>Open <strong>Commercial &amp; Tech</strong>: mainstream commercial product lines + UV-C/ultrasound auxiliary tech + global catalog candidates.</li><li>Open <strong>Industry Feed</strong>: weekly regulation / company / product / technology updates (from the weekly antifouling industry brief; public sources, not performance data).</li><li>Check the tag color next to any value: Measured / Pending / OEM Nominal / Rough Obs. / Lit. Bound / Relative Tier …</li>');
+      '<li>打开<strong>轨 A</strong>：按体系芯片筛选（环氧 / SPC / 有机硅 / 方法槽）；性能空格为待测。</li><li>打开<strong>轨 B</strong>：点选全球走廊或冷端桩，看相对污损压力（1–5）与策略提示。</li><li>打开<strong>轨 C</strong>：按航线筛选短名单 — 排序是工况拟合，<em>不是</em>魔法最优分。</li><li>打开<strong>文献界</strong>：按技术分类筛选（金属熔覆/喷涂、硅改性、FRC、SPC 铜、水凝胶、UV-C、超声、天然活性物质与纳米载体控释防污等；DOI 可溯源）。</li><li>打开<strong>商用·技术</strong>：主流市售产品线 + UV-C/超声辅助技术 + 全球目录候选。</li><li>打开<strong>行业动态</strong>：按周查看法规/企业/产品/技术动态（来自「防污行业周报」，公开资料，非性能数据）。</li><li>任何数值旁看标签颜色：实测 / 待测 / 厂家标称 / 粗估观察 / 文献界 / 相对等级 …</li>',
+      '<li>Open <strong>Track A</strong>: filter by system chip (epoxy / SPC / silicone / method slots); empty performance cells are pending.</li><li>Open <strong>Track B</strong>: click a global corridor or cold-end stub to see relative fouling stress (1–5) and strategy hints.</li><li>Open <strong>Track C</strong>: filter shortlists by route — the ranking is operational fit, <em>not</em> a magic best score.</li><li>Open <strong>Literature Bounds</strong>: filter by technology category (metal cladding/spraying, silicone-modified, FRC, copper SPC, hydrogels, UV-C, ultrasound, natural active substances & nanocarrier controlled release, etc.; DOIs traceable).</li><li>Open <strong>Commercial &amp; Tech</strong>: mainstream commercial product lines + UV-C/ultrasound auxiliary tech + global catalog candidates.</li><li>Open <strong>Industry Feed</strong>: weekly regulation / company / product / technology updates (from the weekly antifouling industry brief; public sources, not performance data).</li><li>Check the tag color next to any value: Measured / Pending / OEM Nominal / Rough Obs. / Lit. Bound / Relative Tier …</li>');
     setTxt('#ov-tag-legend summary', '标签图例', 'Tag Legend');
     document.querySelectorAll('#ov-tag-legend .tag').forEach(sp => {
       const m = [...sp.classList].find(c => c.startsWith('tag-') && c !== 'tag-public');
@@ -3881,7 +3892,7 @@
       if (tplPre.dataset.zhTpl === undefined) tplPre.dataset.zhTpl = tplPre.textContent;
       tplPre.textContent = en ? tplPre.dataset.zhTpl.replace('(文献界)', '').replace('(实测)', '').replace('Literature Bound  /', 'Literature Bound /').replace('Measured ', 'Measured') : tplPre.dataset.zhTpl;
     }
-    setTxt('#panel-standards .table-wrap + p', '共 15 项。标准条目的新增与勘误通过「防污模拟器网站管理」维护后同步至本页。', '15 standards in total. Additions and corrections are maintained via the simulator site-management workflow and synced to this page.');
+    setTxt('#panel-standards .table-wrap + p', '共 16 项。标准条目的新增与勘误通过「防污模拟器网站管理」维护后同步至本页。', '16 standards in total. Additions and corrections are maintained via the simulator site-management workflow and synced to this page.');
     setTxt('#route-detail-title', '航段明细', 'Route Leg Details');
     const rmTitle = document.getElementById('rm-title');
     const rmModal = document.getElementById('route-modal');
@@ -3943,6 +3954,11 @@
         : '数据构建自公开基准集 <code>ui/data-snapshot.js</code>（轨 A 实验室代理表 · 轨 B 全球航线 · 轨 C 短名单 · OpenAlex 文献界与学者榜 · 商用目录 · 行业动态周报）。';
     }
 
+    setTxt('#footer-version-line','数据版本 V1.0-global（2026-12-26）· 软件构建版本 build v0.7.9','Data version V1.0-global (2026-12-26) · Software build v0.7.9');
+    const vp=document.getElementById('ver-pill'); if(vp) vp.textContent=(en?'Data ':'数据 ')+D.meta.version+' · build v0.7.9';
+    setTxt('#rec-static-notice','⚠ 静态案例提示：本页按航线展示预先整理的静态案例，未使用您当前设置的航速、港停比例及坞期；调整这些参数不会改变本页排序。','⚠ Static-case notice: this page shows precompiled static cases by route. It does not use your current speed, port-idle ratio, or docking interval; changing those settings will not change this ranking.');
+    const md=document.getElementById('model-details');
+    if(md){md.innerHTML=en?window.__MODEL_DETAILS_EN:window.__MODEL_DETAILS_ZH;}
     /* Re-render all dynamic views */
     buildLabBaseChips();
     renderLab();
@@ -3987,7 +4003,7 @@
 </script>
 <script>
 /* Standards table EN swap: zh originals are captured from the static HTML on first use. */
-window.__STD_EN = [{"name": "Antifouling and anticorrosive paint systems for hulls", "cat": "Chinese National Standard", "status": "Current (implemented 2025-06-01)", "rel": "Current version of the product standard for hull antifouling paints — the target product system for this simulator's formulation design; fully replaces GB/T 6822-2014", "cur": true}, {"name": "Antifouling and anticorrosive paint systems for hulls", "cat": "Chinese National Standard", "status": "Withdrawn (fully replaced by GB/T 6822-2024)", "rel": "Historical version, retained for reference", "cur": false}, {"name": "Method of shallow-sea immersion test for antifouling paint panels", "cat": "Chinese National Standard", "status": "Current", "rel": "Real-sea panel validation: panels 350×250×3 mm, immersion depth 0.2–2 m, comprehensive rating ≥85 points — the final measured benchmark against simulation results", "cur": true}, {"name": "Dynamic test method for antifouling performance of marine antifouling paints", "cat": "Chinese National Standard", "status": "Current", "rel": "Dynamic test: panel linear speed 20 knots, continuous operation for 200 h, then transferred to a real-sea raft for 1 month of immersion per cycle", "cur": true}, {"name": "Determination of total copper content in marine antifouling paints", "cat": "Chinese National Standard", "status": "Current", "rel": "Method for determining total copper content in formulations — the verification basis for the simulator's copper-content input", "cur": true}, {"name": "Determination of erosion rate of marine antifouling paints", "cat": "Chinese National Standard", "status": "Current", "rel": "Self-polishing erosion-rate determination — corresponds to the simulator's erosion / polishing-rate module", "cur": true}, {"name": "Testing and determination of DDT content in marine antifouling paints", "cat": "Chinese National Standard", "status": "Current", "rel": "DDT determination: content ≤1000 mg/kg is judged as not using DDT as an antifouling agent", "cur": true}, {"name": "Testing and determination of total tin in marine antifouling paints", "cat": "Chinese National Standard", "status": "Current", "rel": "Total tin determination: total tin in the dry paint sample &lt;2500 mg/kg is judged as not using organotin as an antifouling agent", "cur": true}, {"name": "Limits of hazardous substances in coatings — Part 2: Industrial coatings", "cat": "Chinese National Standard", "status": "Current", "rel": "From 2026-06-01 fully replaces GB 38469-2019 — the current compliance basis for hazardous-substance limits in marine coatings", "cur": true}, {"name": "Limits of hazardous substances in marine coatings", "cat": "Chinese National Standard", "status": "Withdrawn (replaced by GB 30981.2-2025)", "rel": "Historical limits basis, retained for reference", "cur": false}, {"name": "Paints and varnishes — Determination of release rate of biocides from antifouling paints — Part 1: General method for extraction of biocides", "cat": "International ISO", "status": "Current", "rel": "General extraction method for determining biocide release rates — the methodological basis of the release-rate module", "cur": true}, {"name": "Part 2: Determination of copper-ion concentration in the extract and calculation of the release rate (copper-ion release rate)", "cat": "International ISO", "status": "Current", "rel": "Standard method for copper-ion release rate, quantitative range 1.8–500 µg·cm⁻²·d⁻¹ — directly corresponds to the simulator's copper release-rate module", "cur": true}, {"name": "Part 3: Calculation of the zineb release rate by determination of ethylenethiourea in the extract (zineb release rate)", "cat": "International ISO", "status": "Current", "rel": "Calculation method for the zineb release rate", "cur": true}, {"name": "Standard Test Method for Determination of Copper Release Rate from Antifouling Coatings in Substitute Ocean Water (copper release rate in substitute ocean water)", "cat": "International ASTM", "status": "Current", "rel": "The ASTM counterpart method for copper release rate, cross-referenced with ISO 15181-2", "cur": true}, {"name": "International Convention on the Control of Harmful Anti-Fouling Systems on Ships", "cat": "International Convention", "status": "Current (including amendments such as MEPC.331(76))", "rel": "The convention basis for the global ban on organotin (TBT) antifouling systems — the top-level regulation for formulation compliance", "cur": true}];
+window.__STD_EN = [{"name": "Antifouling and anticorrosive paint systems for hulls", "cat": "Chinese National Standard", "status": "Current (implemented 2025-06-01)", "rel": "Current version of the product standard for hull antifouling paints — the target product system for this simulator's formulation design; fully replaces GB/T 6822-2014", "cur": true}, {"name": "Antifouling and anticorrosive paint systems for hulls", "cat": "Chinese National Standard", "status": "Withdrawn (fully replaced by GB/T 6822-2024)", "rel": "Historical version, retained for reference", "cur": false}, {"name": "Method of shallow-sea immersion test for antifouling paint panels", "cat": "Chinese National Standard", "status": "Current", "rel": "Real-sea panel validation: panels 350×250×3 mm, immersion depth 0.2–2 m, comprehensive rating ≥85 points — the final measured benchmark against simulation results", "cur": true}, {"name": "Dynamic test method for antifouling performance of marine antifouling paints", "cat": "Chinese National Standard", "status": "Current", "rel": "Dynamic test: panel linear speed 20 knots, continuous operation for 200 h, then transferred to a real-sea raft for 1 month of immersion per cycle", "cur": true}, {"name": "Determination of total copper content in marine antifouling paints", "cat": "Chinese National Standard", "status": "Current", "rel": "Method for determining total copper content in formulations — the verification basis for the simulator's copper-content input", "cur": true}, {"name": "Determination of erosion rate of marine antifouling paints", "cat": "Chinese National Standard", "status": "Current", "rel": "Self-polishing erosion-rate determination — corresponds to the simulator's erosion / polishing-rate module", "cur": true}, {"name": "Testing and determination of DDT content in marine antifouling paints", "cat": "Chinese National Standard", "status": "Current", "rel": "DDT determination: content ≤1000 mg/kg is judged as not using DDT as an antifouling agent", "cur": true}, {"name": "Testing and determination of total tin in marine antifouling paints", "cat": "Chinese National Standard", "status": "Current", "rel": "Total tin determination: total tin in the dry paint sample &lt;2500 mg/kg is judged as not using organotin as an antifouling agent", "cur": true}, {"name": "Limits of hazardous substances in coatings — Part 2: Industrial coatings", "cat": "Chinese National Standard", "status": "Current", "rel": "From 2026-06-01 fully replaces GB 38469-2019 — the current compliance basis for hazardous-substance limits in marine coatings", "cur": true}, {"name": "Limits of hazardous substances in marine coatings", "cat": "Chinese National Standard", "status": "Withdrawn (replaced by GB 30981.2-2025)", "rel": "Historical limits basis, retained for reference", "cur": false}, {"name": "Paints and varnishes — Modelling of biocide release rate from antifouling paints by mass-balance calculation", "cat": "International ISO", "status": "Current", "rel": "Mass-balance estimation of average release rate over a specified service period — corresponds to the active-inventory and ideal-supply-duration calculator; inverting a given flux is this site's derived estimate", "cur": true}, {"name": "Paints and varnishes — Determination of release rate of biocides from antifouling paints — Part 1: General method for extraction of biocides", "cat": "International ISO", "status": "Current", "rel": "General extraction method for determining biocide release rates — the methodological basis of the release-rate module", "cur": true}, {"name": "Part 2: Determination of copper-ion concentration in the extract and calculation of the release rate (copper-ion release rate)", "cat": "International ISO", "status": "Current", "rel": "Standard method for copper-ion release rate, quantitative range 1.8–500 µg·cm⁻²·d⁻¹ — directly corresponds to the simulator's copper release-rate module", "cur": true}, {"name": "Part 3: Calculation of the zineb release rate by determination of ethylenethiourea in the extract (zineb release rate)", "cat": "International ISO", "status": "Current", "rel": "Calculation method for the zineb release rate", "cur": true}, {"name": "Standard Test Method for Determination of Copper Release Rate from Antifouling Coatings in Substitute Ocean Water (copper release rate in substitute ocean water)", "cat": "International ASTM", "status": "Current", "rel": "The ASTM counterpart method for copper release rate, cross-referenced with ISO 15181-2", "cur": true}, {"name": "International Convention on the Control of Harmful Anti-Fouling Systems on Ships", "cat": "International Convention", "status": "Current (including amendments such as MEPC.331(76))", "rel": "The convention basis for the global ban on organotin (TBT) antifouling systems — the top-level regulation for formulation compliance", "cur": true}];
 window.__applyStandardsLang = function (en) {
   var rows = document.querySelectorAll('#panel-standards tbody tr');
   rows.forEach(function (tr, i) {
@@ -4013,5 +4029,5 @@ window.__applyStandardsLang = function (en) {
 };
 if (window.CUR_LANG === 'en') window.__applyStandardsLang(true);
 </script>
-<section id="model-details" style="max-width:1100px;margin:24px auto;padding:16px;"><h2>Model Details / 模型详情（教学演示模式 · build v0.7.8）</h2><p>未标定定量输出均为教学演示假设，非实测、非工程保证，不生成置信区间。证据分级：直接证据 / 相似材料证据 / 机理类比 / 演示假设。文献中辣椒素、MBT@介孔硅仅为机理类比，不能证明CA阈值。</p><ul><li>质量平衡（物理计算）：M=100·h·ρ·w·a (μg/cm²)，M可用=M·η，t上限=M可用/J。ISO 10890:2010仅按质量平衡估平均释放率及最初14天累计量；ISO 15181-2为铜释放测定，不为CA阈值背书。</li><li>PVC/CPVC（物理/经验）：PVC=Vp/(Vp+Vb)，CPVC=1/(1+OA·ρp/93.5)，Λ=PVC/CPVC；Λ仅几何填充估计，抛光/浸出待核实。</li><li>沙盒雷达/航线评分（人工评分规则）：系数为演示假设，未经同体系标定；FRC不因无释放扣分，SPC不自动判屏障差，各技术用机理指标（释放型看通量、自抛光看磨蚀/更新、污损释放看脱附、物理辅助看覆盖区域）。</li><li>微胶囊：掺量w=复合颗粒/干膜，载药率a=CA/复合颗粒，包封率≠载药率，η=可释放比例，四者分开输入。</li></ul></section></body>
+<section id="model-details" style="max-width:1100px;margin:24px auto;padding:16px;"><h2>Model Details / 模型详情（教学演示模式）</h2><p>数据版本：V1.0-global（2026-12-26）· 软件构建版本：build v0.7.9。未标定定量输出均为教学演示假设，非实测、非工程保证，不生成置信区间。证据分级：直接证据 / 相似材料证据 / 机理类比 / 演示假设。文献中辣椒素、MBT@介孔硅仅为机理类比证据，不能证明 CA 阈值。</p><ul><li>质量平衡（物理计算）：M=100·h·ρ·w·a (μg/cm²)，M可用=M·η，t上限=M可用/J，储量倍数 R=J×T/M可用。ISO 10890:2010 仅按质量平衡估平均释放率及最初14天累计量；ISO 15181-2 为铜释放测定，不为 CA 阈值背书。</li><li>PVC/CPVC（物理/经验）：PVC=Vp/(Vp+Vb)，CPVC=1/(1+OA·ρp/93.5)，Λ=PVC/CPVC；Λ 仅几何填充估计，抛光/浸出待核实。</li><li>沙盒雷达/航线评分（人工评分规则）：系数为演示假设，未经同体系标定；FRC 不因无释放扣分，SPC 不自动判屏障差，各技术用机理指标（释放型看通量、自抛光看磨蚀/更新、污损释放看脱附、物理辅助看覆盖区域）。</li><li>微胶囊：掺量 w=复合颗粒/干膜，载药率 a=CA/复合颗粒，包封率≠载药率，η=可释放比例，四者分开输入。</li></ul></section><script>window.__MODEL_DETAILS_ZH="<h2>Model Details / 模型详情（教学演示模式）</h2><p>数据版本：V1.0-global（2026-12-26）· 软件构建版本：build v0.7.9。未标定定量输出均为教学演示假设，非实测、非工程保证，不生成置信区间。证据分级：直接证据 / 相似材料证据 / 机理类比 / 演示假设。文献中辣椒素、MBT@介孔硅仅为机理类比证据，不能证明 CA 阈值。</p><ul><li>质量平衡（物理计算）：M=100·h·ρ·w·a (μg/cm²)，M可用=M·η，t上限=M可用/J，储量倍数 R=J×T/M可用。ISO 10890:2010 仅按质量平衡估平均释放率及最初14天累计量；ISO 15181-2 为铜释放测定，不为 CA 阈值背书。</li><li>PVC/CPVC（物理/经验）：PVC=Vp/(Vp+Vb)，CPVC=1/(1+OA·ρp/93.5)，Λ=PVC/CPVC；Λ 仅几何填充估计，抛光/浸出待核实。</li><li>沙盒雷达/航线评分（人工评分规则）：系数为演示假设，未经同体系标定；FRC 不因无释放扣分，SPC 不自动判屏障差，各技术用机理指标（释放型看通量、自抛光看磨蚀/更新、污损释放看脱附、物理辅助看覆盖区域）。</li><li>微胶囊：掺量 w=复合颗粒/干膜，载药率 a=CA/复合颗粒，包封率≠载药率，η=可释放比例，四者分开输入。</li></ul>";window.__MODEL_DETAILS_EN="<h2>Model Details (Teaching / Demonstration Mode)</h2><p>Data version: V1.0-global (2026-12-26) · Software build: v0.7.9. Uncalibrated quantitative outputs are teaching/demonstration assumptions — not measurements, not engineering guarantees, and no confidence intervals are generated. Evidence grades: direct evidence / similar-material evidence / mechanistic analogy / demonstration assumption. Capsaicin and MBT@mesoporous-silica literature is mechanistic-analogy evidence only and cannot establish a CA threshold.</p><ul><li>Mass balance (physical calculation): M=100·h·ρ·w·a (μg/cm²), M usable=M·η, t upper bound=M usable/J, inventory ratio R=J×T/M usable. ISO 10890:2010 estimates average release rate and cumulative release over the first 14 days by mass balance only; ISO 15181-2 measures copper release and does not endorse a CA threshold.</li><li>PVC/CPVC (physical/empirical): PVC=Vp/(Vp+Vb), CPVC=1/(1+OA·ρp/93.5), Λ=PVC/CPVC; Λ is only a geometric filling estimate — polishing/leaching must be verified separately.</li><li>Sandbox radar / route scores (manual scoring rules): coefficients are demonstration assumptions without same-system calibration; FRC is not penalised for having no release and SPC is not automatically judged a poor barrier. Each technology uses mechanism-specific indicators (release systems: flux; self-polishing: erosion/renewal; foul-release: detachment; physical assistance: covered area).</li><li>Microcapsules: loading w=composite particles/dry film, drug loading a=CA/composite particles, encapsulation efficiency ≠ drug loading, η=releasable fraction; all four are entered separately.</li></ul>";if(window.CUR_LANG==="en"){var md=document.getElementById("model-details");if(md)md.innerHTML=window.__MODEL_DETAILS_EN;}</script></body>
 </html>
