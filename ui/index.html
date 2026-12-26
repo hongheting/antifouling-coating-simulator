@@ -998,7 +998,7 @@
         <h2 style="margin-bottom:0;" data-i18n="ov_sim_title">⚡ 交互式配方沙盒与防污工程计算器（全球同行通用工具箱）</h2>
         <button type="button" class="linkbtn" id="ov-sim-goto" data-i18n="ov_sim_btn">打开完整交互工作台 →</button>
       </div>
-      <p class="muted" style="margin-top:4px;" data-i18n="ov_sim_desc">不仅是静态文献与数据看板——拖动滑块即可实时推演微胶囊/杀生剂掺量、分散剂与干膜厚度包络，耦合航速与港停时间重排涂层短名单，或使用 ISO 10890 质量平衡法与 PVC/CPVC 配方计算器。</p>
+      <p class="muted" style="margin-top:4px;" data-i18n="ov_sim_desc">不仅是静态文献与数据看板——拖动滑块即可实时推演微胶囊/杀生剂掺量、分散剂与干膜厚度包络，耦合航速与港停时间做情景筛选（轨C为静态参考案例），或使用 ISO 10890 质量平衡法与 PVC/CPVC 配方计算器。</p>
       <div class="sim-cta-grid">
         <div class="sim-cta-card" data-sim-jump="sandbox">
           <div>
@@ -1193,7 +1193,7 @@
           </div>
           <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="linkbtn" id="cp-goto-route" data-i18n="cp_btn_route">在轨 B 海图中查看该航线 →</button>
-            <button type="button" class="linkbtn" id="cp-goto-rec" data-i18n="cp_btn_rec">查看轨 C 证据短名单 →</button>
+            <button type="button" class="linkbtn" id="cp-goto-rec" data-i18n="cp_btn_rec">查看该航线静态参考案例（未采用航速/港停/坞期）→</button>
           </div>
         </div>
         <div class="sim-results">
@@ -1220,7 +1220,7 @@
           <div class="preset-row" style="margin-top:8px;margin-bottom:8px;">
             <button type="button" class="preset-btn calc1-pre" data-wt="40" data-af="88.8" data-rho="1.85" data-dft="150" data-eff="75" data-flux="10" data-i18n="c1_pre_cu">Cu₂O 控释抗藤壶 (Flux=10 μg/cm²/d)</button>
             <button type="button" class="preset-btn calc1-pre" data-wt="45" data-af="88.8" data-rho="1.90" data-dft="180" data-eff="75" data-flux="20" data-i18n="c1_pre_alg">Cu₂O 热带抗藻席 (Flux=20 μg/cm²/d)</button>
-            <button type="button" class="preset-btn calc1-pre" data-wt="3.0" data-af="100" data-rho="1.35" data-dft="60" data-eff="65" data-flux="1.5" data-i18n="c1_pre_ca">CA@MSiO₂ 天然防污微胶囊 (Flux=1.5)</button>
+            <button type="button" class="preset-btn calc1-pre" data-wt="3.0" data-af="" data-rho="1.35" data-dft="60" data-eff="65" data-flux="1.5" data-i18n="c1_pre_ca">CA@MSiO₂ 天然防污微胶囊 (Flux=1.5)</button>
           </div>
           <div class="calc-inputs">
             <label><span data-i18n="c1_in_wt">干膜杀生剂原料含量，如 Cu₂O (wt%)</span><input type="number" id="c1-wt" value="40" min="0.1" max="85" step="0.5" /></label>
@@ -2856,20 +2856,21 @@
     document.getElementById('sb-ca-val').textContent = ca.toFixed(1) + ' wt%';
     document.getElementById('sb-byk-val').textContent = byk.toFixed(1) + ' %';
     document.getElementById('sb-dft-val').textContent = dft.toFixed(0) + ' μm';
+    sbByk.disabled = ca === 0;
 
     /* Mechanistic heuristic model (strictly labeled as Framework Envelope) */
     const resinBase = {
-      epoxy:    { adh: [4.9, 6.6], bar: 88, rel: 22, smo: 82, af: 25, baseAxes: [86, 20, 82, 88, 25] },
-      acrylic:  { adh: [2.4, 3.8], bar: 58, rel: 76, smo: 75, af: 45, baseAxes: [58, 70, 75, 58, 45] },
-      silicone: { adh: [1.5, 2.6], bar: 64, rel: 48, smo: 94, af: 62, baseAxes: [42, 48, 94, 64, 62] },
-      hybrid:   { adh: [3.6, 5.1], bar: 78, rel: 52, smo: 84, af: 48, baseAxes: [74, 50, 84, 78, 48] },
+      epoxy:    { adh: [4.9, 6.6], bar: 88, rel: 22, smo: 82, af: 25, baseAxes: [86, 0, 82, 88, 25] },
+      acrylic:  { adh: [2.4, 3.8], bar: 58, rel: 76, smo: 75, af: 45, baseAxes: [58, 0, 75, 58, 45] },
+      silicone: { adh: [1.5, 2.6], bar: 64, rel: 48, smo: 94, af: 62, baseAxes: [42, 0, 94, 64, 62] },
+      hybrid:   { adh: [3.6, 5.1], bar: 78, rel: 52, smo: 84, af: 48, baseAxes: [74, 0, 84, 78, 48] },
     }[resin] || { adh: [4.0, 5.5], bar: 80, rel: 35, smo: 80, af: 35, baseAxes: [75, 35, 80, 80, 35] };
 
     const subMod = sub === 'steel' ? 1.08 : (sub === 'ti' ? 0.92 : 1.0);
     /* Optimal BYK ratio is around 2.0-4.0% when CA > 0 */
     const idealByk = ca > 0 ? Math.min(5.0, 1.5 + ca * 0.35) : 0;
     const bykDeficit = ca > 0 ? Math.max(0, idealByk - byk) : 0;
-    const bykExcess = Math.max(0, byk - (ca > 0 ? idealByk + 2.0 : 1.5));
+    const bykExcess = ca > 0 ? Math.max(0, byk - (idealByk + 2.0)) : 0; /* 零粉体时相对粉体BYK实际增量为零 */
 
     /* Agglomeration & thin-film protrusion penalty */
     const thinPenalty = (ca > 0 && dft < 25) ? (25 - dft) * 1.8 : 0;
@@ -2885,7 +2886,7 @@
     /* Release continuity vs. Matrix Lock-in */
     const matrixPerm = resin === 'epoxy' ? 0.42 : (resin === 'hybrid' ? 0.68 : (resin === 'acrylic' ? 1.0 : 0.78));
     const dftLockFactor = (resin === 'epoxy' && dft > 80) ? Math.max(0.55, 1 - (dft - 80) * 0.0025) : 1.0;
-    const releaseScore = ca === 0 ? 12 : Math.max(15, Math.min(95, (18 + Math.pow(ca, 0.78) * 16.5) * matrixPerm * dftLockFactor));
+    const releaseScore = ca === 0 ? 0 : Math.max(15, Math.min(95, (18 + Math.pow(ca, 0.78) * 16.5) * matrixPerm * dftLockFactor));
 
     /* Barrier Impedance |Z|_0.01Hz score */
     const dftBoost = Math.min(14, (dft - 30) * 0.09);
@@ -2973,7 +2974,7 @@
       {
         cls: aggIndex > 22 ? 'danger-card' : (aggIndex > 12 ? 'warn-card' : 'ok-card'),
         k: en ? 'Agglomeration & Roughness Risk' : '颗粒团聚与粗糙度惩罚指数',
-        v: (aggIndex < 12 ? (en ? 'Low' : '低风险') : (aggIndex < 22 ? (en ? 'Moderate' : '中等') : (en ? 'High Risk' : '高风险'))) + ' (' + Math.round(aggIndex) + '/50)',
+        v: (aggIndex < 12 ? (en ? 'Low' : '低风险') : (aggIndex < 22 ? (en ? 'Moderate' : '中等') : (en ? 'High Risk' : '高风险'))) + ' (' + (en ? 'index ' : '指数 ') + Math.round(aggIndex) + (en ? ', high-risk threshold 22)' : '，高风险阈值 22)'),
         d: en
           ? (dft < 25 && ca > 0 ? 'DFT < 25 μm risks ~5 μm particle protrusion.' : 'Controlled by filler wt% vs. BYK wetting balance.')
           : (dft < 25 && ca > 0 ? '干膜 <25 μm 时 ~5 μm 颗粒易突出膜面增加粗糙度。' : '受填料掺量与 BYK 润湿分散配比共同支配。')
@@ -2981,7 +2982,7 @@
       {
         cls: (resin === 'epoxy' && ca > 0) ? 'warn-card' : 'ok-card',
         k: en ? 'Release Continuity vs. Matrix Lock-in' : '有效释放潜力与基体锁死诊断',
-        v: Math.round(releaseScore) + ' / 100',
+        v: ca === 0 ? (en ? 'N/A (no active)' : '不适用（无活性成分）') : Math.round(releaseScore) + ' / 100',
         d: en
           ? (resin === 'epoxy' ? 'Dense 2K epoxy network may hinder internal CA diffusion; verify flux by HPLC.' : 'Hydrolyzing/elastomeric matrix facilitates sustained diffusive transport.')
           : (resin === 'epoxy' ? '双组分环氧交联致密，深层 CA 扩散受阻风险高，须用 HPLC 测释放通量。' : '可水解/弹性体网络有利于活性分子持续扩散与表面更新。')
@@ -3057,7 +3058,7 @@
     /* Effective fouling stress couples base climate stress + idle amplification - hydrodynamic shear */
     const idleBoost = ((idle - 15) / 50) * (isPolar ? 0.35 : 0.95);
     const speedRelief = ((speed - 12) / 12) * 0.45;
-    const auxRelief = aux === 'uvc' ? 0.25 : (aux === 'us' ? 0.35 : 0);
+    const auxRelief = 0; /* 局部辅助不给整船固定加分，覆盖范围未输入 */
     const effStress = Math.max(1.0, Math.min(5.0, baseNum + idleBoost - speedRelief - auxRelief));
 
     const slimeRisk = Math.max(15, Math.min(98, Math.round(effStress * 19 + (idle > 25 ? 8 : 0))));
@@ -3104,8 +3105,8 @@
         name: en ? 'Silyl / Hydrolyzing Self-Polishing Copolymer (SPC)' : '硅烷/水解自抛光防污体系 (Silyl / Hydrolyzing SPC)',
         score: isPolar ? 48 : Math.min(96, Math.round(74 + effStress * 4.5 + (dock >= 36 ? 6 : 0) - (idle > 45 ? 5 : 0))),
         why: en
-          ? 'Consistent hydrolysis & biocide/active polishing across warm corridors and long docking intervals (36–60m).'
-          : '在暖水高压力走廊与 36–60 个月长坞期下具备稳定的水解抛光与持续防污能力。'
+          ? (isPolar ? 'Exploratory cold-end scenario: warm-water SPC evidence does not transfer; verify low-temperature hydrolysis.' : 'Consistent hydrolysis & polishing across warm corridors and long docking intervals (36–60m).')
+          : (isPolar ? '冷端探索性场景：暖水SPC证据不可直接外推，须验证低温水解。' : '在暖水高压力走廊与 36–60 个月长坞期下具备稳定的水解抛光与持续防污能力。')
       },
       {
         id: 'hydrogel',
@@ -3118,7 +3119,7 @@
       {
         id: 'ca_meso',
         name: en ? 'Eco-Friendly CA@MSiO₂ Controlled-Release System (Research)' : '天然杀生剂 CA@MSiO₂ 介孔控释体系（研究/低铜替代路线）',
-        score: isPolar ? 62 : Math.min(90, Math.round(68 + (idle <= 35 ? 10 : -4) - (dock > 36 ? (dock - 36) * 0.45 : 0) + (aux !== 'none' ? 8 : 0))),
+        score: isPolar ? 62 : Math.min(90, Math.round(68 + (idle <= 35 ? 10 : -4) - (dock > 36 ? (dock - 36) * 0.45 : 0) )),
         why: en
           ? 'Green non-heavy-metal route; best paired with permeable matrix or UV-C/ultrasound for >36m cycles.'
           : '无重金属绿色防污路线；长坞期 (>36月) 需解决环氧锁死与储量衰减，配合主动 UV-C/超声更佳。'
@@ -3172,12 +3173,11 @@
 
   function renderCalc1() {
     const en = window.CUR_LANG === 'en';
-    const wt = numIn('c1-wt', 40, 0.1);
-    const af = Math.min(100, numIn('c1-af', 100, 0.1));
-    const rho = numIn('c1-rho', 1.85, 0.5);
-    const dft = numIn('c1-dft', 150, 5);
-    const eff = Math.min(100, numIn('c1-eff', 75, 5));
-    const flux = numIn('c1-flux', 10, 0.1);
+    const raw = id => { const v = parseFloat(document.getElementById(id).value); return Number.isFinite(v) ? v : NaN; };
+    const wt = raw('c1-wt'), af = raw('c1-af'), rho = raw('c1-rho'), dft = raw('c1-dft'), eff = raw('c1-eff'), flux = raw('c1-flux');
+    const bad = !(wt>=0&&wt<=100) || !(af>0&&af<=100) || !(rho>0&&rho<=5) || !(dft>0&&dft<=2000) || !(eff>0&&eff<=100) || !(flux>0&&flux<=1000);
+    if (bad) { document.getElementById('c1-out').innerHTML = '<div class="muted">' + (en?'Invalid input: flux must be >0; loading fraction (a) is required (no 100% default); percentages 0–100. No result calculated.':'输入无效：通量须>0；活性占比/载药率必填（不默认100%）；百分数0–100。未生成结果。') + '</div>'; return; }
+    if (wt === 0) { document.getElementById('c1-out').innerHTML = '<div class="muted">' + (en?'Zero loading: reservoir 0, supply days 0, required DFT has no solution.':'零掺量：储量为0、供给天数为0，反求膜厚无解。') + '</div>'; return; }
 
     /* 活性成分在干膜中的 wt% = 原料 wt% × 活性成分占比 a（Cu₂O 以 Cu 计：2×63.546/143.09 = 88.8%） */
     const wtActive = wt * (af / 100);
@@ -3194,8 +3194,8 @@
     document.getElementById('c1-out').innerHTML = `
       <div class="calc-out-grid">
         <div class="calc-stat"><div class="ck">${en ? 'Active Reservoir (Total / Leachable)' : '干膜有效储量 (总 / 可浸出)'}</div><div class="cv">${totalMgCm2.toFixed(2)} / ${effMgCm2.toFixed(2)} <span style="font-size:.72rem;">mg/cm²</span></div></div>
-        <div class="calc-stat"><div class="ck">${en ? 'Est. Effective Service Life' : '理论维持有效防污期'}</div><div class="cv" style="color:${lifeMonths >= 36 ? '#2f855a' : '#b7791f'};">${lifeMonths.toFixed(1)} <span style="font-size:.75rem;">${en ? 'mos' : '个月'} (${Math.round(lifeDays)} d)</span></div></div>
-        <div class="calc-stat"><div class="ck">${en ? 'Min. DFT for 36m / 60m Cycle' : '36个月 / 60个月坞期所需最低 DFT'}</div><div class="cv">${Math.ceil(reqDft36)} / ${Math.ceil(reqDft60)} <span style="font-size:.75rem;">μm</span></div></div>
+        <div class="calc-stat"><div class="ck">${en ? 'Ideal Supply Upper Bound (mass balance)' : '理想连续供给上限（质量平衡）'}</div><div class="cv" style="color:${lifeMonths >= 36 ? '#2f855a' : '#b7791f'};">${lifeMonths.toFixed(1)} <span style="font-size:.75rem;">${en ? 'mos' : '个月'} (${Math.round(lifeDays)} d)</span></div></div>
+        <div class="calc-stat"><div class="ck">${en ? 'Theoretical DFT for Reservoir Constraint 36m / 60m' : '满足储量约束的理论膜厚 36/60个月'}</div><div class="cv">${Math.ceil(reqDft36)} / ${Math.ceil(reqDft60)} <span style="font-size:.75rem;">μm</span></div></div>
       </div>
       <div class="muted" style="font-size:.74rem;">${en
         ? 'Formula (ISO 10890 / CEPE Mass-Balance): M_eff = DFT × ρ_dry × wt% × a × La; Service Life t = M_eff / J_crit. a = active fraction in the ingredient (Cu₂O as Cu: 88.8%; for microcapsules enter the CA loading); J_crit must use the same basis. Actual field lifetime depends on seawater temperature, pH, salinity, and vessel speed.'
@@ -3249,8 +3249,8 @@
     });
     const theoSpread = (volSolids * 10) / dft;
 
-    let regimeZh = '致密屏障成膜区（Λ < 0.60）：树脂充分包覆颗粒，高阻抗/高附着，但内部防污剂渗流通道受限。';
-    let regimeEn = 'Dense Barrier Regime (Λ < 0.60): Resin fully encapsulates particles; high EIS impedance & adhesion, but limited percolation for deep biocide leaching.';
+    let regimeZh = numIn('c2-pw',0,0)===0 ? '无颜填料：PVC=0，颗粒/渗流/抛光诊断不适用；CPVC为假设颜料参数。' : '致密屏障成膜区（Λ < 0.60）：树脂充分包覆颗粒，高阻抗/高附着，但内部防污剂渗流通道受限。';
+    let regimeEn = numIn('c2-pw',0,0)===0 ? 'No pigment: PVC=0; particle/percolation/polishing diagnosis N/A; CPVC assumes hypothetical pigment.' : 'Dense Barrier Regime (Λ < 0.60): Resin fully encapsulates particles; high EIS impedance & adhesion, but limited percolation for deep biocide leaching.';
     let regCol = '#0a8f9c';
     if (lambda >= 0.60 && lambda <= 0.92) {
       regimeZh = '受控渗流/自抛光活性窗口（0.60 ≤ Λ ≤ 0.92）：颗粒网络形成可控传质通道，适合 SPC/CDP 连续浸出。';
@@ -3375,7 +3375,7 @@
       tab_scholars: '防污学者排行',
       ov_sim_title: '⚡ 交互式配方沙盒与防污工程计算器（全球同行通用工具箱）',
       ov_sim_btn: '打开完整交互工作台 →',
-      ov_sim_desc: '不仅是静态文献与数据看板——拖动滑块即可实时推演微胶囊/杀生剂掺量、分散剂与干膜厚度包络，耦合航速与港停时间重排涂层短名单，或使用 ISO 10890 质量平衡法与 PVC/CPVC 配方计算器。',
+      ov_sim_desc: '不仅是静态文献与数据看板——拖动滑块即可实时推演微胶囊/杀生剂掺量、分散剂与干膜厚度包络，耦合航速与港停时间做情景筛选（轨C为静态参考案例），或使用 ISO 10890 质量平衡法与 PVC/CPVC 配方计算器。',
       cta1_title: '🧪 配方剂量—代理性能包络沙盒',
       cta1_desc: '调节树脂基体、CA@MSiO₂ / 活性填料掺量 (0–12 wt%)、BYK 分散剂与 DFT，实时生成五维能力包络雷达图、团聚粗糙风险与轨 A 邻近锚点。',
       cta1_go: '进入配方沙盒推演 →',
@@ -3426,7 +3426,7 @@
       cp_aux_uvc: '+ UV-C 局部照射（海底门 / Niche 区抑菌）',
       cp_aux_us: '+ 壳板超声导波换能器（抑制港停早期藤壶）',
       cp_btn_route: '在轨 B 海图中查看该航线 →',
-      cp_btn_rec: '查看轨 C 证据短名单 →',
+      cp_btn_rec: '查看该航线静态参考案例（未采用航速/港停/坞期）→',
       cp_rank_title: '工况耦合后：各技术路线相对拟合度动态排序（非实测打分）',
       calc_main_title: '📐 模块 3 · 国际防污涂料工程师通用计算器 (ISO 10890 Leaching & PVC/CPVC Calculators)',
       tag_std_calc: '标准质量平衡 / 配方体积模型',
@@ -3548,7 +3548,7 @@
       cp_aux_uvc: '+ Local UV-C Irradiation (Sea Chest / Niche Area)',
       cp_aux_us: '+ Hull Guided-Wave Ultrasonic Transducers',
       cp_btn_route: 'Inspect Route on Track B World Map →',
-      cp_btn_rec: 'View Track C Evidence Shortlist →',
+      cp_btn_rec: 'View Static Route Reference Cases (speed/idle/dock not applied) →',
       cp_rank_title: 'Coupled Suitability Ranking by Coating Technology Archetype (Relative Fit)',
       calc_main_title: '📐 Module 3 · Global Formulator\'s Engineering Calculators (ISO 10890 & PVC/CPVC)',
       tag_std_calc: 'Mass-Balance / Volumetric Formulation Models',
@@ -4009,5 +4009,5 @@ window.__applyStandardsLang = function (en) {
 };
 if (window.CUR_LANG === 'en') window.__applyStandardsLang(true);
 </script>
-</body>
+<section id="model-details" style="max-width:1100px;margin:24px auto;padding:16px;"><h2>Model Details / 模型详情（教学演示模式）</h2><p>未标定定量输出均为教学演示假设，非实测、非工程保证，不生成置信区间。证据分级：直接证据 / 相似材料证据 / 机理类比 / 演示假设。文献中辣椒素、MBT@介孔硅仅为机理类比，不能证明CA阈值。</p><ul><li>质量平衡（物理计算）：M=100·h·ρ·w·a (μg/cm²)，M可用=M·η，t上限=M可用/J。ISO 10890:2010仅按质量平衡估平均释放率及最初14天累计量；ISO 15181-2为铜释放测定，不为CA阈值背书。</li><li>PVC/CPVC（物理/经验）：PVC=Vp/(Vp+Vb)，CPVC=1/(1+OA·ρp/93.5)，Λ=PVC/CPVC；Λ仅几何填充估计，抛光/浸出待核实。</li><li>沙盒雷达/航线评分（人工评分规则）：系数为演示假设，未经同体系标定；FRC不因无释放扣分，SPC不自动判屏障差，各技术用机理指标（释放型看通量、自抛光看磨蚀/更新、污损释放看脱附、物理辅助看覆盖区域）。</li><li>微胶囊：掺量w=复合颗粒/干膜，载药率a=CA/复合颗粒，包封率≠载药率，η=可释放比例，四者分开输入。</li></ul></section></body>
 </html>
