@@ -1644,14 +1644,14 @@
       </div>
       <p class="muted" style="margin-top:6px;" data-i18n="cite_desc">如果您在防污涂层配方设计、航线污损风险评估或文献综述中使用了本平台的基准表或模拟工具，欢迎按以下格式引用：</p>
       <h3 style="margin-top:12px;">APA / Text Citation</h3>
-      <div class="cite-pre" id="cite-apa-text">Hong, H. (Jassyhong). (2026). MarineCoatSim: An Open Evidence-Tagged Benchmark and Formulation Simulator for Marine Antifouling Coatings (Software build v0.8.3; data snapshot V1.0-global) [Computer software & dataset]. https://simulator.jassyhong.top/ · GitHub: https://github.com/hongheting/antifouling-coating-simulator</div>
+      <div class="cite-pre" id="cite-apa-text">Hong, H. (Jassyhong). (2026). MarineCoatSim: An Open Evidence-Tagged Benchmark and Formulation Simulator for Marine Antifouling Coatings (Software build v0.8.4; data snapshot V1.0-global) [Computer software & dataset]. https://simulator.jassyhong.top/ · GitHub: https://github.com/hongheting/antifouling-coating-simulator</div>
       <button type="button" class="linkbtn" id="copy-apa-btn">📋 Copy APA</button>
       <h3 style="margin-top:14px;">BibTeX</h3>
       <pre class="cite-pre" id="cite-bib-text">@misc{hong2026marinecoatsim,
   author       = {Hong, Heting},
   title        = {{MarineCoatSim: An Open Evidence-Tagged Benchmark and Formulation Simulator for Marine Antifouling Coatings}},
   year         = {2026},
-  version      = {build v0.8.3; data V1.0-global},
+  version      = {build v0.8.4; data V1.0-global},
   url          = {https://simulator.jassyhong.top/},
   note         = {GitHub repository: https://github.com/hongheting/antifouling-coating-simulator}
 }</pre>
@@ -1697,7 +1697,7 @@
 
   <footer>
     <div id="footer-data-line">数据构建自公开基准集 <code>ui/data-snapshot.js</code>（轨 A 实验室代理表 · 轨 B 全球航线 · 轨 C 短名单 · OpenAlex 文献界与学者榜 · 商用目录 · 行业动态周报）。</div>
-    <div id="footer-version-line">数据版本 V1.0-global（2026-12-26）· 软件构建版本 build v0.8.3</div>
+    <div id="footer-version-line">数据版本 V1.0-global（2026-12-26）· 软件构建版本 build v0.8.4</div>
     <div class="dev-line" id="footer-dev-line">Developed by <strong>Heting Hong (洪鹤庭 · Jassyhong)</strong> · Open-Source MIT License · Principle: <em>Simulation ≠ Measurement</em></div>
     <div class="footer-links">
       <a href="https://github.com/hongheting/antifouling-coating-simulator" target="_blank" rel="noopener noreferrer">★ GitHub Repository</a>
@@ -1718,7 +1718,7 @@
     return;
   }
 
-  document.getElementById('ver-pill').textContent = '数据 ' + D.meta.version + ' · build v0.8.3';
+  document.getElementById('ver-pill').textContent = '数据 ' + D.meta.version + ' · build v0.8.4';
   document.getElementById('date-pill').textContent = D.meta.updated;
   document.getElementById('honesty-text').textContent = D.meta.honesty;
   document.getElementById('safety-text').textContent = '安全常驻：' + D.meta.safety;
@@ -3242,10 +3242,21 @@
     const M=100*dft*rho*(wt/100)*(af/100), Mu=M*(eff/100), days=Mu/flux, months=days/30.4375;
     const fmt=v=>v>=100?v.toFixed(1):v>=1?v.toFixed(2):v.toFixed(3);
     const dur=days<1?(days*24).toFixed(1)+' h':days.toFixed(days<100?2:0)+' d';
-    const req36=1095.75*flux/(100*rho*(wt/100)*(af/100)*(eff/100));
-    const req60=1826.25*flux/(100*rho*(wt/100)*(af/100)*(eff/100));
-    const avg36=Mu/1095.75;
-    const R=Mu>0?(flux*1095.75)/Mu:Infinity;
+    let req36=1095.75*flux/(100*rho*(wt/100)*(af/100)*(eff/100));
+    let req60=1826.25*flux/(100*rho*(wt/100)*(af/100)*(eff/100));
+    let avg36=Mu/1095.75;
+    let R=Mu>0?(flux*1095.75)/Mu:Infinity;
+    let req36Whole=Math.ceil(req36),req60Whole=Math.ceil(req60);
+    try{ // exact decimal core: summary must agree with interval panel
+      const rawS=id=>document.getElementById(id).value.trim();
+      const rowT=T=>[rawS('c1-dft'),rawS('c1-rho'),rawS('c1-wt'),rawS('c1-af'),rawS('c1-eff'),rawS('c1-flux'),T];
+      const pt36=MCS.point(rowT('1095.75')),pt60=MCS.point(rowT('1826.25'));
+      req36=pt36.minH;req60=pt60.minH;avg36=pt36.maxJ;R=pt36.ratio;
+      const whole=(T,pt)=>{let c=Math.max(1,Math.ceil(pt.minH));
+        const G=h=>MCS.point([String(h),...rowT(T).slice(1)]).G;
+        while(G(c)<0)c++; while(c>1&&G(c-1)>=0)c--; return c;};
+      req36Whole=whole('1095.75',pt36);req60Whole=whole('1826.25',pt60);
+    }catch(e){/* non-plain-decimal input: float fallback above */}
     const fmtSig=v=>{if(!Number.isFinite(v))return '∞';if(v===0)return '0.00';const a=Math.abs(v);return a>=0.01?v.toFixed(2):v.toExponential(2);};
     const fmtAvg=v=>v>=0.0001?v.toFixed(4):v.toExponential(2);
     let ratioZh='',ratioEn='';
@@ -3259,7 +3270,7 @@
       <div class="calc-out-grid">
         <div class="calc-stat"><div class="ck">${en?'Active inventory total / usable':'活性物质储量 总量 / 可用量'}</div><div class="cv">${fmt(M)} / ${fmt(Mu)} <span style="font-size:.72rem;">μg/cm²</span></div></div>
         <div class="calc-stat"><div class="ck">${en?'Ideal supply duration (upper bound)':'理想供给上限'}</div><div class="cv">${dur} <span style="font-size:.75rem;">(${months.toFixed(2)} ${en?'mos':'个月'})</span></div></div>
-        <div class="calc-stat"><div class="ck">${en?'Theoretical DFT 36/60 mo':'反算理论膜厚 36/60个月'}</div><div class="cv">${req36>=1000?(req36/1000).toFixed(2)+' mm':Math.ceil(req36)+' μm'} / ${req60>=1000?(req60/1000).toFixed(2)+' mm':Math.ceil(req60)+' μm'}</div></div>
+        <div class="calc-stat"><div class="ck">${en?'Theoretical DFT 36/60 mo':'反算理论膜厚 36/60个月'}</div><div class="cv">${req36>=1000?(req36/1000).toFixed(2)+' mm':req36Whole+' μm'} / ${req60>=1000?(req60/1000).toFixed(2)+' mm':req60Whole+' μm'}</div></div>
       </div>
       <div class="muted" style="font-size:.74rem;">${en
         ? `At current inventory, 36 months (1095.75 d) allows average flux ≤ ${fmtAvg(avg36)} μg·cm⁻²·d⁻¹. ${ratioEn} ${over?'Required DFT exceeds this tool range (600 μm); inventory check only, not a coating-thickness recommendation. ':''}M=100·h·ρ·w·a, M usable=M·η, t=M usable/J. Scenario flux only (Cu₂O as Cu; CA as cinnamaldehyde), not a verified critical value or antifouling lifetime. ISO 10890:2010 estimates average release over a specified service period by mass balance; inverting a given flux is this site's derived estimate. <a href="https://www.iso.org/standard/46281.html" target="_blank" rel="noopener">ISO 10890 official abstract</a>`
@@ -3583,12 +3594,15 @@ function pairedAttribution(row, candidate, sameRho = true) {
       &&lo[4]==='70'&&hi[4]==='80'&&lo.every((v,i)=>i===4||Number(v)===Number(cur[i]))&&hi.every((v,i)=>i===4||Number(v)===Number(cur[i]));
     if(match('150'))return 'D1'; if(match('160'))return 'D2'; return 'custom';
   }
+  function ivStressMatches(cur,lo,hi){try{const [l,h]=MCS.stress2(cur);
+    return lo.every((v,i)=>Number(v)===Number(l[i]))&&hi.every((v,i)=>Number(v)===Number(h[i]));}catch(e){return false;}}
   function ivSetExport(on){['iv-json','iv-csv','iv-tpl'].forEach(id=>{const b=$(id);if(b)b.disabled=!on;});}
   function renderInterval(rebuild=true){
     ivSyncFixed(); if(rebuild)ivTable();
     else document.querySelectorAll('[data-ivlo],[data-ivhi]').forEach(el=>{const k=el.dataset.ivlo||el.dataset.ivhi;if(ivState.fixed[k])el.value=el.dataset.ivlo?ivState.lo[k]:ivState.hi[k];});
     const en=window.CUR_LANG==='en', out=$('iv-out');
     const [lo,hi,cur]=ivRows();
+    if(ivState.stress&&!ivStressMatches(cur,lo,hi))ivState.stress=false; // keep user bounds, drop stale ±2% label
     const clear=(msg)=>{ivLast=null;ivSetExport(false);out.innerHTML='<div class="muted" style="color:#c53b3b;">'+msg+'</div>';$('iv-chart').innerHTML='';$('iv-sens').innerHTML='';};
     const nomErrs=ivNominalErrors(cur,en);
     if(nomErrs.length){clear((en?'Nominal input invalid — point, interval, chart and exports paused: ':'名义输入无效——单点、区间、图表与导出已暂停：')+escapeHtml(nomErrs.join('; ')));return;}
@@ -3664,12 +3678,12 @@ function pairedAttribution(row, candidate, sameRho = true) {
     $('c1-restore').style.display='none';renderCalc1();renderInterval(true);});
   ['c1-wt','c1-af','c1-rho','c1-dft','c1-eff','c1-flux'].forEach(id=>$(id).addEventListener('input',()=>renderInterval(true)));
   document.querySelectorAll('.calc1-pre').forEach(btn=>btn.addEventListener('click',()=>{
-    ivState.basis=btn.dataset.af===''?'CA':'Cu';ivState.caseName='custom';
+    ivState.basis=btn.dataset.af===''?'CA':'Cu';ivState.caseName='custom';ivState.parentCase=null;ivState.stress=false;
     if(btn.dataset.af===''){IV_PARAMS.forEach(p=>ivState.fixed[p.k]=true);delete ivState.lo.a;delete ivState.hi.a;}
     setTimeout(()=>renderInterval(true),0);
   }));
   function dl(name,text,type){const b=new Blob([text],{type});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),300);}
-  const meta=()=>({build:'v0.8.3',data_snapshot:'V1.0-global (2026-12-26)',calc_version:'core-1',exported_utc:new Date().toISOString()});
+  const meta=()=>({build:'v0.8.4',data_snapshot:'V1.0-global (2026-12-26)',calc_version:'core-1',exported_utc:new Date().toISOString()});
   const csvEsc=v=>{const t=String(v==null?'':v);return /[",\r\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;};
   const toCsv=rows=>'\uFEFF'+rows.map(r=>r.map(csvEsc).join(',')).join('\r\n');
   function ivExportReady(){renderCalc1();renderInterval(false);return ivLast;}
@@ -3707,7 +3721,7 @@ function pairedAttribution(row, candidate, sameRho = true) {
       if(d.calc_version!=='core-1')throw new Error('version');
       if(d.basis!=='Cu'&&d.basis!=='CA')
         throw new Error(window.CUR_LANG==='en'?'3A requires a Cu or CA basis':'3A 计量基准必须为 Cu 或 CA');
-      if(d.stress_endpoints!=null&&typeof d.stress_endpoints!=='boolean')throw new Error(window.CUR_LANG==='en'?'stress_endpoints must be true or false':'stress_endpoints 须为 true 或 false');
+      if('stress_endpoints' in d&&typeof d.stress_endpoints!=='boolean')throw new Error(window.CUR_LANG==='en'?'stress_endpoints must be true or false':'stress_endpoints 须为 true 或 false');
       const units=['um','g/cm3','%','%','%','ug/cm2/d','d'];
       if(JSON.stringify(d.units)!==JSON.stringify(units))throw new Error('units');
       const arr=a=>Array.isArray(a)&&a.length===7&&a.every(v=>(typeof v==='string'||typeof v==='number')&&String(v).trim()!==''&&Number.isFinite(Number(v)));
@@ -3715,6 +3729,7 @@ function pairedAttribution(row, candidate, sameRho = true) {
       const clean=v=>String(v).trim();
       const cur=d.inputs_raw.map(clean),lo=d.low_raw.map(clean),hi=d.high_raw.map(clean);
       if(ivNominalErrors(cur,false).length)throw new Error('nominal range');
+      if(d.stress_endpoints===true&&!ivStressMatches(cur,lo,hi))throw new Error(window.CUR_LANG==='en'?'stress_endpoints=true but bounds are not the ±2% preset for these inputs':'stress_endpoints=true 但上下限与当前输入的 ±2% 预设不符');
       MCS.point(cur);MCS.bounds(lo,hi);MCS.sensitivity(cur,lo,hi);
       before=snapshot3A();
       $('c1-dft').value=cur[0];$('c1-rho').value=cur[1];$('c1-wt').value=cur[2];$('c1-af').value=cur[3];$('c1-eff').value=cur[4];$('c1-flux').value=cur[5];ivState.T=cur[6];
@@ -4538,8 +4553,8 @@ function pairedAttribution(row, candidate, sameRho = true) {
         : '数据构建自公开基准集 <code>ui/data-snapshot.js</code>（轨 A 实验室代理表 · 轨 B 全球航线 · 轨 C 短名单 · OpenAlex 文献界与学者榜 · 商用目录 · 行业动态周报）。';
     }
 
-    setTxt('#footer-version-line','数据版本 V1.0-global（2026-12-26）· 软件构建版本 build v0.8.3','Data version V1.0-global (2026-12-26) · Software build v0.8.3');
-    const vp=document.getElementById('ver-pill'); if(vp) vp.textContent=(en?'Data ':'数据 ')+D.meta.version+' · build v0.8.3';
+    setTxt('#footer-version-line','数据版本 V1.0-global（2026-12-26）· 软件构建版本 build v0.8.4','Data version V1.0-global (2026-12-26) · Software build v0.8.4');
+    const vp=document.getElementById('ver-pill'); if(vp) vp.textContent=(en?'Data ':'数据 ')+D.meta.version+' · build v0.8.4';
     setTxt('#rec-static-notice','⚠ 静态案例提示：本页按航线展示预先整理的静态案例，未使用您当前设置的航速、港停比例及坞期；调整这些参数不会改变本页排序。','⚠ Static-case notice: this page shows precompiled static cases by route. It does not use your current speed, port-idle ratio, or docking interval; changing those settings will not change this ranking.');
     const md=document.getElementById('model-details');
     if(md){md.innerHTML=en?window.__MODEL_DETAILS_EN:window.__MODEL_DETAILS_ZH;}
@@ -4644,5 +4659,5 @@ window.__applyStandardsLang = function (en) {
 };
 if (window.CUR_LANG === 'en') window.__applyStandardsLang(true);
 </script>
-<section id="model-details" style="max-width:1100px;margin:24px auto;padding:16px;"><h2>Model Details / 模型详情（教学演示模式）</h2><p>数据版本：V1.0-global（2026-12-26）· 软件构建版本：build v0.8.3。未标定定量输出均为教学演示假设，非实测、非工程保证，不生成置信区间。证据分级：直接证据 / 相似材料证据 / 机理类比 / 演示假设。文献中辣椒素、MBT@介孔硅仅为机理类比证据，不能证明 CA 阈值。</p><ul><li>质量平衡（物理计算）：M=100·h·ρ·w·a (μg/cm²)，M可用=M·η，t上限=M可用/J，储量倍数 R=J×T/M可用。ISO 10890:2010 仅按质量平衡估平均释放率及最初14天累计量；ISO 15181-2 为铜释放测定，不为 CA 阈值背书。</li><li>PVC/CPVC（物理/经验）：PVC=Vp/(Vp+Vb)，CPVC=1/(1+OA·ρp/93.5)，Λ=PVC/CPVC；Λ 仅几何填充估计，抛光/浸出待核实。</li><li>沙盒雷达/航线评分（人工评分规则）：系数为演示假设，未经同体系标定；FRC 不因无释放扣分，SPC 不自动判屏障差，各技术用机理指标（释放型看通量、自抛光看磨蚀/更新、污损释放看脱附、物理辅助看覆盖区域）。</li><li>微胶囊：掺量 w=复合颗粒/干膜，载药率 a=CA/复合颗粒，包封率≠载药率，η=可释放比例，四者分开输入。</li></ul></section><script>window.__MODEL_DETAILS_ZH="<h2>Model Details / 模型详情（教学演示模式）</h2><p>数据版本：V1.0-global（2026-12-26）· 软件构建版本：build v0.8.3。未标定定量输出均为教学演示假设，非实测、非工程保证，不生成置信区间。证据分级：直接证据 / 相似材料证据 / 机理类比 / 演示假设。文献中辣椒素、MBT@介孔硅仅为机理类比证据，不能证明 CA 阈值。</p><ul><li>质量平衡（物理计算）：M=100·h·ρ·w·a (μg/cm²)，M可用=M·η，t上限=M可用/J，储量倍数 R=J×T/M可用。ISO 10890:2010 仅按质量平衡估平均释放率及最初14天累计量；ISO 15181-2 为铜释放测定，不为 CA 阈值背书。</li><li>PVC/CPVC（物理/经验）：PVC=Vp/(Vp+Vb)，CPVC=1/(1+OA·ρp/93.5)，Λ=PVC/CPVC；Λ 仅几何填充估计，抛光/浸出待核实。</li><li>沙盒雷达/航线评分（人工评分规则）：系数为演示假设，未经同体系标定；FRC 不因无释放扣分，SPC 不自动判屏障差，各技术用机理指标（释放型看通量、自抛光看磨蚀/更新、污损释放看脱附、物理辅助看覆盖区域）。</li><li>微胶囊：掺量 w=复合颗粒/干膜，载药率 a=CA/复合颗粒，包封率≠载药率，η=可释放比例，四者分开输入。</li></ul>";window.__MODEL_DETAILS_EN="<h2>Model Details (Teaching / Demonstration Mode)</h2><p>Data version: V1.0-global (2026-12-26) · Software build: v0.8.3. Uncalibrated quantitative outputs are teaching/demonstration assumptions — not measurements, not engineering guarantees, and no confidence intervals are generated. Evidence grades: direct evidence / similar-material evidence / mechanistic analogy / demonstration assumption. Capsaicin and MBT@mesoporous-silica literature is mechanistic-analogy evidence only and cannot establish a CA threshold.</p><ul><li>Mass balance (physical calculation): M=100·h·ρ·w·a (μg/cm²), M usable=M·η, t upper bound=M usable/J, inventory ratio R=J×T/M usable. ISO 10890:2010 estimates average release rate and cumulative release over the first 14 days by mass balance only; ISO 15181-2 measures copper release and does not endorse a CA threshold.</li><li>PVC/CPVC (physical/empirical): PVC=Vp/(Vp+Vb), CPVC=1/(1+OA·ρp/93.5), Λ=PVC/CPVC; Λ is only a geometric filling estimate — polishing/leaching must be verified separately.</li><li>Sandbox radar / route scores (manual scoring rules): coefficients are demonstration assumptions without same-system calibration; FRC is not penalised for having no release and SPC is not automatically judged a poor barrier. Each technology uses mechanism-specific indicators (release systems: flux; self-polishing: erosion/renewal; foul-release: detachment; physical assistance: covered area).</li><li>Microcapsules: loading w=composite particles/dry film, drug loading a=CA/composite particles, encapsulation efficiency ≠ drug loading, η=releasable fraction; all four are entered separately.</li></ul>";if(window.CUR_LANG==="en"){var md=document.getElementById("model-details");if(md)md.innerHTML=window.__MODEL_DETAILS_EN;}</script></body>
+<section id="model-details" style="max-width:1100px;margin:24px auto;padding:16px;"><h2>Model Details / 模型详情（教学演示模式）</h2><p>数据版本：V1.0-global（2026-12-26）· 软件构建版本：build v0.8.4。未标定定量输出均为教学演示假设，非实测、非工程保证，不生成置信区间。证据分级：直接证据 / 相似材料证据 / 机理类比 / 演示假设。文献中辣椒素、MBT@介孔硅仅为机理类比证据，不能证明 CA 阈值。</p><ul><li>质量平衡（物理计算）：M=100·h·ρ·w·a (μg/cm²)，M可用=M·η，t上限=M可用/J，储量倍数 R=J×T/M可用。ISO 10890:2010 仅按质量平衡估平均释放率及最初14天累计量；ISO 15181-2 为铜释放测定，不为 CA 阈值背书。</li><li>PVC/CPVC（物理/经验）：PVC=Vp/(Vp+Vb)，CPVC=1/(1+OA·ρp/93.5)，Λ=PVC/CPVC；Λ 仅几何填充估计，抛光/浸出待核实。</li><li>沙盒雷达/航线评分（人工评分规则）：系数为演示假设，未经同体系标定；FRC 不因无释放扣分，SPC 不自动判屏障差，各技术用机理指标（释放型看通量、自抛光看磨蚀/更新、污损释放看脱附、物理辅助看覆盖区域）。</li><li>微胶囊：掺量 w=复合颗粒/干膜，载药率 a=CA/复合颗粒，包封率≠载药率，η=可释放比例，四者分开输入。</li></ul></section><script>window.__MODEL_DETAILS_ZH="<h2>Model Details / 模型详情（教学演示模式）</h2><p>数据版本：V1.0-global（2026-12-26）· 软件构建版本：build v0.8.4。未标定定量输出均为教学演示假设，非实测、非工程保证，不生成置信区间。证据分级：直接证据 / 相似材料证据 / 机理类比 / 演示假设。文献中辣椒素、MBT@介孔硅仅为机理类比证据，不能证明 CA 阈值。</p><ul><li>质量平衡（物理计算）：M=100·h·ρ·w·a (μg/cm²)，M可用=M·η，t上限=M可用/J，储量倍数 R=J×T/M可用。ISO 10890:2010 仅按质量平衡估平均释放率及最初14天累计量；ISO 15181-2 为铜释放测定，不为 CA 阈值背书。</li><li>PVC/CPVC（物理/经验）：PVC=Vp/(Vp+Vb)，CPVC=1/(1+OA·ρp/93.5)，Λ=PVC/CPVC；Λ 仅几何填充估计，抛光/浸出待核实。</li><li>沙盒雷达/航线评分（人工评分规则）：系数为演示假设，未经同体系标定；FRC 不因无释放扣分，SPC 不自动判屏障差，各技术用机理指标（释放型看通量、自抛光看磨蚀/更新、污损释放看脱附、物理辅助看覆盖区域）。</li><li>微胶囊：掺量 w=复合颗粒/干膜，载药率 a=CA/复合颗粒，包封率≠载药率，η=可释放比例，四者分开输入。</li></ul>";window.__MODEL_DETAILS_EN="<h2>Model Details (Teaching / Demonstration Mode)</h2><p>Data version: V1.0-global (2026-12-26) · Software build: v0.8.4. Uncalibrated quantitative outputs are teaching/demonstration assumptions — not measurements, not engineering guarantees, and no confidence intervals are generated. Evidence grades: direct evidence / similar-material evidence / mechanistic analogy / demonstration assumption. Capsaicin and MBT@mesoporous-silica literature is mechanistic-analogy evidence only and cannot establish a CA threshold.</p><ul><li>Mass balance (physical calculation): M=100·h·ρ·w·a (μg/cm²), M usable=M·η, t upper bound=M usable/J, inventory ratio R=J×T/M usable. ISO 10890:2010 estimates average release rate and cumulative release over the first 14 days by mass balance only; ISO 15181-2 measures copper release and does not endorse a CA threshold.</li><li>PVC/CPVC (physical/empirical): PVC=Vp/(Vp+Vb), CPVC=1/(1+OA·ρp/93.5), Λ=PVC/CPVC; Λ is only a geometric filling estimate — polishing/leaching must be verified separately.</li><li>Sandbox radar / route scores (manual scoring rules): coefficients are demonstration assumptions without same-system calibration; FRC is not penalised for having no release and SPC is not automatically judged a poor barrier. Each technology uses mechanism-specific indicators (release systems: flux; self-polishing: erosion/renewal; foul-release: detachment; physical assistance: covered area).</li><li>Microcapsules: loading w=composite particles/dry film, drug loading a=CA/composite particles, encapsulation efficiency ≠ drug loading, η=releasable fraction; all four are entered separately.</li></ul>";if(window.CUR_LANG==="en"){var md=document.getElementById("model-details");if(md)md.innerHTML=window.__MODEL_DETAILS_EN;}</script></body>
 </html>
