@@ -1,7 +1,7 @@
 # MarineCoatSim · Antifouling Coating Simulator
 
 [![Live demo](https://img.shields.io/badge/live%20demo-simulator.jassyhong.top-0a8f9c)](https://simulator.jassyhong.top)
-[![Web panel](https://img.shields.io/badge/web%20panel-0.6.2-1f6feb)](https://simulator.jassyhong.top)
+[![Web panel](https://img.shields.io/badge/web%20panel-v0.8.2-1f6feb)](https://simulator.jassyhong.top)
 [![Desktop / Android](https://img.shields.io/badge/installers-v0.6.0-8b949e)](https://github.com/hongheting/antifouling-coating-simulator/releases/tag/v0.6.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/hongheting/antifouling-coating-simulator?style=social)](https://github.com/hongheting/antifouling-coating-simulator/stargazers)
@@ -42,7 +42,7 @@ There is no single magic optimum. The usual path is sandbox or Track A → Track
 
 ## Formulation sandbox
 
-First-class module on the **Interactive simulator** tab (web panel 0.6.2). Move the dose controls and the panel redraws three linked views:
+First-class module on the **Interactive simulator** tab (web panel v0.8.2). Move the dose controls and the panel redraws three linked views:
 
 1. **Dose–response sandbox** — resin family, active filler loading, dispersant level, DFT, and substrate. You get a five-axis radar (adhesion, release continuity, smoothness, barrier, static antifouling), an agglomeration / roughness risk, and the nearest Track A slot.
 2. **Route–speed–idle coupler** — pick one of 12 corridors, then vary steaming speed, port-idle share, docking cycle, and optional UV-C or ultrasound. Technology classes are re-ranked as a *relative fit* under the GCB growth–adhesion frame.
@@ -122,13 +122,13 @@ More images: [`docs/screenshots/en/`](docs/screenshots/en/).
 
 | Platform | What you get |
 |---|---|
-| **Web 0.6.2** | Live panel at [simulator.jassyhong.top](https://simulator.jassyhong.top). Static nginx image `coating-simulator-web:0.6.2` (`web/`). Chinese / English toggle in the header |
+| **Web v0.8.2** | Live panel at [simulator.jassyhong.top](https://simulator.jassyhong.top). Static nginx image `coating-simulator-web:0.8.2` (`web/`). Chinese / English toggle in the header. **This is the frozen SCI-paper baseline release** (see below) |
 | **Windows 0.6.0** | Electron installer and portable build. Same family of UI as the phone app, plus signed UI hot-update (Ed25519; unsigned bundles are rejected). [Release](https://github.com/hongheting/antifouling-coating-simulator/releases/tag/v0.6.0) |
 | **Android 0.6.0** | Capacitor APK on the same release |
 | **iOS** | Capacitor project in `mobile/`. A signed build needs Xcode on a Mac; there is no App Store binary in v0.6.0 |
 | **WeChat miniprogram** | `miniprogram/` tool build: data bundled, offline, no user-generated posts. Route page includes an offline canvas sketch map |
 
-The **web panel is 0.6.2**. Desktop and Android **installers stay at 0.6.0** until the next app release. This pull request does not rebuild those binaries.
+The **web panel is v0.8.2**. Desktop and Android **installers stay at v0.6.0** and have **not** been synchronised with the v0.8.2 web baseline; do not cite the installers as v0.8.2.
 
 [Setup `.exe`](https://github.com/hongheting/antifouling-coating-simulator/releases/download/v0.6.0/AntifoulingCoatingSimulator-0.6.0-setup-x64.exe) · [Portable `.exe`](https://github.com/hongheting/antifouling-coating-simulator/releases/download/v0.6.0/AntifoulingCoatingSimulator-0.6.0-portable-x64.exe) · [APK](https://github.com/hongheting/antifouling-coating-simulator/releases/download/v0.6.0/coating-simulator-0.6.0.apk)
 
@@ -158,8 +158,8 @@ python3 ui/rebuild-snapshot.py
 Build context is the **repository root** (the image copies only `ui/index.html`, `ui/data-snapshot.js`, and `ui/world-land.js`):
 
 ```bash
-docker build --platform linux/amd64 -f web/Dockerfile -t coating-simulator-web:0.6.2 .
-docker run --rm -p 8080:8080 -e PORT=8080 coating-simulator-web:0.6.2
+docker build --platform linux/amd64 -f web/Dockerfile -t coating-simulator-web:0.8.2 .
+docker run --rm -p 8080:8080 -e PORT=8080 coating-simulator-web:0.8.2
 curl -s http://127.0.0.1:8080/health
 ```
 
@@ -230,3 +230,34 @@ DESIGN.md           # public design notes
 Hong Heting (洪鹤庭 / Jassyhong). Technical exchange belongs in [Discussions](https://github.com/hongheting/antifouling-coating-simulator/discussions).
 
 This software is for research browsing and teaching. It is not application advice, a purchasing specification, or a compliance opinion. Where a biocidal coating meets flag-state rules or a classification society, follow the current regulation and the vendor’s latest TDS/SDS.
+
+---
+
+## Frozen baseline release v0.8.2 (SCI paper)
+
+| Item | Value |
+|---|---|
+| Software (web) version | **v0.8.2** (build v0.8.2) |
+| Data version | **V1.0-global** |
+| Calculation core | **core-1** |
+| Author | Hong Heting (洪鹤庭) |
+| Licence | MIT (see [LICENSE](LICENSE)) |
+| Live site | https://simulator.jassyhong.top |
+| Source (permanent) | https://github.com/hongheting/antifouling-coating-simulator/tree/v0.8.2 |
+| Release | https://github.com/hongheting/antifouling-coating-simulator/releases/tag/v0.8.2 |
+| Verified commit | `2ae4f7956023f12c54fbf8228cf375bec04d9a19` (web files MD5-verified against the live site on 2026-12-27) |
+
+**Scope:** v0.8.2 is the **web version only**. The Windows/Android installers remain **v0.6.0** and the iOS/miniprogram builds have not been synchronised; they are not part of this baseline.
+
+**Reproduce / verify:**
+
+```bash
+git clone https://github.com/hongheting/antifouling-coating-simulator.git
+cd antifouling-coating-simulator
+git checkout v0.8.2
+node ui/check.mjs        # 26 point cases, 3328 corners, 60 comparisons, density + boundary + 3C attribution
+node ui/sensitivity.mjs  # paired copper-loss density scan
+# then open ui/index.html, or serve ui/ statically
+```
+
+Exports from modules 3A/3C embed the build, data version, inputs and assumptions, so a result file can be traced back to this baseline. Simulation ≠ measurement: uncalibrated outputs are teaching/screening estimates, not measured antifouling performance. Citation metadata: [CITATION.cff](CITATION.cff). History: [CHANGELOG.md](CHANGELOG.md).

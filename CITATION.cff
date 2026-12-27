@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use MarineCoatSim, please cite it as below."
+title: "MarineCoatSim: Antifouling Coating Simulator"
+abstract: >-
+  Open evidence bench for marine antifouling coatings: active-inventory
+  and ideal supply-duration calculation with interval screening, paired
+  copper-loss comparison, formulation sandbox, route biofouling stress,
+  literature bounds and commercial catalogues. Simulation is not
+  measurement; uncalibrated outputs are teaching/screening estimates.
+type: software
+authors:
+  - family-names: "Hong"
+    given-names: "Heting"
+    alias: "Jassyhong"
+    orcid: "https://orcid.org/0000-0002-7679-4033"
+version: "v0.8.2"
+date-released: "2026-12-27"
+license: MIT
+url: "https://simulator.jassyhong.top"
+repository-code: "https://github.com/hongheting/antifouling-coating-simulator"
+keywords:
+  - antifouling coatings
+  - biofouling
+  - mass balance
+  - ISO 10890
+  - interval screening
+  - copper loss
+# Baseline identifiers for the frozen SCI-paper web release:
+#   software build v0.8.2 · data V1.0-global · calculation core core-1
+#   verified commit 2ae4f7956023f12c54fbf8228cf375bec04d9a19
+# Scope: web version only; desktop/mobile installers remain v0.6.0.
