@@ -3,6 +3,24 @@
 All notable changes to MarineCoatSim. The **web version** is versioned
 independently of the desktop/mobile installers (still v0.6.0).
 
+## [v0.8.4] - 2026-12-27 — 3A summary/interval consistency (web)
+
+- 3A top summary now uses the exact core-1 decimal calculation for the
+  36/60-month critical DFT and inventory ratio, so an exactly-satisfied
+  boundary shows 150/250 µm instead of a float-rounded 151/251 µm;
+  whole-µm values are verified by re-evaluating mass balance at the
+  candidate thickness (a real small deficit still rounds up).
+- Switching material presets clears the previous example's parent_case /
+  modified attribution (manual edits of an example keep it).
+- The ±2% stress_endpoints label is dropped when nominal inputs move
+  away from the preset bounds (bounds themselves are kept); imports
+  claiming stress_endpoints=true with mismatched bounds, or an explicit
+  null, are rejected. Omitting the optional flag stays valid.
+- README container examples unified to coating-simulator-web:0.8.4.
+- Data **V1.0-global** and calculation **core-1** unchanged. Frozen
+  SCI-paper baseline remains **v0.8.2**; v0.8.3 tag/Release retained.
+  Web only; installers remain v0.6.0.
+
 ## [v0.8.3] - 2026-12-27 — 3A import validation / 3C precision display (web)
 
 - 3A JSON import: reject unsupported `calc_version` (only `core-1`),
