@@ -3,6 +3,20 @@
 All notable changes to MarineCoatSim. The **web version** is versioned
 independently of the desktop/mobile installers (still v0.6.0).
 
+## [v0.8.3] - 2026-12-27 — 3A import validation / 3C precision display (web)
+
+- 3A JSON import: reject unsupported `calc_version` (only `core-1`),
+  reject non-Cu/CA `basis` instead of defaulting to Cu, reject missing
+  fields / null version / string booleans with bilingual messages;
+  CA-basis files export as `custom` without the copper example identity.
+- 3A import failure now rolls back completely (inputs, bounds, locks,
+  results, chart, export state), including late recompute failures.
+- 3C: when Jh/Jp round to the same 4-decimal value as the reference,
+  show unrounded values with comparison signs; decisions unchanged.
+- Data **V1.0-global** and calculation **core-1** unchanged. The frozen
+  SCI-paper baseline remains **v0.8.2** (tag/Release/source archive
+  untouched). Web only; installers remain v0.6.0.
+
 ## [v0.8.2] - 2026-12-27 — Frozen SCI-paper baseline (web)
 
 - Data version **V1.0-global**, calculation core **core-1**.
