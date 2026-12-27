@@ -1211,9 +1211,10 @@
         <h2 style="margin-bottom:0;" data-i18n="calc_main_title">📐 模块 3 · 活性物质储量与理想供给上限 & PVC/CPVC 计算器</h2>
         <span class="tag tag-文献界" data-i18n="tag_std_calc">标准质量平衡 / 配方体积模型</span>
       </div>
+      <div class="preset-row"><a class="preset-btn" href="#calc-3a">3A</a><a class="preset-btn" href="#calc-3b">3B</a><a class="preset-btn" href="#calc-3c">3C</a></div>
       <div class="calc-grid">
         <!-- Calculator A: ISO 10890 / CEPE Mass-Balance Leaching Lifetime -->
-        <div class="calc-box">
+        <div class="calc-box" id="calc-3a">
           <h3 style="margin-top:0;" data-i18n="calc1_title">⏱️ A. 活性物质储量与理想供给上限 (Active inventory and ideal supply duration)</h3>
           <p class="muted" data-i18n="calc1_desc">按质量平衡计算活性物质储量与理想供给上限；预设通量为情景假设（Cu₂O 按 Cu 计，CA 按肉桂醛计），非已验证临界值，不能证明实际释放曲线或有效防污期。</p>
           <div class="preset-row" style="margin-top:8px;margin-bottom:8px;">
@@ -1222,18 +1223,44 @@
             <button type="button" class="preset-btn calc1-pre" data-wt="3.0" data-af="" data-rho="1.35" data-dft="60" data-eff="65" data-flux="1.5" data-i18n="c1_pre_ca">CA@MSiO₂ 天然防污微胶囊 (Flux=1.5)</button>
           </div>
           <div class="calc-inputs">
-            <label><span data-i18n="c1_in_wt">干膜杀生剂原料含量，如 Cu₂O (wt%)</span><input type="number" id="c1-wt" value="40" min="0" max="85" step="0.1" /></label>
-            <label><span data-i18n="c1_in_af">活性成分占原料比例 a (%)</span><input type="number" id="c1-af" value="88.8" min="0.1" max="100" step="0.1" /></label>
-            <label><span data-i18n="c1_in_rho">干膜密度 ρ_dry (0.9–3.5 g/cm³)</span><input type="number" id="c1-rho" value="1.85" min="0.9" max="3.5" step="0.01" /></label>
-            <label><span data-i18n="c1_in_dft">干膜厚度 DFT (10–600 μm)</span><input type="number" id="c1-dft" value="150" min="10" max="600" step="5" /></label>
-            <label><span data-i18n="c1_in_eff">可浸出有效利用率 La (%)</span><input type="number" id="c1-eff" value="75" min="10" max="100" step="5" /></label>
-            <label><span data-i18n="c1_in_flux">目标通量（情景假设）J (μg·cm⁻²·d⁻¹)</span><input type="number" id="c1-flux" value="10.0" min="0.1" max="100" step="0.1" /></label>
+            <label><span data-i18n="c1_in_wt">干膜杀生剂原料含量，如 Cu₂O (wt%)</span><input type="number" id="c1-wt" value="40" min="0" max="85" step="any" /></label>
+            <label><span data-i18n="c1_in_af">活性成分占原料比例 a (%)</span><input type="number" id="c1-af" value="88.8" min="0.1" max="100" step="any" /></label>
+            <label><span data-i18n="c1_in_rho">干膜密度 ρ_dry (0.9–3.5 g/cm³)</span><input type="number" id="c1-rho" value="1.85" min="0.9" max="3.5" step="any" /></label>
+            <label><span data-i18n="c1_in_dft">干膜厚度 DFT (10–600 μm)</span><input type="number" id="c1-dft" value="150" min="10" max="600" step="any" /></label>
+            <label><span data-i18n="c1_in_eff">可浸出有效利用率 La (%)</span><input type="number" id="c1-eff" value="75" min="10" max="100" step="any" /></label>
+            <label><span data-i18n="c1_in_flux">目标通量（情景假设）J (μg·cm⁻²·d⁻¹)</span><input type="number" id="c1-flux" value="10.0" min="0.1" max="100" step="any" /></label>
           </div>
           <div class="calc-out" id="c1-out"></div>
+          <div class="preset-row" style="margin-top:8px;">
+            <button type="button" class="preset-btn" id="c1-example">示例 · 铜储量临界区 / Example · Cu critical zone</button>
+            <button type="button" class="preset-btn" id="c1-restore" style="display:none;">恢复我的参数 / Restore my inputs</button>
+          </div>
+          <details id="interval-panel" style="margin-top:10px;">
+            <summary style="cursor:pointer;font-weight:700;">区间分析 / Interval screening</summary>
+            <p class="muted" style="font-size:.76rem;">区间为质量守恒约束下的端点组合，不带概率含义，不是置信区间、合格概率或服役寿命；区间判定为本站推导。J=7 为演示参照值（Lagerström et al. 2025，三个点位六个月静态暴露），非三年通用阈值。/ Intervals are mass-balance endpoint combinations, not confidence intervals or service life. J=7 is a demonstration reference only.</p>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" data-iv="eta">仅改变可利用比例 / Vary η only</button>
+              <button type="button" class="preset-btn" data-iv="stress">全部参数相对变化 ±2% / All ±2%</button>
+              <button type="button" class="preset-btn" data-iv="fixed">全部固定为当前值 / Fix all</button>
+              <button type="button" class="preset-btn" data-iv="custom">自定义 / Custom</button>
+            </div>
+            <div id="iv-table" style="overflow-x:auto;"></div>
+            <div id="iv-out" class="calc-out"></div>
+            <div id="iv-chart"></div>
+            <details><summary style="cursor:pointer;">单因素敏感性排序 / One-at-a-time sensitivity</summary><div id="iv-sens"></div></details>
+            <details><summary style="cursor:pointer;">计算依据 / Basis</summary><p class="muted" style="font-size:.76rem;">M=100·h·ρ·w·a；U=M·η；B=J·T；G=U−B；Gmin/Gmax 取供给与需求相反端点；临界膜厚以 h 为待求变量反算；所需 η*=B/M（其余取当前值）。1 个月=365.25/12 天。固定干膜、无外部补充；参数有关联时按可行配方分组。无扩散动力学/附着率/航线修正。ISO 10890:2010 <a href="https://www.iso.org/standard/46281.html" target="_blank" rel="noopener">官方摘要</a>。</p></details>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" id="iv-json">导出 JSON</button>
+              <button type="button" class="preset-btn" id="iv-csv">导出 CSV</button>
+              <button type="button" class="preset-btn" id="iv-tpl">导出区间模板 CSV</button>
+            </div>
+            <p class="muted" style="font-weight:700;">储量满足只说明总量足够，实际释放曲线和防污有效期仍需实测。/ Covered inventory only means total mass suffices; release curve and antifouling duration require measurement.</p>
+          </details>
+
         </div>
 
         <!-- Calculator B: PVC / CPVC & Volume Solids Calculator -->
-        <div class="calc-box">
+        <div class="calc-box" id="calc-3b">
           <h3 style="margin-top:0;" data-i18n="calc2_title">🧪 B. 颜料体积浓度 (PVC / CPVC)、体积固含与理论涂布率计算器</h3>
           <p class="muted" data-i18n="calc2_desc">输入基料树脂、颜填料/微胶囊与溶剂配比，实时计算 PVC、CPVC、约化颜料体积浓度 Λ = PVC/CPVC 及成膜致密/抛光状态诊断。</p>
           <div class="preset-row" style="margin-top:8px;margin-bottom:8px;">
@@ -1252,6 +1279,31 @@
             <label><span data-i18n="c2_in_dft">目标干膜厚度 DFT (10–500 μm)</span><input type="number" id="c2-dft" value="40" min="10" max="500" step="5" /></label>
           </div>
           <div class="calc-out" id="c2-out"></div>
+        </div>
+
+        <div class="calc-box" id="calc-3c" style="grid-column:1/-1;">
+          <h3 style="margin-top:0;">C. 浸泡前后铜损失对比 / Copper loss from paired films</h3>
+          <p class="muted">与 3A 前向估算分开。c 为干膜元素铜实测质量百分数，不得用 Cu₂O 百分数替代。膜内减少的铜可能含随颗粒脱落部分，不能直接推断水中溶解铜通量、防污效果或环境安全。文献复算非本站独立实验验证。</p>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" id="c3-ex-a">载入文献示例 漆A 第307天</button>
+            <button type="button" class="preset-btn" id="c3-ex-b">载入文献示例 漆B 第307天</button>
+            <button type="button" class="preset-btn" id="c3-restore" style="display:none;">恢复我的输入</button>
+            <label style="font-size:.8rem;"><input type="checkbox" id="c3-same-rho" checked> 终点密度沿用初始值（假设）</label>
+            <label style="font-size:.8rem;"><input type="checkbox" id="c3-dens-sens"> 终点密度敏感性（演示假设，非实测误差）</label>
+          </div>
+          <div class="calc-inputs">
+            <label><span>初始厚度 h₀ (µm)</span><input type="number" step="any" id="c3-h0" value="137.7"></label>
+            <label><span>终点厚度 hₜ (µm)</span><input type="number" step="any" id="c3-ht" value="114.3"></label>
+            <label><span>初始密度 ρ₀ (g/cm³)</span><input type="number" step="any" id="c3-r0" value="2.948"></label>
+            <label><span>终点密度 ρₜ (g/cm³)</span><input type="number" step="any" id="c3-rt" value="2.948"></label>
+            <label><span>初始元素铜 c₀ (%)</span><input type="number" step="any" id="c3-c0" value="54.3"></label>
+            <label><span>终点元素铜 cₜ (%)</span><input type="number" step="any" id="c3-ct" value="52.6"></label>
+            <label><span>浸泡天数 t (d)</span><input type="number" step="any" id="c3-t" value="307"></label>
+            <label><span>参考值 Jref (µg Cu·cm⁻²·d⁻¹)</span><input type="number" step="any" id="c3-jref" value="7"></label>
+          </div>
+          <div class="calc-out" id="c3-out"></div>
+          <div class="preset-row"><button type="button" class="preset-btn" id="c3-json">导出 JSON</button><button type="button" class="preset-btn" id="c3-csv">导出 CSV</button></div>
+          <p class="muted" style="font-size:.74rem;">出处：Honma et al. 2010 表3–4、第4.3节，动态浸泡，<a href="https://doi.org/10.4011/shikizai.83.458" target="_blank" rel="noopener">DOI</a>。Jh=100·ρ₀·c₀·(h₀−hₜ)/t；Jp=100·(ρ₀c₀h₀−ρₜcₜhₜ)/t（c 用小数）。</p>
         </div>
       </div>
     </div>
@@ -1645,7 +1697,7 @@
 
   <footer>
     <div id="footer-data-line">数据构建自公开基准集 <code>ui/data-snapshot.js</code>（轨 A 实验室代理表 · 轨 B 全球航线 · 轨 C 短名单 · OpenAlex 文献界与学者榜 · 商用目录 · 行业动态周报）。</div>
-    <div id="footer-version-line">数据版本 V1.0-global（2026-12-26）· 软件构建版本 build v0.7.9</div>
+    <div id="footer-version-line">数据版本 V1.0-global（2026-12-26）· 软件构建版本 build v0.8.0</div>
     <div class="dev-line" id="footer-dev-line">Developed by <strong>Heting Hong (洪鹤庭 · Jassyhong)</strong> · Open-Source MIT License · Principle: <em>Simulation ≠ Measurement</em></div>
     <div class="footer-links">
       <a href="https://github.com/hongheting/antifouling-coating-simulator" target="_blank" rel="noopener noreferrer">★ GitHub Repository</a>
@@ -1666,7 +1718,7 @@
     return;
   }
 
-  document.getElementById('ver-pill').textContent = '数据 ' + D.meta.version + ' · build v0.7.9';
+  document.getElementById('ver-pill').textContent = '数据 ' + D.meta.version + ' · build v0.8.0';
   document.getElementById('date-pill').textContent = D.meta.updated;
   document.getElementById('honesty-text').textContent = D.meta.honesty;
   document.getElementById('safety-text').textContent = '安全常驻：' + D.meta.safety;
@@ -3313,6 +3365,233 @@
     if (el){el.addEventListener('input',renderCalc2);el.addEventListener('change',renderCalc2);}
   });
 
+
+  /* --- Interval screening (3A) + paired copper loss (3C), core from Appendix A --- */
+  const MCS = (() => {
+// Ordered forward inputs: h, rho, w_pct, a_pct, eta_pct, J, days.
+// Use the original decimal strings. Never pass a rounded display value back.
+const S = 10n ** 12n
+const A = 100n * S
+const C = 10000n * S ** 3n
+const D = C * S * S
+function dec(v) {
+  const s = String(v).trim()
+  if (!/^(?:\d{1,12}(?:\.\d{0,12})?|\.\d{1,12})$/.test(s))
+    throw new RangeError('decimal')
+  const [a,b=''] = s.split('.')
+  return BigInt(a || '0') * S + BigInt(b.padEnd(12,'0'))
+}
+function nums(row,k,pos,pct) {
+  if (!Array.isArray(row) || row.length !== k) throw new RangeError('fields')
+  const v = Array.from(row,dec)
+  if (pos.some(i=>v[i] <= 0n) || pct.some(i=>v[i] > A))
+    throw new RangeError('domain')
+  return v
+}
+const read = x => nums(x,7,[0,1,5,6],[2,3,4])
+function div(x,y) {
+  if (y===0n) return null
+  const z=x<0n ? -x : x
+  return Number((x<0n ? '-' : '') + String(z/y)+'.'+
+    String((z%y)*(10n**96n)/y).padStart(96,'0'))
+}
+const usable = ([h,r,w,a,e]) => h*r*w*a*e
+const demand = x => x[5]*x[6]*C
+const state = (l,u) => u<0n ? 'deficit' : l>=0n ? 'covered' : 'conditional'
+function point(row) {
+  const x=read(row), [h,r,w,a,e,j,t]=x
+  const m=h*r*w*a*A, u=usable(x), b=demand(x), g=u-b
+  return {M:div(m,D), U:div(u,D), demand:div(b,D), G:div(g,D), state:state(g,g),
+    durationDays:div(u*S,D*j), maxJ:div(u*S,D*t), ratio:div(b,u),
+    minH:div(h*b,S*u), requiredEtaPct:div(100n*b,m)}
+}
+function bounds(low,high) {
+  const l=read(low), u=read(high)
+  if (l.some((x,i)=>x>u[i])) throw new RangeError('order')
+  const g0=usable(l)-demand(u), g1=usable(u)-demand(l)
+  return {minG:div(g0,D),maxG:div(g1,D),state:state(g0,g1)}
+}
+function thicknessRange(low,high) {
+  bounds(low,high)
+  const minH = (s,d) => point([...s.slice(0,5),...d.slice(5)]).minH
+  return {best:minH(high,low),worst:minH(low,high)}
+}
+// The two-percent stress preset accepts point inputs with up to 10 decimals.
+function fmt(v) {
+  return String(v/S)+'.'+String(v%S).padStart(12,'0')
+}
+function stress2(row) {
+  const v=read(row)
+  if (v.some(x=>x%100n!==0n)) throw new RangeError('stress precision')
+  return [98n,102n].map(k=>v.map((x,i)=>{
+    const y=x*k/100n
+    return fmt([2,3,4].includes(i) && y>A ? A : y)
+  }))
+}
+function sensitivity(row,low,high) {
+  bounds(low,high)
+  const v=read(row), l=read(low), u=read(high)
+  if (v.some((x,i)=>x<l[i] || x>u[i])) throw new RangeError('nominal')
+  return row.map((_,i)=>{
+    const p=row.slice(), q=row.slice()
+    p[i]=low[i]
+    q[i]=high[i]
+    const r=bounds(p,q)
+    return {i,...r,span:r.maxG-r.minG}
+  }).sort((a,b)=>b.span-a.span || a.i-b.i)
+}
+// Paired inputs: h0, ht, rho0, rhot, Cu0_pct, Cut_pct, days, Jref.
+function paired(row) {
+  const [h,b,r,s,c,d,t,j]=nums(row,8,[0,2,3,6,7],[4,5])
+  const thin=r*c*(h-b), full=r*c*h-s*d*b, ref=j*t*S
+  const qt=div(s*d,r*S), qstar=div(r*c*h-ref,r*b*S)
+  return {Jh:div(thin,t*S*S),Jp:div(full,t*S*S),loss:div(full,S**3n),
+    thinMeets:thin>=ref,pairedMeets:full>=ref,
+    different:(thin>=ref)!==(full>=ref),qtPct:qt,qstarPct:qstar,
+    cutoffMeets:b===0n ? null : s*d*b<=r*c*h-ref,
+    signedPct:full>0n ? div(100n*(full-thin),full) : null}
+}
+
+    return {point,bounds,paired,stress2,sensitivity,thicknessRange};
+  })();
+  window.MCS = MCS;
+  const IV_PARAMS=[
+    {k:'h',zh:'干膜厚度 h',en:'DFT h',unit:'µm',id:'c1-dft'},
+    {k:'rho',zh:'干膜密度 ρ',en:'Density ρ',unit:'g/cm³',id:'c1-rho'},
+    {k:'w',zh:'原料占比 w',en:'Loading w',unit:'%',id:'c1-wt'},
+    {k:'a',zh:'活性比例 a',en:'Active fraction a',unit:'%',id:'c1-af'},
+    {k:'eta',zh:'可利用比例 η',en:'Usable fraction η',unit:'%',id:'c1-eff'},
+    {k:'J',zh:'目标通量 J',en:'Target flux J',unit:'µg·cm⁻²·d⁻¹',id:'c1-flux'},
+    {k:'T',zh:'目标时长 T',en:'Duration T',unit:'d',id:null}];
+  const ivState={lo:{},hi:{},fixed:{},T:'1095.75',saved:null,caseName:'custom',basis:'Cu'};
+  IV_PARAMS.forEach(p=>ivState.fixed[p.k]=true);
+  const $=id=>document.getElementById(id);
+  const ivCur=p=>p.id?$(p.id).value.trim():ivState.T;
+  function ivSyncFixed(){IV_PARAMS.forEach(p=>{if(ivState.fixed[p.k]){ivState.lo[p.k]=ivCur(p);ivState.hi[p.k]=ivCur(p);}});}
+  function ivRows(){return [IV_PARAMS.map(p=>ivState.lo[p.k]),IV_PARAMS.map(p=>ivState.hi[p.k]),IV_PARAMS.map(p=>ivCur(p))];}
+  const fmtG=v=>{if(v==null)return '—';const a=Math.abs(v);return (a!==0&&a<0.01)?v.toExponential(4):v.toFixed(2);};
+  function ivTable(){
+    const en=window.CUR_LANG==='en';
+    let h='<table style="width:100%;font-size:.8rem;border-collapse:collapse;"><tr><th>'+(en?'Parameter':'参数')+'</th><th>'+(en?'Current':'当前值')+'</th><th>'+(en?'Low':'下限')+'</th><th>'+(en?'High':'上限')+'</th><th>'+(en?'Unit':'单位')+'</th><th>'+(en?'Fixed':'固定')+'</th><th></th></tr>';
+    IV_PARAMS.forEach(p=>{
+      const cur=ivCur(p),lo=ivState.lo[p.k]??cur,hi=ivState.hi[p.k]??cur;
+      const out=cur!==''&&lo!==''&&hi!==''&&(Number(cur)<Number(lo)||Number(cur)>Number(hi));
+      h+='<tr><td>'+(en?p.en:p.zh)+'</td><td>'+(p.id?escapeHtml(cur):'<input step="any" type="number" id="iv-T" value="'+escapeHtml(cur)+'" style="width:90px;">')+'</td>'
+        +'<td><input step="any" type="number" data-ivlo="'+p.k+'" value="'+escapeHtml(lo)+'" style="width:90px;" '+(ivState.fixed[p.k]?'disabled':'')+'></td>'
+        +'<td><input step="any" type="number" data-ivhi="'+p.k+'" value="'+escapeHtml(hi)+'" style="width:90px;" '+(ivState.fixed[p.k]?'disabled':'')+'></td>'
+        +'<td>'+p.unit+'</td><td><input type="checkbox" data-ivfix="'+p.k+'" '+(ivState.fixed[p.k]?'checked':'')+'></td>'
+        +'<td style="color:#c53b3b;">'+(out?(en?'current outside interval':'当前值超出区间'):'')+'</td></tr>';
+    });
+    $('iv-table').innerHTML=h+'</table>';
+    document.querySelectorAll('[data-ivlo]').forEach(el=>el.addEventListener('input',()=>{ivState.lo[el.dataset.ivlo]=el.value.trim();renderInterval(false);}));
+    document.querySelectorAll('[data-ivhi]').forEach(el=>el.addEventListener('input',()=>{ivState.hi[el.dataset.ivhi]=el.value.trim();renderInterval(false);}));
+    document.querySelectorAll('[data-ivfix]').forEach(el=>el.addEventListener('change',()=>{ivState.fixed[el.dataset.ivfix]=el.checked;ivSyncFixed();renderInterval(true);}));
+    const t=$('iv-T'); if(t)t.addEventListener('input',()=>{ivState.T=t.value.trim();ivSyncFixed();renderInterval(false);});
+  }
+  let ivLast=null;
+  function renderInterval(rebuild=true){
+    ivSyncFixed(); if(rebuild)ivTable();
+    const en=window.CUR_LANG==='en', out=$('iv-out');
+    const [lo,hi,cur]=ivRows();
+    try{
+      if(cur.some(v=>v==='')||lo.some(v=>v==='')||hi.some(v=>v===''))throw new Error(en?'blank input (not treated as 0)':'存在空白输入（不按 0 处理）');
+      const outside=cur.some((v,i)=>Number(v)<Number(lo[i])||Number(v)>Number(hi[i]));
+      const pt=MCS.point(cur);
+      if(outside){out.innerHTML='<div class="muted">'+(en?'Current value outside manual interval; interval verdict paused. Point margin G=':'当前值超出手工区间，暂停区间判定。单点余量 G=')+fmtG(pt.G)+' µg/cm²</div>';ivLast=null;$('iv-chart').innerHTML='';$('iv-sens').innerHTML='';return;}
+      const bd=MCS.bounds(lo,hi), th=MCS.thicknessRange(lo,hi), sens=MCS.sensitivity(cur,lo,hi);
+      ivLast={lo,hi,cur,pt,bd,th,sens};
+      const unit=ivState.basis==='Cu'?'µg Cu/cm²':'µg/cm²';
+      const stTxt={deficit:en?'✕ Deficit':'✕ 确定不足',covered:en?'✓ Covered':'✓ 储量满足',conditional:en?'◐ Conditional':'◐ 取决于参数'}[bd.state];
+      const col={deficit:'#c53b3b',covered:'#2f855a',conditional:'#b7791f'}[bd.state];
+      const line1=pt.G>=0?(en?'At current values, surplus ':'按当前值，储量富余 ')+fmtG(pt.G)+' '+unit:(en?'At current values, deficit ':'按当前值，储量不足 ')+fmtG(-pt.G)+' '+unit;
+      const line2=(en?'With ranges: ':'考虑范围后，')+stTxt+'。'+(en?'Margin ':'储量余量为 ')+fmtG(bd.minG)+' '+(en?'to':'至')+' '+fmtG(bd.maxG)+' '+unit;
+      out.innerHTML='<div style="font-weight:700;">'+line1+'</div><div style="font-weight:700;color:'+col+';">'+line2+'</div>'
+        +'<div class="muted" style="font-size:.78rem;">'+(en?'Demand B=':'需求量 B=')+fmtG(pt.demand)+' '+unit+'；'+(en?'critical DFT ':'临界膜厚 ')+(th.best==null?'—':th.best.toFixed(2))+'–'+(th.worst==null?'—':th.worst.toFixed(2))+' µm；'
+        +(en?'required η* (others at current) ≈':'达到目标所需的可利用比例（其余取当前值）约 ')+(pt.requiredEtaPct==null?(en?'no finite solution':'无有限解'):pt.requiredEtaPct.toFixed(2)+'%'+(pt.requiredEtaPct>100?(en?' — even fully usable, inventory insufficient':'，即使全部可用储量仍不足'):''))+'</div>';
+      // chart G(h)
+      const hc=Number(cur[0]); let x0=Math.max(1,Math.min(hc*0.7,(th.best||hc)*0.9)),x1=Math.max(hc*1.3,(th.worst||hc)*1.1);
+      if(ivState.caseName==='D1'){x0=140;x1=175;}
+      const pts=[];for(let i=0;i<=40;i++){const hh=x0+(x1-x0)*i/40;const l2=lo.slice(),h2=hi.slice(),c2=cur.slice();l2[0]=h2[0]=c2[0]=hh.toFixed(6);const b2=MCS.bounds(l2,h2);pts.push([hh,MCS.point(c2).G,b2.minG,b2.maxG]);}
+      const ys=pts.flatMap(p=>[p[1],p[2],p[3],0]);let y0=Math.min(...ys),y1=Math.max(...ys);if(y1===y0){y1+=1;y0-=1;}
+      const W=640,H=240,px=v=>50+(v-x0)/(x1-x0)*560,py=v=>10+(y1-v)/(y1-y0)*200;
+      const band=pts.map(p=>px(p[0]).toFixed(1)+','+py(p[3]).toFixed(1)).join(' ')+' '+pts.slice().reverse().map(p=>px(p[0]).toFixed(1)+','+py(p[2]).toFixed(1)).join(' ');
+      const line=pts.map(p=>px(p[0]).toFixed(1)+','+py(p[1]).toFixed(1)).join(' ');
+      $('iv-chart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:680px;" role="img" aria-label="G(h)"><polygon points="'+band+'" fill="#0e8a94" opacity="0.18"/><polyline points="'+line+'" fill="none" stroke="#0b4a6f" stroke-width="2"/><line x1="50" x2="610" y1="'+py(0)+'" y2="'+py(0)+'" stroke="#c53b3b" stroke-dasharray="4"/><circle cx="'+px(hc)+'" cy="'+py(pt.G)+'" r="4" fill="#c53b3b"/>'
+        +(th.best?'<circle cx="'+px(th.best)+'" cy="'+py(0)+'" r="3.5" fill="#2f855a"/><text x="'+px(th.best)+'" y="'+(py(0)-8)+'" font-size="11" text-anchor="middle">'+th.best.toFixed(2)+'</text>':'')
+        +(th.worst?'<circle cx="'+px(th.worst)+'" cy="'+py(0)+'" r="3.5" fill="#b7791f"/><text x="'+px(th.worst)+'" y="'+(py(0)+16)+'" font-size="11" text-anchor="middle">'+th.worst.toFixed(2)+'</text>':'')
+        +'<text x="50" y="232" font-size="11">h (µm) '+x0.toFixed(0)+'–'+x1.toFixed(0)+'</text><text x="54" y="20" font-size="11">G ('+unit+')</text></svg>';
+      $('iv-sens').innerHTML='<table style="width:100%;font-size:.8rem;"><tr><th>'+(en?'Parameter':'参数')+'</th><th>span µg/cm²</th><th>'+(en?'Alone changes verdict?':'单独改变能否改判')+'</th></tr>'
+        +sens.map(s2=>{const p=IV_PARAMS[s2.i];const alone=s2.state==='conditional'&&bd.state!=='conditional'||(s2.minG<0)!==(s2.maxG<0);return '<tr><td>'+(en?p.en:p.zh)+(ivState.fixed[p.k]?(en?' (fixed)':'（未变化）'):'')+'</td><td>'+fmtG(s2.span)+'</td><td>'+(ivState.fixed[p.k]?'—':(alone?(en?'yes':'能'):(en?'no':'不能')))+'</td></tr>';}).join('')
+        +'</table><p class="muted" style="font-size:.74rem;">'+(en?'Ranking depends on chosen intervals; not causal. If verdict changes only with multiple parameters, single rows show no.':'排序取决于所选区间，不能推断因果；若只有多项同时变化才改判，单行显示不能。')+'</p>';
+    }catch(e){ivLast=null;out.innerHTML='<div class="muted" style="color:#c53b3b;">'+(en?'Invalid interval input: ':'区间输入无效：')+escapeHtml(e.message)+'</div>';$('iv-chart').innerHTML='';$('iv-sens').innerHTML='';}
+  }
+  document.querySelectorAll('[data-iv]').forEach(btn=>btn.addEventListener('click',()=>{
+    const mode=btn.dataset.iv,[,,cur]=ivRows();
+    if(mode==='fixed'){IV_PARAMS.forEach(p=>ivState.fixed[p.k]=true);}
+    else if(mode==='eta'){IV_PARAMS.forEach(p=>ivState.fixed[p.k]=p.k!=='eta');const e=Number(cur[4]);ivState.lo.eta=String(Math.max(0,e-5));ivState.hi.eta=String(Math.min(100,e+5));}
+    else if(mode==='stress'){try{const [l,h]=MCS.stress2(cur);IV_PARAMS.forEach((p,i)=>{ivState.fixed[p.k]=false;ivState.lo[p.k]=String(Number(l[i]));ivState.hi[p.k]=String(Number(h[i]));});}catch(e){alert(e.message);return;}}
+    ivSyncFixed();renderInterval(true);
+  }));
+  $('c1-example').addEventListener('click',()=>{
+    ivState.saved={wt:$('c1-wt').value,af:$('c1-af').value,rho:$('c1-rho').value,dft:$('c1-dft').value,eff:$('c1-eff').value,flux:$('c1-flux').value,T:ivState.T};
+    $('c1-dft').value='150';$('c1-rho').value='1.85';$('c1-wt').value='40';$('c1-af').value='88.8';$('c1-eff').value='75';$('c1-flux').value='7';ivState.T='1095.75';ivState.caseName='D1';ivState.basis='Cu';
+    IV_PARAMS.forEach(p=>ivState.fixed[p.k]=p.k!=='eta');ivState.lo.eta='70';ivState.hi.eta='80';
+    $('c1-restore').style.display='';$('interval-panel').open=true;renderCalc1();renderInterval(true);
+  });
+  $('c1-restore').addEventListener('click',()=>{const s2=ivState.saved;if(!s2)return;$('c1-wt').value=s2.wt;$('c1-af').value=s2.af;$('c1-rho').value=s2.rho;$('c1-dft').value=s2.dft;$('c1-eff').value=s2.eff;$('c1-flux').value=s2.flux;ivState.T=s2.T;ivState.caseName='custom';$('c1-restore').style.display='none';renderCalc1();renderInterval(true);});
+  ['c1-wt','c1-af','c1-rho','c1-dft','c1-eff','c1-flux'].forEach(id=>$(id).addEventListener('input',()=>renderInterval(true)));
+  document.querySelectorAll('.calc1-pre').forEach(btn=>btn.addEventListener('click',()=>{
+    ivState.basis=btn.dataset.af===''?'CA':'Cu';ivState.caseName='custom';
+    if(btn.dataset.af===''){IV_PARAMS.forEach(p=>ivState.fixed[p.k]=true);delete ivState.lo.a;delete ivState.hi.a;}
+    setTimeout(()=>renderInterval(true),0);
+  }));
+  function dl(name,text,type){const b=new Blob([text],{type});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),300);}
+  const meta=()=>({build:'v0.8.0',data_snapshot:'V1.0-global (2026-12-26)',calc_version:'core-1',exported_utc:new Date().toISOString()});
+  $('iv-json').addEventListener('click',()=>{if(!ivLast)return alert('no valid result');dl('marinecoatsim-3a.json',JSON.stringify({mode:'3A-interval',case:ivState.caseName,basis:ivState.basis,inputs_raw:ivLast.cur,low_raw:ivLast.lo,high_raw:ivLast.hi,units:['um','g/cm3','%','%','%','ug/cm2/d','d'],point:ivLast.pt,bounds:ivLast.bd,critical_dft_um:ivLast.th,assumptions:'mass balance only; interval not probabilistic',source:'user input',...meta()},null,2),'application/json');});
+  $('iv-csv').addEventListener('click',()=>{if(!ivLast)return alert('no valid result');const rows=[['field','value','unit'],['case',ivState.caseName,''],['basis',ivState.basis,''],...IV_PARAMS.map((p,i)=>[p.k+'_current',ivLast.cur[i],p.unit]),...IV_PARAMS.map((p,i)=>[p.k+'_lo',ivLast.lo[i],p.unit]),...IV_PARAMS.map((p,i)=>[p.k+'_hi',ivLast.hi[i],p.unit]),['G',ivLast.pt.G,'ug/cm2'],['minG',ivLast.bd.minG,'ug/cm2'],['maxG',ivLast.bd.maxG,'ug/cm2'],['state',ivLast.bd.state,''],['build','v0.8.0','']];dl('marinecoatsim-3a.csv','\uFEFF'+rows.map(r=>r.join(',')).join('\r\n'),'text/csv;charset=utf-8');});
+  $('iv-tpl').addEventListener('click',()=>{if(!ivLast)return alert('no valid result');const l=ivLast.lo,h=ivLast.hi;dl('marinecoatsim-3a-template.csv','case,h_um_lo,h_um_hi,rho_lo,rho_hi,w_pct_lo,w_pct_hi,a_pct_lo,a_pct_hi,eta_pct_lo,eta_pct_hi,J_lo,J_hi,days_lo,days_hi\r\n'+[ivState.caseName,l[0],h[0],l[1],h[1],l[2],h[2],l[3],h[3],l[4],h[4],l[5],h[5],l[6],h[6]].join(',')+'\r\n','text/csv;charset=utf-8');});
+
+  /* 3C */
+  const c3State={saved:null,example:null,modified:false};
+  const c3Ids=['c3-h0','c3-ht','c3-r0','c3-rt','c3-c0','c3-ct','c3-t','c3-jref'];
+  let c3Last=null;
+  function renderC3(){
+    const en=window.CUR_LANG==='en';
+    if($('c3-same-rho').checked)$('c3-rt').value=$('c3-r0').value;
+    $('c3-rt').disabled=$('c3-same-rho').checked;
+    const row=c3Ids.map(id=>$(id).value.trim());
+    try{
+      if(row.some(v=>v===''))throw new Error(en?'blank input':'存在空白输入');
+      const r=MCS.paired(row);c3Last={row,r};
+      const warn=(Number(row[1])>Number(row[0])||r.loss<0)?'<div style="color:#c53b3b;">⚠ '+(en?'hₜ>h₀ or negative loss — check data, not zeroed.':'hₜ>h₀ 或负损失，需核查，未自动归零。')+'</div>':'';
+      let sens='';
+      if($('c3-dens-sens').checked&&c3State.example){const pct=c3State.example==='A'?3.6:5.0;const r0=Number(row[2]);const mk=f=>{const q=row.slice();q[3]=String(r0*f);return MCS.paired(q);};const a1=mk(1-pct/100),a2=mk(1+pct/100);sens='<div class="muted" style="font-size:.78rem;">'+(en?'Endpoint-density sensitivity ±':'终点密度敏感性 ±')+pct+'%（演示假设）: Jp '+a1.Jp.toFixed(4)+'–'+a2.Jp.toFixed(4)+' µg Cu·cm⁻²·d⁻¹; '+(en?'signed deviation ':'偏差 ')+Math.min(a1.signedPct,a2.signedPct).toFixed(1)+'% '+(en?'to':'至')+' '+Math.max(a1.signedPct,a2.signedPct).toFixed(1)+'%</div>';}
+      $('c3-out').innerHTML=warn+'<div class="calc-out-grid">'
+        +'<div class="calc-stat"><div class="ck">Jh '+(en?'(thinning only)':'（仅减薄）')+'</div><div class="cv">'+r.Jh.toFixed(4)+' <span style="font-size:.7rem;">µg Cu·cm⁻²·d⁻¹</span></div></div>'
+        +'<div class="calc-stat"><div class="ck">Jp '+(en?'(inventory)':'（库存差）')+'</div><div class="cv">'+r.Jp.toFixed(4)+' <span style="font-size:.7rem;">µg Cu·cm⁻²·d⁻¹</span></div></div>'
+        +'<div class="calc-stat"><div class="ck">'+(en?'Cumulative loss':'累计损失')+'</div><div class="cv">'+r.loss.toFixed(1)+' <span style="font-size:.7rem;">µg Cu/cm²</span></div></div></div>'
+        +'<div class="muted" style="font-size:.78rem;">'+(r.signedPct==null?(en?'Jp≤0: relative deviation not reported; check data.':'Jp≤0：不报相对偏差，请核查数据。'):(en?'Signed deviation ':'有符号偏差 ')+r.signedPct.toFixed(1)+'%'+(en?' (positive: thinning-only estimate is lower).':'（正值表示仅按减薄量估算较低）。'))
+        +(r.different?' <strong style="color:#b7791f;">'+(en?'Methods disagree vs reference.':'两种方法对参考值的判断不同。')+'</strong>':' '+(en?'Methods agree vs reference (numeric comparison only).':'两种方法对参考值判断一致（仅数字比较）。'))
+        +'<br>qₜ='+(r.qtPct==null?'—':r.qtPct.toFixed(4)+'%')+'；q*='+(r.qstarPct==null?(en?'hidden (hₜ=0, direct comparison only)':'隐藏（hₜ=0，仅直接比较）'):r.qstarPct.toFixed(4)+'%')
+        +(c3State.example?'<br>'+(en?'Literature example paint ':'文献示例漆 ')+c3State.example+' day 307'+(c3State.modified?(en?' (modified from example)':'（基于示例修改）'):''):'')
+        +'</div>'+sens;
+    }catch(e){c3Last=null;$('c3-out').innerHTML='<div class="muted" style="color:#c53b3b;">'+(en?'Invalid: ':'输入无效：')+escapeHtml(e.message)+'</div>';}
+  }
+  c3Ids.forEach(id=>$(id).addEventListener('input',()=>{if(c3State.example)c3State.modified=true;renderC3();}));
+  $('c3-same-rho').addEventListener('change',renderC3);
+  $('c3-dens-sens').addEventListener('change',renderC3);
+  function c3Example(paint){
+    c3State.saved=c3Ids.map(id=>$(id).value);
+    const v=paint==='A'?['137.7','114.3','2.948','2.948','54.3','52.6','307','7']:['150.5','136.1','2.688','2.688','37.4','23.8','307','7'];
+    c3Ids.forEach((id,i)=>$(id).value=v[i]);c3State.example=paint;c3State.modified=false;$('c3-restore').style.display='';renderC3();
+  }
+  $('c3-ex-a').addEventListener('click',()=>c3Example('A'));
+  $('c3-ex-b').addEventListener('click',()=>c3Example('B'));
+  $('c3-restore').addEventListener('click',()=>{if(c3State.saved)c3Ids.forEach((id,i)=>$(id).value=c3State.saved[i]);c3State.example=null;$('c3-restore').style.display='none';renderC3();});
+  $('c3-json').addEventListener('click',()=>{if(!c3Last)return alert('no valid result');dl('marinecoatsim-3c.json',JSON.stringify({mode:'3C-paired',case:c3State.example?('Honma2010-'+c3State.example+'-307'):'custom',basis:'elemental Cu',inputs_raw:c3Last.row,units:['um','um','g/cm3','g/cm3','%Cu','%Cu','d','ugCu/cm2/d'],result:c3Last.r,assumptions:'paired initial/endpoint; endpoint density '+( $('c3-same-rho').checked?'assumed equal to initial':'user supplied'),source:'Honma et al. 2010 doi:10.4011/shikizai.83.458 (example) or user data',...meta()},null,2),'application/json');});
+  $('c3-csv').addEventListener('click',()=>{if(!c3Last)return alert('no valid result');const r=c3Last.r;const rows=[['field','value','unit'],...c3Ids.map((id,i)=>[id,c3Last.row[i],'']),['Jh',r.Jh,'ugCu/cm2/d'],['Jp',r.Jp,'ugCu/cm2/d'],['loss',r.loss,'ugCu/cm2'],['signedPct',r.signedPct==null?'':r.signedPct,'%'],['different',r.different,''],['build','v0.8.0','']];dl('marinecoatsim-3c.csv','\uFEFF'+rows.map(x=>x.join(',')).join('\r\n'),'text/csv;charset=utf-8');});
+  renderInterval(true); renderC3();
+
   /* --- CSV Exporter for Track A, Literature Bounds, and Scholar Ranking --- */
   function downloadCsv(filename, headers, rows) {
     const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
@@ -3954,8 +4233,8 @@
         : '数据构建自公开基准集 <code>ui/data-snapshot.js</code>（轨 A 实验室代理表 · 轨 B 全球航线 · 轨 C 短名单 · OpenAlex 文献界与学者榜 · 商用目录 · 行业动态周报）。';
     }
 
-    setTxt('#footer-version-line','数据版本 V1.0-global（2026-12-26）· 软件构建版本 build v0.7.9','Data version V1.0-global (2026-12-26) · Software build v0.7.9');
-    const vp=document.getElementById('ver-pill'); if(vp) vp.textContent=(en?'Data ':'数据 ')+D.meta.version+' · build v0.7.9';
+    setTxt('#footer-version-line','数据版本 V1.0-global（2026-12-26）· 软件构建版本 build v0.8.0','Data version V1.0-global (2026-12-26) · Software build v0.8.0');
+    const vp=document.getElementById('ver-pill'); if(vp) vp.textContent=(en?'Data ':'数据 ')+D.meta.version+' · build v0.8.0';
     setTxt('#rec-static-notice','⚠ 静态案例提示：本页按航线展示预先整理的静态案例，未使用您当前设置的航速、港停比例及坞期；调整这些参数不会改变本页排序。','⚠ Static-case notice: this page shows precompiled static cases by route. It does not use your current speed, port-idle ratio, or docking interval; changing those settings will not change this ranking.');
     const md=document.getElementById('model-details');
     if(md){md.innerHTML=en?window.__MODEL_DETAILS_EN:window.__MODEL_DETAILS_ZH;}
@@ -4029,5 +4308,5 @@ window.__applyStandardsLang = function (en) {
 };
 if (window.CUR_LANG === 'en') window.__applyStandardsLang(true);
 </script>
-<section id="model-details" style="max-width:1100px;margin:24px auto;padding:16px;"><h2>Model Details / 模型详情（教学演示模式）</h2><p>数据版本：V1.0-global（2026-12-26）· 软件构建版本：build v0.7.9。未标定定量输出均为教学演示假设，非实测、非工程保证，不生成置信区间。证据分级：直接证据 / 相似材料证据 / 机理类比 / 演示假设。文献中辣椒素、MBT@介孔硅仅为机理类比证据，不能证明 CA 阈值。</p><ul><li>质量平衡（物理计算）：M=100·h·ρ·w·a (μg/cm²)，M可用=M·η，t上限=M可用/J，储量倍数 R=J×T/M可用。ISO 10890:2010 仅按质量平衡估平均释放率及最初14天累计量；ISO 15181-2 为铜释放测定，不为 CA 阈值背书。</li><li>PVC/CPVC（物理/经验）：PVC=Vp/(Vp+Vb)，CPVC=1/(1+OA·ρp/93.5)，Λ=PVC/CPVC；Λ 仅几何填充估计，抛光/浸出待核实。</li><li>沙盒雷达/航线评分（人工评分规则）：系数为演示假设，未经同体系标定；FRC 不因无释放扣分，SPC 不自动判屏障差，各技术用机理指标（释放型看通量、自抛光看磨蚀/更新、污损释放看脱附、物理辅助看覆盖区域）。</li><li>微胶囊：掺量 w=复合颗粒/干膜，载药率 a=CA/复合颗粒，包封率≠载药率，η=可释放比例，四者分开输入。</li></ul></section><script>window.__MODEL_DETAILS_ZH="<h2>Model Details / 模型详情（教学演示模式）</h2><p>数据版本：V1.0-global（2026-12-26）· 软件构建版本：build v0.7.9。未标定定量输出均为教学演示假设，非实测、非工程保证，不生成置信区间。证据分级：直接证据 / 相似材料证据 / 机理类比 / 演示假设。文献中辣椒素、MBT@介孔硅仅为机理类比证据，不能证明 CA 阈值。</p><ul><li>质量平衡（物理计算）：M=100·h·ρ·w·a (μg/cm²)，M可用=M·η，t上限=M可用/J，储量倍数 R=J×T/M可用。ISO 10890:2010 仅按质量平衡估平均释放率及最初14天累计量；ISO 15181-2 为铜释放测定，不为 CA 阈值背书。</li><li>PVC/CPVC（物理/经验）：PVC=Vp/(Vp+Vb)，CPVC=1/(1+OA·ρp/93.5)，Λ=PVC/CPVC；Λ 仅几何填充估计，抛光/浸出待核实。</li><li>沙盒雷达/航线评分（人工评分规则）：系数为演示假设，未经同体系标定；FRC 不因无释放扣分，SPC 不自动判屏障差，各技术用机理指标（释放型看通量、自抛光看磨蚀/更新、污损释放看脱附、物理辅助看覆盖区域）。</li><li>微胶囊：掺量 w=复合颗粒/干膜，载药率 a=CA/复合颗粒，包封率≠载药率，η=可释放比例，四者分开输入。</li></ul>";window.__MODEL_DETAILS_EN="<h2>Model Details (Teaching / Demonstration Mode)</h2><p>Data version: V1.0-global (2026-12-26) · Software build: v0.7.9. Uncalibrated quantitative outputs are teaching/demonstration assumptions — not measurements, not engineering guarantees, and no confidence intervals are generated. Evidence grades: direct evidence / similar-material evidence / mechanistic analogy / demonstration assumption. Capsaicin and MBT@mesoporous-silica literature is mechanistic-analogy evidence only and cannot establish a CA threshold.</p><ul><li>Mass balance (physical calculation): M=100·h·ρ·w·a (μg/cm²), M usable=M·η, t upper bound=M usable/J, inventory ratio R=J×T/M usable. ISO 10890:2010 estimates average release rate and cumulative release over the first 14 days by mass balance only; ISO 15181-2 measures copper release and does not endorse a CA threshold.</li><li>PVC/CPVC (physical/empirical): PVC=Vp/(Vp+Vb), CPVC=1/(1+OA·ρp/93.5), Λ=PVC/CPVC; Λ is only a geometric filling estimate — polishing/leaching must be verified separately.</li><li>Sandbox radar / route scores (manual scoring rules): coefficients are demonstration assumptions without same-system calibration; FRC is not penalised for having no release and SPC is not automatically judged a poor barrier. Each technology uses mechanism-specific indicators (release systems: flux; self-polishing: erosion/renewal; foul-release: detachment; physical assistance: covered area).</li><li>Microcapsules: loading w=composite particles/dry film, drug loading a=CA/composite particles, encapsulation efficiency ≠ drug loading, η=releasable fraction; all four are entered separately.</li></ul>";if(window.CUR_LANG==="en"){var md=document.getElementById("model-details");if(md)md.innerHTML=window.__MODEL_DETAILS_EN;}</script></body>
+<section id="model-details" style="max-width:1100px;margin:24px auto;padding:16px;"><h2>Model Details / 模型详情（教学演示模式）</h2><p>数据版本：V1.0-global（2026-12-26）· 软件构建版本：build v0.8.0。未标定定量输出均为教学演示假设，非实测、非工程保证，不生成置信区间。证据分级：直接证据 / 相似材料证据 / 机理类比 / 演示假设。文献中辣椒素、MBT@介孔硅仅为机理类比证据，不能证明 CA 阈值。</p><ul><li>质量平衡（物理计算）：M=100·h·ρ·w·a (μg/cm²)，M可用=M·η，t上限=M可用/J，储量倍数 R=J×T/M可用。ISO 10890:2010 仅按质量平衡估平均释放率及最初14天累计量；ISO 15181-2 为铜释放测定，不为 CA 阈值背书。</li><li>PVC/CPVC（物理/经验）：PVC=Vp/(Vp+Vb)，CPVC=1/(1+OA·ρp/93.5)，Λ=PVC/CPVC；Λ 仅几何填充估计，抛光/浸出待核实。</li><li>沙盒雷达/航线评分（人工评分规则）：系数为演示假设，未经同体系标定；FRC 不因无释放扣分，SPC 不自动判屏障差，各技术用机理指标（释放型看通量、自抛光看磨蚀/更新、污损释放看脱附、物理辅助看覆盖区域）。</li><li>微胶囊：掺量 w=复合颗粒/干膜，载药率 a=CA/复合颗粒，包封率≠载药率，η=可释放比例，四者分开输入。</li></ul></section><script>window.__MODEL_DETAILS_ZH="<h2>Model Details / 模型详情（教学演示模式）</h2><p>数据版本：V1.0-global（2026-12-26）· 软件构建版本：build v0.8.0。未标定定量输出均为教学演示假设，非实测、非工程保证，不生成置信区间。证据分级：直接证据 / 相似材料证据 / 机理类比 / 演示假设。文献中辣椒素、MBT@介孔硅仅为机理类比证据，不能证明 CA 阈值。</p><ul><li>质量平衡（物理计算）：M=100·h·ρ·w·a (μg/cm²)，M可用=M·η，t上限=M可用/J，储量倍数 R=J×T/M可用。ISO 10890:2010 仅按质量平衡估平均释放率及最初14天累计量；ISO 15181-2 为铜释放测定，不为 CA 阈值背书。</li><li>PVC/CPVC（物理/经验）：PVC=Vp/(Vp+Vb)，CPVC=1/(1+OA·ρp/93.5)，Λ=PVC/CPVC；Λ 仅几何填充估计，抛光/浸出待核实。</li><li>沙盒雷达/航线评分（人工评分规则）：系数为演示假设，未经同体系标定；FRC 不因无释放扣分，SPC 不自动判屏障差，各技术用机理指标（释放型看通量、自抛光看磨蚀/更新、污损释放看脱附、物理辅助看覆盖区域）。</li><li>微胶囊：掺量 w=复合颗粒/干膜，载药率 a=CA/复合颗粒，包封率≠载药率，η=可释放比例，四者分开输入。</li></ul>";window.__MODEL_DETAILS_EN="<h2>Model Details (Teaching / Demonstration Mode)</h2><p>Data version: V1.0-global (2026-12-26) · Software build: v0.8.0. Uncalibrated quantitative outputs are teaching/demonstration assumptions — not measurements, not engineering guarantees, and no confidence intervals are generated. Evidence grades: direct evidence / similar-material evidence / mechanistic analogy / demonstration assumption. Capsaicin and MBT@mesoporous-silica literature is mechanistic-analogy evidence only and cannot establish a CA threshold.</p><ul><li>Mass balance (physical calculation): M=100·h·ρ·w·a (μg/cm²), M usable=M·η, t upper bound=M usable/J, inventory ratio R=J×T/M usable. ISO 10890:2010 estimates average release rate and cumulative release over the first 14 days by mass balance only; ISO 15181-2 measures copper release and does not endorse a CA threshold.</li><li>PVC/CPVC (physical/empirical): PVC=Vp/(Vp+Vb), CPVC=1/(1+OA·ρp/93.5), Λ=PVC/CPVC; Λ is only a geometric filling estimate — polishing/leaching must be verified separately.</li><li>Sandbox radar / route scores (manual scoring rules): coefficients are demonstration assumptions without same-system calibration; FRC is not penalised for having no release and SPC is not automatically judged a poor barrier. Each technology uses mechanism-specific indicators (release systems: flux; self-polishing: erosion/renewal; foul-release: detachment; physical assistance: covered area).</li><li>Microcapsules: loading w=composite particles/dry film, drug loading a=CA/composite particles, encapsulation efficiency ≠ drug loading, η=releasable fraction; all four are entered separately.</li></ul>";if(window.CUR_LANG==="en"){var md=document.getElementById("model-details");if(md)md.innerHTML=window.__MODEL_DETAILS_EN;}</script></body>
 </html>
