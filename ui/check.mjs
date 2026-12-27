@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {point,bounds,paired,stress2,sensitivity,thicknessRange} from './core.mjs'
+import {point,bounds,paired,stress2,sensitivity,thicknessRange,pairedExamples,pairedCandidate,pairedAttribution} from './core.mjs'
 const near=(x,y,eps=1e-8)=>assert.ok(Number.isFinite(x) && Math.abs(x-y)<=eps, [x,y].join(' vs '))
 const d=[150,1.85,40,88.8,75,7,1095.75]
 const film=(h,e=75)=>[h,...d.slice(1,4),e,...d.slice(5)]
@@ -123,4 +123,47 @@ for (const [h,b,r,rt,c,d,pct] of [
   const x=paired([h,b,r,rt,c,d,307,7])
   near(x.signedPct,pct); assert.equal(x.pairedMeets,x.cutoffMeets)
 }
-console.log('PASS | 26 point cases | 3328 corners | 60 comparisons | 6 density cases | boundary checks')
+// 3C attribution: recomputed from normalised inputs, never from stored labels.
+const B307 = pairedExamples.B, A307 = pairedExamples.A
+const modB = B307.map((v,i)=>i===5?'22.5':v)
+near(paired(B307).Jp,20.92192104234528)
+near(paired(modB).Jp,22.471067,1e-6)
+assert.deepEqual(pairedAttribution(B307,'B'),
+  {case:'Honma2010-B-307',parentCase:'Honma2010-B-307',paint:'B',modified:false,
+   analysisCustomized:false,changedFields:[],customizedFields:[]})
+assert.deepEqual(pairedAttribution(modB,'B'),
+  {case:'custom',parentCase:'Honma2010-B-307',paint:'B',modified:true,
+   analysisCustomized:false,changedFields:['ct'],customizedFields:[]})
+// 23.80 is the same observation as 23.8; 7.0 the same Jref as 7.
+assert.equal(pairedAttribution(B307.map((v,i)=>i===5?'23.80':i===7?'7.0':v),'B').modified,false)
+assert.equal(pairedAttribution(B307.map((v,i)=>i===5?'23.80':v),'B').analysisCustomized,false)
+// Only Jref changed: provenance kept, analysis flagged customised.
+const jrefOnly = pairedAttribution(B307.map((v,i)=>i===7?'10':v),'B')
+assert.equal(jrefOnly.case,'Honma2010-B-307'); assert.equal(jrefOnly.modified,false)
+assert.equal(jrefOnly.analysisCustomized,true); assert.deepEqual(jrefOnly.customizedFields,['Jref'])
+// Density assumption dropped: analysis customised, observations untouched.
+const rhoOnly = pairedAttribution(B307,'B',false)
+assert.equal(rhoOnly.modified,false); assert.deepEqual(rhoOnly.customizedFields,['density_assumption'])
+// Unknown / unrecognised source: user input, no literature attribution,
+// even when the numbers happen to equal a built-in example.
+for (const cand of [null,undefined,'C','Honma2010-B-307 '])
+  assert.deepEqual(pairedAttribution(B307,cand),
+    {case:'custom',parentCase:null,paint:null,modified:false,
+     analysisCustomized:false,changedFields:[],customizedFields:[]})
+assert.equal(pairedCandidate('Honma2010-B-307','custom',modB),'B')
+assert.equal(pairedCandidate(null,'Honma2010-B-307',B307),'B')
+assert.equal(pairedCandidate('custom','custom',B307),null)
+assert.equal(pairedCandidate('xHonma2010-B-307','Honma et al. 2010',B307),null)
+assert.equal(pairedCandidate('Honma2010-A-307','Honma2010-B-307',B307),'B')
+assert.equal(pairedCandidate('Honma2010-A-307','Honma2010-B-307',modB),'B')
+// Exact other-paint observations win over a stale candidate hint.
+assert.equal(pairedAttribution(A307,'B').case,'Honma2010-A-307')
+assert.equal(pairedAttribution(A307,'B').modified,false)
+// Every observation field, changed alone, marks the case modified.
+for (let i=0;i<7;i++) {
+  const row = B307.map((v,k)=>k===i ? String(Number(v)+1) : v)
+  const a = pairedAttribution(row,'B')
+  assert.equal(a.modified,true); assert.equal(a.case,'custom')
+  assert.equal(a.parentCase,'Honma2010-B-307'); assert.equal(a.changedFields.length,1)
+}
+console.log('PASS | 26 point cases | 3328 corners | 60 comparisons | 6 density cases | boundary checks | 3C attribution')

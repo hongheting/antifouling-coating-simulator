@@ -101,3 +101,59 @@ export function densityScan(row, paint) {
   }
   return {endpoints,Jp:range('Jp'),signedPct:range('signedPct')}
 }
+// Built-in literature examples (Honma et al. 2010, day 307), paired order:
+// h0, ht, rho0, rhot, Cu0_pct, Cut_pct, days, Jref. Endpoint density in the
+// example is the initial density carried over (sameRho assumption).
+export const pairedExamples = {
+  A:['137.7','114.3','2.948','2.948','54.3','52.6','307','7'],
+  B:['150.5','136.1','2.688','2.688','37.4','23.8','307','7']
+}
+const pairedFields = ['h0','ht','rho0','rhot','c0','ct','days','Jref']
+// Exact decimal canonical form: 23.80 and 23.8 are the same observation.
+// Input must already pass dec(); this only strips insignificant zeros.
+function canon(v) {
+  const [a,b=''] = String(v).trim().split('.')
+  const ip = a.replace(/^0+(?=\d)/,'') || '0'
+  const fp = b.replace(/0+$/,'')
+  return fp ? ip+'.'+fp : ip
+}
+const pairedDiffs = (row,paint) =>
+  pairedExamples[paint].map((v,i)=>canon(row[i])!==canon(v))
+const obsDiffCount = d => d.slice(0,7).filter(Boolean).length
+// A file may only nominate a candidate source via parent_case / case. Only an
+// exact built-in case id is recognised; anything else is user input and must
+// not acquire a literature attribution. If both hints are recognised but
+// disagree, the one whose observations are closer to the inputs wins.
+export function pairedCandidate(parentCase, caseName, row) {
+  nums(row,8,[0,2,3,6,7],[4,5])
+  const hint = v => v==='Honma2010-A-307' ? 'A'
+    : v==='Honma2010-B-307' ? 'B' : null
+  const p = hint(parentCase), c = hint(caseName)
+  if (!p || !c || p===c) return p || c
+  return obsDiffCount(pairedDiffs(row,p)) <= obsDiffCount(pairedDiffs(row,c)) ? p : c
+}
+// Single attribution judgement shared by form editing, example loading and
+// JSON import. Stored case/modified/source/result in a file are never trusted:
+// attribution is recomputed from the normalised inputs against the built-in
+// example. Observation fields are h0..days; Jref and the endpoint-density
+// assumption are analysis conditions — changing only those keeps the original
+// observation provenance and is flagged as customised analysis instead.
+export function pairedAttribution(row, candidate, sameRho = true) {
+  nums(row,8,[0,2,3,6,7],[4,5])
+  if (candidate!=='A' && candidate!=='B')
+    return {case:'custom',parentCase:null,paint:null,modified:false,
+      analysisCustomized:false,changedFields:[],customizedFields:[]}
+  const other = candidate==='A' ? 'B' : 'A'
+  // Inputs that exactly match the other paint's observations are that case,
+  // whatever the candidate hint said; otherwise the candidate is the parent.
+  const paint = obsDiffCount(pairedDiffs(row,other))===0 ? other : candidate
+  const d = pairedDiffs(row,paint)
+  const changedFields = pairedFields.filter((_,i)=>i<7 && d[i])
+  const customizedFields = []
+  if (d[7]) customizedFields.push('Jref')
+  if (sameRho!==true) customizedFields.push('density_assumption')
+  const modified = changedFields.length>0
+  const parentCase = 'Honma2010-'+paint+'-307'
+  return {case:modified ? 'custom' : parentCase, parentCase, paint, modified,
+    analysisCustomized:customizedFields.length>0, changedFields, customizedFields}
+}
