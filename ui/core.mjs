@@ -71,13 +71,33 @@ export function sensitivity(row,low,high) {
   }).sort((a,b)=>b.span-a.span || a.i-b.i)
 }
 // Paired inputs: h0, ht, rho0, rhot, Cu0_pct, Cut_pct, days, Jref.
-export function paired(row) {
-  const [h,b,r,s,c,d,t,j]=nums(row,8,[0,2,3,6,7],[4,5])
-  const thin=r*c*(h-b), full=r*c*h-s*d*b, ref=j*t*S
-  const qt=div(s*d,r*S), qstar=div(r*c*h-ref,r*b*S)
-  return {Jh:div(thin,t*S*S),Jp:div(full,t*S*S),loss:div(full,S**3n),
-    thinMeets:thin>=ref,pairedMeets:full>=ref,
-    different:(thin>=ref)!==(full>=ref),qtPct:qt,qstarPct:qstar,
-    cutoffMeets:b===0n ? null : s*d*b<=r*c*h-ref,
-    signedPct:full>0n ? div(100n*(full-thin),full) : null}
+export function paired(row, shiftPermille = null) {
+  const [h,b,r,s,c,d,t,j] = nums(row,8,[0,2,3,6,7],[4,5])
+  const k = 1000n
+  if (shiftPermille !== null &&
+      (!Number.isInteger(shiftPermille) || Math.abs(shiftPermille) >= 1000))
+    throw new RangeError('density shift')
+  const rt = shiftPermille === null ? s*k : r*(k+BigInt(shiftPermille))
+  const thin = r*c*(h-b)*k
+  const full = r*c*h*k - rt*d*b
+  const ref = j*t*S*k
+  const edge = r*c*h*k - ref
+  return {
+    Jh:div(thin,t*S*S*k), Jp:div(full,t*S*S*k), loss:div(full,S**3n*k),
+    thinMeets:thin>=ref, pairedMeets:full>=ref,
+    different:(thin>=ref)!==(full>=ref),
+    qtPct:div(rt*d,r*S*k), qstarPct:div(edge,r*b*S*k),
+    cutoffMeets:b===0n ? null : rt*d*b<=edge,
+    signedPct:full>0n ? div(100n*(full-thin),full) : null
+  }
+}
+export function densityScan(row, paint) {
+  const half = paint==='A' ? 36 : paint==='B' ? 50 : null
+  if (half===null) throw new RangeError('select a density scenario')
+  const endpoints=[-half,half].map(shift=>({shiftPermille:shift,...paired(row,shift)}))
+  const range=key=>{
+    const a=endpoints.map(x=>x[key])
+    return a.every(Number.isFinite) ? [Math.min(...a),Math.max(...a)] : null
+  }
+  return {endpoints,Jp:range('Jp'),signedPct:range('signedPct')}
 }
