@@ -3,6 +3,37 @@
 All notable changes to MarineCoatSim. The **web version** is versioned
 independently of the desktop/mobile installers (still v0.6.0).
 
+## [v0.8.7] - 2026-12-29 — calculator deep links, D2 scenarios, CA/Cu units (web)
+
+- External deep links `#calc-3a` / `#calc-3b` / `#calc-3c` now work on
+  first load, refresh, internal anchors and back/forward through one
+  shared hash-navigation path: the simulator workbench and module 3 are
+  activated, then the page scrolls to the calculator title after layout
+  (requestAnimationFrame/ResizeObserver, no fixed delay) with
+  scroll-margin reserving the sticky nav height. No hash still shows
+  the overview; navigation and language switches never reset inputs,
+  and arriving at 3A does not auto-fill the CA loading a.
+- 3A interval scenarios are named, highlighted and judged from the
+  actual bounds (manual edits that leave a preset become Custom;
+  language switches and JSON imports re-judge from the bounds). D1/D2
+  still default to η only (70%–80%); a new "Vary h and ρ only (±2%) /
+  仅膜厚和密度各 ±2%" preset joins the existing all-seven ±2%.
+  D2 checks: nominal +215.19, η-only −310.51 to +740.89, h/ρ-only
+  −97.07 to +533.76, all ±2% −852.31 to +1339.65 µg Cu/cm².
+- CA/Cu substance labelling throughout 3A: CA mode names w as the
+  composite-particle mass fraction in the dry film and a as the
+  cinnamaldehyde mass fraction in the composite particles (Cu₂O/Cu
+  wording restored in Cu mode); results, demand, interval, chart axis,
+  sensitivity spans and exports use µg CA/cm² or µg Cu/cm² and
+  µg CA·cm⁻²·d⁻¹ or µg Cu·cm⁻²·d⁻¹. Blank CA loading a still pauses
+  calculation and export. New JSON exports carry substance-labelled
+  units plus `interval_scenario`; legacy generic-unit files still
+  import. Chinese homepage no longer repeats "模拟 ≠ 实测"; D1/D2
+  notes and interval buttons are single-language per interface.
+- Data **V1.0-global** and calculation **core-1** unchanged; formulas
+  unchanged. Frozen SCI-paper baseline remains **v0.8.2** (tag/Release/
+  source untouched). Web only; installers remain v0.6.0.
+
 ## [v0.8.6] - 2026-12-29 — nominal vs scenario decisions, terminology (web)
 
 - 3C distinguishes the nominal-density decision from the endpoint-density

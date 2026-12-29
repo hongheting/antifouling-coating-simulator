@@ -167,7 +167,7 @@ for (let i=0;i<7;i++) {
   assert.equal(a.parentCase,'Honma2010-B-307'); assert.equal(a.changedFields.length,1)
 }
 
-// v0.8.6 review acceptance: nominal vs density-scenario decisions (Honma day 307)
+// Review acceptance: nominal vs density-scenario decisions (Honma day 307)
 for (const [paint,jref,jh,jpLo,jpHi,thin,pairedM,cls] of [
   ['B',7,4.7155,19.5039,22.3400,false,true,'always-different'],
   ['B',20,4.7155,19.5039,22.3400,false,true,'crosses-reference'],
@@ -182,11 +182,23 @@ for (const [paint,jref,jh,jpLo,jpHi,thin,pairedM,cls] of [
   assert.equal(got,cls)
 }
 near(paired([...pairedExamples.B.slice(0,7),'20']).Jp,20.9219,5e-5)
-// D2 example: nominal margin and the two named ±2% scenarios
+// D2 example: nominal margin and the three named scenarios (v0.8.7)
 const d2=[160,1.85,40,88.8,75,7,1095.75]
 near(point(d2).G,215.19,5e-3)
+assert.equal(bounds(d2,d2).minG,point(d2).G)
+assert.equal(bounds(d2,d2).maxG,point(d2).G)
+// default: eta only, 70-80%, everything else fixed
+const etaOnly=bounds([160,1.85,40,88.8,70,7,1095.75],[160,1.85,40,88.8,80,7,1095.75])
+near(etaOnly.minG,-310.51,5e-3); near(etaOnly.maxG,740.89,5e-3)
+// h and rho only, each +-2% (156.8-163.2 um, 1.813-1.887 g/cm3)
 const hr=bounds([156.8,1.813,40,88.8,75,7,1095.75],[163.2,1.887,40,88.8,75,7,1095.75])
 near(hr.minG,-97.07,5e-3); near(hr.maxG,533.76,5e-3)
 const [dl,dh]=stress2(d2), dall=bounds(dl,dh)
 near(dall.minG,-852.31,5e-3); near(dall.maxG,1339.65,5e-3)
-console.log('PASS | 26 point cases | 3328 corners | 60 comparisons | 6 density cases | boundary checks | 3C attribution + v0.8.6 nominal/scenario cases + D2')
+// h/rho preset bounds are exactly the first two stress2 endpoints
+near(Number(dl[0]),156.8); near(Number(dh[0]),163.2)
+near(Number(dl[1]),1.813); near(Number(dh[1]),1.887)
+// CA regression (interface test only, a=20% assumed): deficit 1612.04 ug CA/cm2
+const ca=point([60,1.35,3.0,20.0,65,1.5,1095.75])
+near(ca.G,-1612.04,5e-3); near(ca.demand,1643.625); near(ca.U,31.59)
+console.log('PASS | 26 point cases | 3328 corners | 60 comparisons | 6 density cases | boundary checks | 3C attribution + nominal/scenario cases + D2 three scenarios + CA gap')
