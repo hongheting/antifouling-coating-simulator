@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {point,bounds,paired,stress2,sensitivity,thicknessRange,pairedExamples,pairedCandidate,pairedAttribution} from './core.mjs'
+import {point,bounds,paired,densityScan,stress2,sensitivity,thicknessRange,pairedExamples,pairedCandidate,pairedAttribution} from './core.mjs'
 const near=(x,y,eps=1e-8)=>assert.ok(Number.isFinite(x) && Math.abs(x-y)<=eps, [x,y].join(' vs '))
 const d=[150,1.85,40,88.8,75,7,1095.75]
 const film=(h,e=75)=>[h,...d.slice(1,4),e,...d.slice(5)]
@@ -166,4 +166,27 @@ for (let i=0;i<7;i++) {
   assert.equal(a.modified,true); assert.equal(a.case,'custom')
   assert.equal(a.parentCase,'Honma2010-B-307'); assert.equal(a.changedFields.length,1)
 }
-console.log('PASS | 26 point cases | 3328 corners | 60 comparisons | 6 density cases | boundary checks | 3C attribution')
+
+// v0.8.6 review acceptance: nominal vs density-scenario decisions (Honma day 307)
+for (const [paint,jref,jh,jpLo,jpHi,thin,pairedM,cls] of [
+  ['B',7,4.7155,19.5039,22.3400,false,true,'always-different'],
+  ['B',20,4.7155,19.5039,22.3400,false,true,'crosses-reference'],
+  ['A',15,12.2013,11.9888,16.1455,false,false,'crosses-reference'],
+  ['A',7,12.2013,11.9888,16.1455,true,true,'always-agree']]) {
+  const row=[...pairedExamples[paint].slice(0,7),String(jref)]
+  const r=paired(row), scan=densityScan(row,paint)
+  near(r.Jh,jh,5e-5); near(scan.Jp[0],jpLo,5e-5); near(scan.Jp[1],jpHi,5e-5)
+  assert.equal(r.thinMeets,thin); assert.equal(r.pairedMeets,pairedM)
+  const got=scan.endpoints[0].pairedMeets!==scan.endpoints[1].pairedMeets?'crosses-reference'
+    :scan.endpoints[0].different?'always-different':'always-agree'
+  assert.equal(got,cls)
+}
+near(paired([...pairedExamples.B.slice(0,7),'20']).Jp,20.9219,5e-5)
+// D2 example: nominal margin and the two named ±2% scenarios
+const d2=[160,1.85,40,88.8,75,7,1095.75]
+near(point(d2).G,215.19,5e-3)
+const hr=bounds([156.8,1.813,40,88.8,75,7,1095.75],[163.2,1.887,40,88.8,75,7,1095.75])
+near(hr.minG,-97.07,5e-3); near(hr.maxG,533.76,5e-3)
+const [dl,dh]=stress2(d2), dall=bounds(dl,dh)
+near(dall.minG,-852.31,5e-3); near(dall.maxG,1339.65,5e-3)
+console.log('PASS | 26 point cases | 3328 corners | 60 comparisons | 6 density cases | boundary checks | 3C attribution + v0.8.6 nominal/scenario cases + D2')
