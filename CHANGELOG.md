@@ -3,6 +3,31 @@
 All notable changes to MarineCoatSim. The **web version** is versioned
 independently of the desktop/mobile installers (still v0.6.0).
 
+## [v0.8.6] - 2026-12-29 — nominal vs scenario decisions, terminology (web)
+
+- 3C distinguishes the nominal-density decision from the endpoint-density
+  sensitivity scenario: explicit nominal sentence plus a scenario line
+  (crosses reference / always different / always agree, from unrounded
+  endpoint booleans; equality counts as meeting). Suppressed for zero
+  remaining thickness or negative loss; custom nominal endpoint density
+  notes the scan stays centred on initial density. JSON/CSV export
+  nominal_decision and scenario_decision; old exports still import and
+  are recomputed. Four Honma day-307 acceptance cases in check.mjs.
+- 3A terminology: Target flux J (scenario assumption) / 目标通量 J
+  （情景假设）, basis-aware units (Cu / cinnamaldehyde), accessible
+  fraction η, preset buttons renamed to Cu2O/CA examples without
+  efficacy claims, w/a definitions beside inputs.
+- Homepage and Cite dialog distinguish current web build from the
+  frozen research-reproduction v0.8.2, with separate citations; offline
+  analyses (areal-mass constraint, period summaries, robust
+  disagreement intervals) labelled as not deployed on the web.
+- D2 example (h=160 µm) added beside D1, with nominal margin and the
+  two separately named ±2% scenarios. Workbench description split by
+  module (mass balance / empirical / teaching scores); uncalibrated
+  adhesion interval collapsed by default.
+- Includes the v0.8.5 industry-feed update. Data V1.0-global, calc
+  core-1 unchanged. v0.8.2 tag/Release/source untouched.
+
 ## [v0.8.4] - 2026-12-27 — 3A summary/interval consistency (web)
 
 - 3A top summary now uses the exact core-1 decimal calculation for the
