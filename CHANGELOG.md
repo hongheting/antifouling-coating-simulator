@@ -3,6 +3,27 @@
 All notable changes to MarineCoatSim. The **web version** is versioned
 independently of the desktop/mobile installers (still v0.6.0).
 
+## [v0.8.8] - 2026-12-29 — module 3 desktop layout, endpoint warning (web)
+
+- Module 3 desktop layout: 3A/3B now share the full content width
+  55:45 (3C full row below) instead of an auto-fit grid that left an
+  empty third track and ~1/3 right-side whitespace at 1363px. Grid
+  items and inputs use min-width:0 / width:100% / border-box, so no
+  input crosses its card edge; below 900px the calculators stack.
+- 3A interval table fits its card without horizontal scrolling at
+  1366/1440px and at 390px (fixed table layout, wrapping parameter
+  and unit labels, fluid bound inputs; the 500px minimum width is
+  gone). Parameter, current value, low, high, unit and fixed state
+  are all visible in one view, Chinese and English.
+- The orange out-of-range note now appears only when an actual
+  scenario endpoint leaves the nominal input range, naming the
+  variable, endpoint and allowed range (e.g. D2 h/ρ ±2% at
+  156.8–163.2 µm shows no warning). The generic 588–612 µm example
+  moved into Basis; hand-entered nominal validation is unchanged.
+- Formulas, data **V1.0-global**, calculation **core-1** and legacy
+  JSON import unchanged. Frozen SCI-paper baseline remains **v0.8.2**
+  (tag/Release/source untouched). Web only; installers remain v0.6.0.
+
 ## [v0.8.7] - 2026-12-29 — calculator deep links, D2 scenarios, CA/Cu units (web)
 
 - External deep links `#calc-3a` / `#calc-3b` / `#calc-3c` now work on
