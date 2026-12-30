@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MarineCoatSim · Sampling schedules</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:#17323d;font:16px/1.55 system-ui,sans-serif}header{color:white;background:#103347}main,header div,footer{max-width:1100px;margin:auto;padding:26px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(26px,3.6vw,38px);font-weight:620;letter-spacing:-.03em}h2{font-size:19px}p{max-width:77ch}header span{letter-spacing:1.3px;font-size:12px;color:#92dcd1}header p{color:#daebef;margin:0}label{display:block;font-weight:600;font-size:14px;margin-bottom:13px}input,select{display:block;font:inherit;font-weight:430;color:#0f3348;background:white;padding:9px 7px;border:1px solid #9cadb3;border-radius:5px;width:100%;margin-top:4px}button{padding:11px 15px;font-size:15px;font-weight:620;background:#006e68;color:white;border-radius:5px;cursor:pointer;border:none}button:disabled{opacity:.45}#save{background:white;color:#006e68;border:1px solid #006e68;margin-left:6px}article{display:grid;grid-template-columns:minmax(290px,2fr) minmax(350px,3fr);gap:26px}section{border-top:3px solid #0a756f;background:white;padding:22px;min-width:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.small,footer{font-size:13px;color:#516773}#m{margin-top:14px;color:#8e361f}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}td,th{padding:6px;border-bottom:1px solid #d2dee2;text-align:right}th{color:#45616c}tr:last-child td{font-weight:650;background:#e8f4f1}#headline{background:#e7f5f1;padding:12px;color:#005e58;font-weight:680;font-size:19px}#headline.weak{background:#fff3df;color:#78491c}a{color:#006e68}#detail{margin-top:18px}details{margin-top:19px}summary{cursor:pointer;font-weight:620}section p{font-size:15px}svg{width:100%;display:block;min-width:320px}.scroll{overflow:auto}footer{padding-top:4px}footer p{max-width:none}
+@media(max-width:825px){article{display:block}section{margin-bottom:15px}main,header div,footer{padding:15px}section{padding:14px}}
+</style>
+<header><div><span>MARINECOATSIM &nbsp; / &nbsp; RESEARCH COMPANION 1.0</span><h1>Which sampling dates change the decision?</h1><p>Test whether the overall mean reaches a target while at least one segment falls below it, across every allowed schedule and rate combination.</p></div></header>
+<main><p class="small"><a href="../#calc-3d">← MarineCoatSim Module 3D</a></p><article><section><h2>1　Choose a record</h2><label>Study example<select id="preset"></select></label>
+<form id="form"><label>Observations<select id="kind"><option value="interval">Interval rates · merge by duration</option><option value="point">Point rates · interpolate linearly</option></select></label>
+<label>Times in days<input id="times" required></label>
+<label>Lower rates<input id="low" required></label><label>Upper rates<input id="high" required></label>
+<p class="small">Enter comma-separated decimal values or fractions. Use one fewer rate than dates for interval data. Keep the units consistent.</p>
+<div class="pair"><label>Target J<input id="target" required value="7"></label><label>Max. omissions<input type="number" min="0" max="32" step="1" id="budget" required value="1"></label></div>
+<button type="submit">Calculate</button><button type="button" id="save" disabled>Export JSON</button><p role="alert" id="m"></p></form>
+<p class="small">For custom inputs, edit both bounds and select Calculate. Example rates in µg Cu cm⁻² d⁻¹. Endpoints always stay. The first and last rates in point mode belong to the first and last dates. Example values of J are numerical scenarios only.</p></section>
+<section><h2>2　Inspect the decision</h2><div id="out" aria-live="polite"></div>
+<details><summary>How to read the results</summary><p>For each omission budget, B is the largest possible minimum segment rate. M is the smallest possible whole-period mean. Every admissible schedule has a low segment and an adequate mean precisely when B &lt; J ≤ M. If B ≥ M, this interval is empty.</p><p>In interval mode, a removed boundary combines adjacent reported loads. In point mode, an omitted value changes the trapezoids. Witness dates show one set of omissions attaining each limit. Bounds describe sensitivity only. Do not infer biological efficacy, safe exposure or a continuous-time minimum.</p></details></section></article></main>
+<footer><p>Local analysis only. This standalone implementation accompanies the paper and is part of the hosted web release v0.9.0 (Module 3D). Numerical presets adapted from <a href="https://doi.org/10.1016/j.porgcoat.2024.108928">Lagerström et al. (2025), Table 2</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and <a href="https://doi.org/10.1080/08927014.2013.841891">Earley et al. (2014), Table 1</a> under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Point presets use days 1–60. Marginal limits and ±1 SD define rectangular sensitivity scenarios without a joint confidence level.</p></footer>
+<script>
+// MarineCoatSim companion, revision 1. Exact rational arithmetic, no dependencies.
+// Inputs: decimal strings or integer fractions. Paths report times in original units.
+function gcd(a,b){a=a<0n?-a:a;while(b){[a,b]=[b,a%b]}return a||1n}
+function rat(a,b=1n){if(!b)throw Error("Zero denominator");if(b<0n){a=-a;b=-b}
+ const q=gcd(a,b);return [a/q,b/q]}
+function read(v,extended=false){
+ const s=String(v).trim()
+ if(!/^-?(?:\d+(?:\.\d+)?|\d+\/\d+)$/.test(s)||(!extended&&s.length>48))throw Error("Use integers, decimals or integer fractions (e.g. 1/24).")
+ if(s.includes('/')){const [a,b]=s.split('/');return rat(BigInt(a),BigInt(b))}
+ const [w,d='']=s.split('.');return rat(BigInt(w+d),10n**BigInt(d.length))
+}
+const add=([a,b],[c,d])=>rat(a*d+c*b,b*d), sub=([a,b],[c,d])=>rat(a*d-c*b,b*d)
+const mul=([a,b],[c,d])=>rat(a*c,b*d), div=([a,b],[c,d])=>rat(a*d,b*c)
+const cmp=([a,b],[c,d])=>a*d-c*b, key=([a,b])=>b===1n?String(a):a+'/'+b
+function calculate(input,target,keep=-1){
+ const {kind,budget:k}=input
+ const [t,l,h]=[input.t,input.lower,input.upper].map(xs=>xs.map(x=>read(x)))
+ const n=t.length-1,J=read(target)
+ if(!['interval','point'].includes(kind)||l.length!==h.length||l.length!==n+Number(kind==='point'))throw Error("Check lengths: one rate per interval or one rate per time.")
+ if(!Number.isInteger(k)||k<0||k>=n||n>256||k>32)throw Error("Use 1–256 segments and a budget of 0–32 smaller than the number of segments.")
+ if(t.some((x,i)=>i>0&&cmp(x,t[i-1])<=0n)||l.some((x,i)=>cmp(x,h[i])>0n))throw Error("Times must increase strictly. Lower bounds cannot exceed upper bounds.")
+ const prefix=v=>{const a=[rat(0n)];for(let i=1;i<=n;i++)a.push(add(a[i-1],mul(sub(t[i],t[i-1]),v[i-1])));return a}
+ const L=prefix(l),H=prefix(h)
+ const build=()=>Array.from({length:n+1},()=>Array(k+1))
+ const B=build(),A=build(),pB=build(),pA=build()
+ A[0].fill(rat(0n))
+ let edges=0
+ for(let j=1;j<=n;j++){
+   for(let q=0;q<=Math.min(j-1,k);q++){
+    const i=j-q-1, dt=sub(t[j],t[i])
+    if(i<keep&&keep<j)continue
+    const hi=kind==='interval'?div(sub(H[j],H[i]),dt):mul(add(h[i],h[j]),rat(1n,2n))
+    const lo=kind==='interval'?sub(L[j],L[i]):mul(mul(add(l[i],l[j]),dt),rat(1n,2n))
+    for(let b=q;b<=k;b++){
+     const prev=B[i][b-q], bottleneck=(!prev||cmp(hi,prev)<0n)?hi:prev
+     const amount=add(A[i][b-q],lo)
+     if(!B[j][b]||cmp(bottleneck,B[j][b])>0n){B[j][b]=bottleneck;pB[j][b]=i}
+     if(!A[j][b]||cmp(amount,A[j][b])<0n){A[j][b]=amount;pA[j][b]=i}
+     edges++
+    }
+   }
+ }
+ function missing(path,b){
+  const indices=[]
+  for(let j=n;j>0;){const i=path[j][b];for(let f=j-1;f>i;--f)indices.push(f); b-=j-i-1;j=i}
+  return indices.reverse().map(i=>key(t[i]))
+ }
+ const ranges=B[n].map((x,b)=>{
+  const y=div(A[n][b],sub(t[n],t[0]))
+  return {budget:b,lowerOpen:key(x),upperClosed:key(y),nonempty:cmp(x,y)<0n,
+     persistent:cmp(x,J)<0n&&cmp(J,y)<=0n,lowerOmissions:missing(pB,b),upperOmissions:missing(pA,b)}
+ })
+ return {version:'schedule-1',input,target:key(J),ranges,transitions:edges}
+}
+
+function assess(input,target){
+ const result=calculate(input,target),r=result.ranges.at(-1)
+ let status="already",dates=[]
+ if(!r.persistent){
+  const bad=[],J=read(target)
+  if(cmp(read(r.lowerOpen,true),J)>=0n)bad.push(r.lowerOmissions)
+  if(cmp(read(r.upperClosed,true),J)<0n)bad.push(r.upperOmissions)
+  const keys=input.t.map(d=>key(read(d)))
+  for(const time of bad[0]){
+   if(bad.every(list=>list.includes(time))&&calculate(input,target,keys.indexOf(time)).ranges.at(-1).persistent)dates.push(time)
+  }
+  status=dates.length?"restored":"none"
+ }
+ return {...result,protection:{status,dates}}
+}
+
+const presets=[["Arcachon · C1", "interval", "0,15,56,119,182", "5.6,6.3,5,3.2", "5.6,6.3,5,3.2"], ["Arcachon · C1 · marginal limits", "interval", "0,15,56,119,182", "4.8,5.5,2.8,0.1", "6.4,7.1,7.2,6.3"], ["Arcachon · C2", "interval", "0,15,56,119,182", "8,8.7,5.7,0.2", "8,8.7,5.7,0.2"], ["Arcachon · C2 · marginal limits", "interval", "0,15,56,119,182", "7,5.6,3,-2.6", "9,11.8,8.4,3"], ["Arcachon · C3", "interval", "0,15,56,119,182", "8.6,10.7,9.5,1.4", "8.6,10.7,9.5,1.4"], ["Arcachon · C3 · marginal limits", "interval", "0,15,56,119,182", "8,8.4,7.2,-1.8", "9.2,13,11.8,4.6"], ["Arcachon · C4", "interval", "0,15,56,119,182", "25.1,24.8,24.4,10.3", "25.1,24.8,24.4,10.3"], ["Arcachon · C4 · marginal limits", "interval", "0,15,56,119,182", "19.8,19.9,18.6,0.1", "30.4,29.7,30.2,20.5"], ["Arcachon · C5", "interval", "0,15,56,119,182", "6.5,34.1,15.2,20.5", "6.5,34.1,15.2,20.5"], ["Arcachon · C5 · marginal limits", "interval", "0,15,56,119,182", "0.4,22.9,7.7,15", "12.6,45.3,22.7,26"], ["Hundested · C1", "interval", "0,14,56,119,182", "1.4,5.5,3.9,1.6", "1.4,5.5,3.9,1.6"], ["Hundested · C1 · marginal limits", "interval", "0,14,56,119,182", "1.3,4.5,2.9,0.7", "1.5,6.5,4.9,2.5"], ["Hundested · C2", "interval", "0,14,56,119,182", "3.6,5.5,5.5,0.2", "3.6,5.5,5.5,0.2"], ["Hundested · C2 · marginal limits", "interval", "0,14,56,119,182", "2.4,5,4.8,-0.6", "4.8,6,6.2,1"], ["Hundested · C3", "interval", "0,14,56,119,182", "4,5.9,6.2,1.3", "4,5.9,6.2,1.3"], ["Hundested · C3 · marginal limits", "interval", "0,14,56,119,182", "3,4.7,4.5,-0.9", "5,7.1,7.9,3.5"], ["Hundested · C4", "interval", "0,14,56,119,182", "6.6,22.7,14.3,8.4", "6.6,22.7,14.3,8.4"], ["Hundested · C4 · marginal limits", "interval", "0,14,56,119,182", "4.8,21,12,4.8", "8.4,24.4,16.6,12"], ["Hundested · C5", "interval", "0,14,56,119,182", "0,14.1,21.9,13.4", "0,14.1,21.9,13.4"], ["Hundested · C5 · marginal limits", "interval", "0,14,56,119,182", "0,9.4,18.4,11.6", "0,18.8,25.4,15.2"], ["Tjärnö · C1", "interval", "0,14,56,119,182", "2.6,3.7,4.6,3.2", "2.6,3.7,4.6,3.2"], ["Tjärnö · C1 · marginal limits", "interval", "0,14,56,119,182", "1.9,2.4,3.2,2", "3.3,5,6,4.4"], ["Tjärnö · C2", "interval", "0,14,56,119,182", "3.7,5.6,5.6,1", "3.7,5.6,5.6,1"], ["Tjärnö · C2 · marginal limits", "interval", "0,14,56,119,182", "1.3,4.6,4.2,-3.3", "6.1,6.6,7,5.3"], ["Tjärnö · C3", "interval", "0,14,56,119,182", "6.3,5.2,4.6,2.3", "6.3,5.2,4.6,2.3"], ["Tjärnö · C3 · marginal limits", "interval", "0,14,56,119,182", "5.7,4.1,3.3,0.2", "6.9,6.3,5.9,4.4"], ["Tjärnö · C4", "interval", "0,14,56,119,182", "9.4,19.6,14.6,3.9", "9.4,19.6,14.6,3.9"], ["Tjärnö · C4 · marginal limits", "interval", "0,14,56,119,182", "2.6,14.6,11.2,1", "16.2,24.6,18,6.8"], ["Tjärnö · C5", "interval", "0,14,56,119,182", "0,3.3,15.8,15.7", "0,3.3,15.8,15.7"], ["Tjärnö · C5 · marginal limits", "interval", "0,14,56,119,182", "0,-0.5,11.1,9", "0,7.1,20.5,22.4"], ["Epoxy · dissolved", "point", "1,2,3,5,7,15,30,45,60", "36.1,32.6,43.9,38.2,42.9,10.2,3.09,4.47,2.95", "36.1,32.6,43.9,38.2,42.9,10.2,3.09,4.47,2.95"], ["Epoxy · dissolved · ±1 SD", "point", "1,2,3,5,7,15,30,45,60", "24.3,24.6,34,33.78,29.3,6.76,2.7,4,2.49", "47.9,40.6,53.8,42.62,56.5,13.64,3.48,4.94,3.41"], ["Epoxy · total", "point", "1,2,3,5,7,15,30,45,60", "37,34.7,46.4,41.3,46.7,11.5,3.37,5.65,3.45", "37,34.7,46.4,41.3,46.7,11.5,3.37,5.65,3.45"], ["Epoxy · total · ±1 SD", "point", "1,2,3,5,7,15,30,45,60", "26.8,24.5,37.37,35.76,35.4,7.9,3.06,4.34,2.65", "47.2,44.9,55.43,46.84,58,15.1,3.68,6.96,4.25"], ["Ablative · dissolved", "point", "1,2,3,5,7,15,30,45,60", "20.6,35.6,46.6,43.7,37.3,11.1,3.02,3.47,3.7", "20.6,35.6,46.6,43.7,37.3,11.1,3.02,3.47,3.7"], ["Ablative · dissolved · ±1 SD", "point", "1,2,3,5,7,15,30,45,60", "17.06,18.5,30.3,35.93,36.09,6.69,2.52,2.49,2.62", "24.14,52.7,62.9,51.47,38.51,15.51,3.52,4.45,4.78"], ["Ablative · total", "point", "1,2,3,5,7,15,30,45,60", "21.2,37.4,50.6,44.1,39.1,13.3,3.97,4.21,4.02", "21.2,37.4,50.6,44.1,39.1,13.3,3.97,4.21,4.02"], ["Ablative · total · ±1 SD", "point", "1,2,3,5,7,15,30,45,60", "18.28,19.7,31.9,38.54,36.78,7.24,2.35,3.11,3.18", "24.12,55.1,69.3,49.66,41.42,19.36,5.59,5.31,4.86"]]
+const $=id=>document.getElementById(id)
+for(const [i,r] of presets.entries())$('preset').add(new Option(r[0],i))
+let state
+const dec=x=>{const a=read(x,true),v=Number(a[0])/Number(a[1]);if(!Number.isFinite(v))throw Error("Display range exceeded. Try simpler fractions.");return v}
+const fmt=s=>dec(s).toFixed(4)
+const list=id=>$(id).value.split(',').map(x=>x.trim())
+function invalidate(){$('save').disabled=true;$('out').textContent='Select Calculate to update the results.';$('m').textContent=''}
+function show(){
+ invalidate()
+ try{
+  const args={kind:$('kind').value,t:list('times'),lower:list('low'),upper:list('high'),budget:Number($('budget').value)}
+  state=assess(args,$('target').value)
+  const rows=state.ranges,r=rows.at(-1),J=dec(state.target),values=[J,...rows.flatMap(v=>[dec(v.lowerOpen),dec(v.upperClosed)])]
+  const a=Math.min(...values),b=Math.max(...values),x=v=>65+355*(v-a)/(b-a||1)
+  let H=rows.length*26+36
+  const picture='<svg role="img" aria-label="Decision intervals by omission budget. Vertical dashed line marks target." viewBox="0 0 470 '+H+'"><path d="M '+x(J)+' 17 V '+(H-7)+'" stroke="#a54b2f" stroke-dasharray="4 3"/><text x="'+x(J)+'" y="13" font-size="12" text-anchor="middle" fill="#90351c">J</text>'+rows.map((v,i)=>{
+   let y=32+26*i,l=x(dec(v.lowerOpen)),u=x(dec(v.upperClosed)),c=v.persistent?'#006d68':'#526679'
+   return '<text x="3" y="'+(y+4)+'" font-size="13">k = '+i+'</text>'+(v.nonempty?'<line x1="'+l+'" x2="'+u+'" y1="'+y+'" y2="'+y+'" stroke="'+c+'" stroke-width="3"/><circle cx="'+l+'" cy="'+y+'" r="4" fill="white" stroke="'+c+'" stroke-width="2"/><circle cx="'+u+'" cy="'+y+'" r="4" fill="'+c+'"/>':'<text x="65" y="'+(y+4)+'" fill="#78491c" font-size="13">Empty interval</text>')}).join('')+'</svg>'
+  const witness=q=>q.length?'day '+q.join(', '):'none'
+  $('out').innerHTML='<p id="headline" class="'+(r.persistent?'':'weak')+'">'+(r.persistent?'Disagreement persists':r.nonempty?'Disagreement is not guaranteed':'No common threshold')+'</p><p>For up to '+r.budget+' omissions, '+(r.nonempty?'the common range is ('+fmt(r.lowerOpen)+', '+fmt(r.upperClosed)+'].':'the two bounds leave no shared range.')+'</p><div class="scroll">'+picture+'<table><tr><th>k</th><th>B (open)</th><th>M (closed)</th><th>Persists</th></tr>'+rows.map(v=>'<tr><td>'+v.budget+'</td><td>'+fmt(v.lowerOpen)+'</td><td>'+fmt(v.upperClosed)+'</td><td>'+(v.persistent?'Yes':'No')+'</td></tr>').join('')+'</table></div><p id="detail"><b>Dates omitted at the two limits</b><br>B at upper rates — '+witness(r.lowerOmissions)+'<br>M at lower rates — '+witness(r.upperOmissions)+'</p><p class="small">The two schedules may differ. Display rounded to four decimal places. Export for exact fractions, inputs and decisions.</p>'
+  const plan=state.protection
+  $('out').innerHTML+='<p><b>Protecting one date</b><br>'+(plan.status==='already'?'The decision already holds across the allowed schedules.':plan.status==='restored'?'Retaining '+plan.dates.map(d=>'day '+d).join(' or ')+' is sufficient. Each listed date works on its own.':'No single interior date can guarantee this decision.')+'</p>'
+  $('save').disabled=false
+ }catch(e){$('m').textContent=e.message;$('out').textContent='Check the inputs.'}
+}
+function choose(){
+ if($('preset').value==="-1"){invalidate();return}
+ const [name,kind,t,lo,hi]=presets[Number($('preset').value)]
+ $('kind').value=kind;$('times').value=t;$('low').value=lo;$('high').value=hi;$('target').value='7';$('budget').value='1';show()
+}
+$('preset').add(new Option('Custom record',-1))
+$('form').oninput=e=>{if(['kind','times','low','high'].includes(e.target.id))$('preset').value=-1;invalidate()};$('form').onsubmit=e=>{e.preventDefault();show()}
+$('save').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})), a=document.createElement('a');a.href=url;a.download='sampling-schedule.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+$('preset').onchange=choose;$('preset').value=presets.findIndex(r=>r[0]==='Tjärnö · C4');choose()
+</script></html>
