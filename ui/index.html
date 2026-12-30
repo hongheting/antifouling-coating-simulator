@@ -1020,7 +1020,7 @@
         <path d="M160 126 l6-14 h10 l6 14z" fill="#e3edf4" stroke="#5a7083" stroke-width="1.5"/>
       </svg>
     </div>
-    <p class="muted" style="font-size:.8rem;" id="home-version-line">当前网页版 build v0.9.0（数据 V1.0-global）；研究复现版为 <a href="https://github.com/hongheting/antifouling-coating-simulator/releases/tag/v0.8.2" target="_blank" rel="noopener">v0.8.2（冻结基准）</a>。网页功能与离线研究脚本分开：干膜单位面积质量约束、分时段汇总、稳健分歧区间为离线分析，未部署于本网页；网页密度扫描范围不是联合舍入结果。/ Current web build v0.9.0 (data V1.0-global); research-reproduction version: <a href="https://github.com/hongheting/antifouling-coating-simulator/releases/tag/v0.8.2" target="_blank" rel="noopener">v0.8.2 (frozen baseline)</a>. Dry-film areal-mass constraints, period summaries and robust disagreement intervals are offline analyses, not deployed here; the web density-scan range is not a joint rounding result.</p>
+    <p class="muted" style="font-size:.8rem;" id="home-version-line">当前网页版 build v0.9.1（数据 V1.0-global）；研究复现版为 <a href="https://github.com/hongheting/antifouling-coating-simulator/releases/tag/v0.8.2" target="_blank" rel="noopener">v0.8.2（冻结基准）</a>。Module 3D 采样敏感性分析已上线（#calc-3d 与 /schedules/），可检查采样遗漏与上下界条件下的公共区间。仍为离线分析的仅有干膜单位面积质量约束等未部署脚本；网页密度扫描范围不是联合舍入结果。/ Current web build v0.9.1 (data V1.0-global); research-reproduction version: <a href="https://github.com/hongheting/antifouling-coating-simulator/releases/tag/v0.8.2" target="_blank" rel="noopener">v0.8.2 (frozen baseline)</a>. Module 3D sampling sensitivity analysis is online (#calc-3d and /schedules/): it checks sampling omissions and the common interval under lower/upper bounds. Only analyses such as dry-film areal-mass constraints remain offline; the web density-scan range is not a joint rounding result.</p>
     <div class="stats" id="stats"></div>
     <div class="card" id="ov-sim-launchpad">
       <div class="ov-head">
@@ -1353,7 +1353,7 @@
             <label><span id="c4-l-budget">最多遗漏数 k</span><input type="number" id="c4-budget" min="0" max="32" step="1" value="1"></label>
           </div>
           <p class="muted" style="font-size:.76rem;" id="c4-note">输入逗号分隔的十进制数或分数；区间数据速率个数比日期少一个。示例速率单位 µg Cu·cm⁻²·d⁻¹，J 为数值情景。修改任一输入后旧结果失效，须重新计算。</p>
-          <div class="preset-row"><button type="button" class="preset-btn" id="c4-calc">计算</button><button type="button" class="preset-btn" id="c4-json" disabled>导出 JSON</button></div>
+          <div class="preset-row"><button type="button" class="preset-btn" id="c4-calc">计算</button><button type="button" class="preset-btn" id="c4-json" disabled>导出 JSON</button><button type="button" class="preset-btn" id="c4-reset">恢复默认值 (J=7, k=1)</button></div>
           <p role="alert" id="c4-err" style="color:#8e361f;font-size:.82rem;"></p>
           <div class="calc-out" id="c4-out" aria-live="polite" style="overflow-x:auto;"></div>
           <details style="margin-top:10px;"><summary id="c4-how-s" style="cursor:pointer;font-weight:700;">如何解读结果</summary><p class="muted" style="font-size:.8rem;" id="c4-how">每个遗漏预算下，B 是可能的最小段速率的最大值，M 是可能的全程平均的最小值。所有允许安排都出现“低段 + 平均达标”，当且仅当 B &lt; J ≤ M。区间模式下删去分界即合并相邻时段；时点模式下删去时点会改变梯形积分。两组极值的遗漏日期可能不同，不得解释为同一条实测曲线。上下界仅为敏感性情景，不推断生物防污效果、安全暴露或连续时间最小值。</p></details>
@@ -1698,18 +1698,18 @@
         <button type="button" class="linkbtn" id="cite-close">✕</button>
       </div>
       <p class="muted" style="margin-top:6px;" data-i18n="cite_desc">如果您在防污涂层配方设计、航线污损风险评估或文献综述中使用了本平台的基准表或模拟工具，欢迎按以下格式引用：</p>
-      <p class="muted" style="font-size:.82rem;">当前网页版 build v0.9.0；研究复现版 v0.8.2（冻结基准）：<a href="https://github.com/hongheting/antifouling-coating-simulator/releases/tag/v0.8.2" target="_blank" rel="noopener">github.com/hongheting/antifouling-coating-simulator/releases/tag/v0.8.2</a>。引用研究结果时请用下方研究版引用；当前版引用适用于本网页现行功能。不暗示相关论文已发表。/ Current web build v0.9.0; research-reproduction version v0.8.2 (frozen baseline) at the link above. Cite the research version for study results and the current version for the live web tool. No implication that any related paper is published.</p>
+      <p class="muted" style="font-size:.82rem;">当前网页版 build v0.9.1（固定引用链接：<a href="https://github.com/hongheting/antifouling-coating-simulator/releases/tag/v0.9.1" target="_blank" rel="noopener">github.com/hongheting/antifouling-coating-simulator/releases/tag/v0.9.1</a>）；研究复现版 v0.8.2（冻结基准）：<a href="https://github.com/hongheting/antifouling-coating-simulator/releases/tag/v0.8.2" target="_blank" rel="noopener">github.com/hongheting/antifouling-coating-simulator/releases/tag/v0.8.2</a>。引用研究结果时请用下方研究版引用；当前版引用适用于本网页现行功能。不暗示相关论文已发表。/ Current web build v0.9.1 (fixed citation link above); research-reproduction version v0.8.2 (frozen baseline). Cite the research version for study results and the current version for the live web tool. No implication that any related paper is published.</p>
       <h3 style="margin-top:12px;">当前网页版引用 / Current web version — APA</h3>
-      <div class="cite-pre" id="cite-apa-text">Hong, H. (Jassyhong). (2026). MarineCoatSim: An Open Evidence-Tagged Benchmark and Formulation Simulator for Marine Antifouling Coatings (Software build v0.9.0; data snapshot V1.0-global) [Computer software & dataset]. https://simulator.jassyhong.top/ · GitHub: https://github.com/hongheting/antifouling-coating-simulator</div>
+      <div class="cite-pre" id="cite-apa-text">Hong, H. (Jassyhong). (2026). MarineCoatSim: An Open Evidence-Tagged Benchmark and Formulation Simulator for Marine Antifouling Coatings (Software build v0.9.1; data snapshot V1.0-global) [Computer software & dataset]. https://simulator.jassyhong.top/ · GitHub: https://github.com/hongheting/antifouling-coating-simulator</div>
       <button type="button" class="linkbtn" id="copy-apa-btn">📋 Copy APA</button>
       <h3 style="margin-top:14px;">BibTeX</h3>
       <pre class="cite-pre" id="cite-bib-text">@misc{hong2026marinecoatsim,
   author       = {Hong, Heting},
   title        = {{MarineCoatSim: An Open Evidence-Tagged Benchmark and Formulation Simulator for Marine Antifouling Coatings}},
   year         = {2026},
-  version      = {build v0.9.0; data V1.0-global},
+  version      = {build v0.9.1; data V1.0-global},
   url          = {https://simulator.jassyhong.top/},
-  note         = {GitHub repository: https://github.com/hongheting/antifouling-coating-simulator}
+  note         = {Fixed release: https://github.com/hongheting/antifouling-coating-simulator/releases/tag/v0.9.1}
 }</pre>
       <button type="button" class="linkbtn" id="copy-bib-btn">📋 Copy BibTeX</button>
       <h3 style="margin-top:14px;">研究复现版 v0.8.2 引用 / Research-reproduction version v0.8.2</h3>
@@ -1763,7 +1763,7 @@
 
   <footer>
     <div id="footer-data-line">数据构建自公开基准集 <code>ui/data-snapshot.js</code>（轨 A 实验室代理表 · 轨 B 全球航线 · 轨 C 短名单 · OpenAlex 文献界与学者榜 · 商用目录 · 行业动态周报）。</div>
-    <div id="footer-version-line">数据版本 V1.0-global（2026-12-26）· 软件构建版本 build v0.9.0</div>
+    <div id="footer-version-line">数据版本 V1.0-global（2026-12-26）· 软件构建版本 build v0.9.1</div>
     <div class="dev-line" id="footer-dev-line">Developed by <strong>Heting Hong (洪鹤庭 · Jassyhong)</strong> · Open-Source MIT License · Principle: <em>Simulation ≠ Measurement</em></div>
     <div class="footer-links">
       <a href="https://github.com/hongheting/antifouling-coating-simulator" target="_blank" rel="noopener noreferrer">★ GitHub Repository</a>
@@ -1784,7 +1784,7 @@
     return;
   }
 
-  document.getElementById('ver-pill').textContent = '数据 ' + D.meta.version + ' · build v0.9.0';
+  document.getElementById('ver-pill').textContent = '数据 ' + D.meta.version + ' · build v0.9.1';
   document.getElementById('date-pill').textContent = D.meta.updated;
   document.getElementById('honesty-text').textContent = String(D.meta.honesty||'').replace(/^模拟\s*≠\s*实测。/,'');
   document.getElementById('safety-text').textContent = '安全常驻：' + D.meta.safety;
@@ -3873,7 +3873,7 @@ function pairedAttribution(row, candidate, sameRho = true) {
     setTimeout(()=>renderInterval(true),0);
   }));
   function dl(name,text,type){const b=new Blob([text],{type});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),300);}
-  const meta=()=>({build:'v0.9.0',data_snapshot:'V1.0-global (2026-12-26)',calc_version:'core-1',exported_utc:new Date().toISOString()});
+  const meta=()=>({build:'v0.9.1',data_snapshot:'V1.0-global (2026-12-26)',calc_version:'core-1',exported_utc:new Date().toISOString()});
   const csvEsc=v=>{const t=String(v==null?'':v);return /[",\r\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;};
   const toCsv=rows=>'\uFEFF'+rows.map(r=>r.map(csvEsc).join(',')).join('\r\n');
   function ivExportReady(){renderCalc1();renderInterval(false);return ivLast;}
@@ -4774,8 +4774,8 @@ function pairedAttribution(row, candidate, sameRho = true) {
         : '数据构建自公开基准集 <code>ui/data-snapshot.js</code>（轨 A 实验室代理表 · 轨 B 全球航线 · 轨 C 短名单 · OpenAlex 文献界与学者榜 · 商用目录 · 行业动态周报）。';
     }
 
-    setTxt('#footer-version-line','数据版本 V1.0-global（2026-12-26）· 软件构建版本 build v0.9.0','Data version V1.0-global (2026-12-26) · Software build v0.9.0');
-    const vp=document.getElementById('ver-pill'); if(vp) vp.textContent=(en?'Data ':'数据 ')+D.meta.version+' · build v0.9.0';
+    setTxt('#footer-version-line','数据版本 V1.0-global（2026-12-26）· 软件构建版本 build v0.9.1','Data version V1.0-global (2026-12-26) · Software build v0.9.1');
+    const vp=document.getElementById('ver-pill'); if(vp) vp.textContent=(en?'Data ':'数据 ')+D.meta.version+' · build v0.9.1';
     setTxt('#rec-static-notice','⚠ 静态案例提示：本页按航线展示预先整理的静态案例，未使用您当前设置的航速、港停比例及坞期；调整这些参数不会改变本页排序。','⚠ Static-case notice: this page shows precompiled static cases by route. It does not use your current speed, port-idle ratio, or docking interval; changing those settings will not change this ranking.');
     const md=document.getElementById('model-details');
     if(md){md.innerHTML=en?window.__MODEL_DETAILS_EN:window.__MODEL_DETAILS_ZH;}
@@ -4893,7 +4893,7 @@ window.__applyStandardsLang = function (en) {
 };
 if (window.CUR_LANG === 'en') window.__applyStandardsLang(true);
 </script>
-<section id="model-details" style="max-width:1100px;margin:24px auto;padding:16px;"><h2>Model Details / 模型详情（教学演示模式）</h2><p>数据版本：V1.0-global（2026-12-26）· 软件构建版本：build v0.9.0。未标定定量输出均为教学演示假设，非实测、非工程保证，不生成置信区间。证据分级：直接证据 / 相似材料证据 / 机理类比 / 演示假设。文献中辣椒素、MBT@介孔硅仅为机理类比证据，不能证明 CA 阈值。</p><ul><li>质量平衡（物理计算）：M=100·h·ρ·w·a (µg 活性物质/cm²，按 CA 或 Cu 计），M可用=M·η，t上限=M可用/J，储量倍数 R=J×T/M可用。ISO 10890:2010 仅按质量平衡估平均释放率及最初14天累计量；ISO 15181-2 为铜释放测定，不为 CA 阈值背书。</li><li>PVC/CPVC（物理/经验）：PVC=Vp/(Vp+Vb)，CPVC=1/(1+OA·ρp/93.5)，Λ=PVC/CPVC；Λ 仅几何填充估计，抛光/浸出待核实。</li><li>沙盒雷达/航线评分（人工评分规则）：系数为演示假设，未经同体系标定；FRC 不因无释放扣分，SPC 不自动判屏障差，各技术用机理指标（释放型看通量、自抛光看磨蚀/更新、污损释放看脱附、物理辅助看覆盖区域）。</li><li>微胶囊：掺量 w=复合颗粒/干膜，载药率 a=CA/复合颗粒，包封率≠载药率，η=可释放比例，四者分开输入。</li></ul></section><script>window.__MODEL_DETAILS_ZH="<h2>Model Details / 模型详情（教学演示模式）</h2><p>数据版本：V1.0-global（2026-12-26）· 软件构建版本：build v0.9.0。未标定定量输出均为教学演示假设，非实测、非工程保证，不生成置信区间。证据分级：直接证据 / 相似材料证据 / 机理类比 / 演示假设。文献中辣椒素、MBT@介孔硅仅为机理类比证据，不能证明 CA 阈值。</p><ul><li>质量平衡（物理计算）：M=100·h·ρ·w·a (µg 活性物质/cm²，按 CA 或 Cu 计），M可用=M·η，t上限=M可用/J，储量倍数 R=J×T/M可用。ISO 10890:2010 仅按质量平衡估平均释放率及最初14天累计量；ISO 15181-2 为铜释放测定，不为 CA 阈值背书。</li><li>PVC/CPVC（物理/经验）：PVC=Vp/(Vp+Vb)，CPVC=1/(1+OA·ρp/93.5)，Λ=PVC/CPVC；Λ 仅几何填充估计，抛光/浸出待核实。</li><li>沙盒雷达/航线评分（人工评分规则）：系数为演示假设，未经同体系标定；FRC 不因无释放扣分，SPC 不自动判屏障差，各技术用机理指标（释放型看通量、自抛光看磨蚀/更新、污损释放看脱附、物理辅助看覆盖区域）。</li><li>微胶囊：掺量 w=复合颗粒/干膜，载药率 a=CA/复合颗粒，包封率≠载药率，η=可释放比例，四者分开输入。</li></ul>";window.__MODEL_DETAILS_EN="<h2>Model Details (Teaching / Demonstration Mode)</h2><p>Data version: V1.0-global (2026-12-26) · Software build: v0.9.0. Uncalibrated quantitative outputs are teaching/demonstration assumptions — not measurements, not engineering guarantees, and no confidence intervals are generated. Evidence grades: direct evidence / similar-material evidence / mechanistic analogy / demonstration assumption. Capsaicin and MBT@mesoporous-silica literature is mechanistic-analogy evidence only and cannot establish a CA threshold.</p><ul><li>Mass balance (physical calculation): M=100·h·ρ·w·a (µg active substance/cm², as CA or Cu), M usable=M·η, t upper bound=M usable/J, inventory ratio R=J×T/M usable. ISO 10890:2010 estimates average release rate and cumulative release over the first 14 days by mass balance only; ISO 15181-2 measures copper release and does not endorse a CA threshold.</li><li>PVC/CPVC (physical/empirical): PVC=Vp/(Vp+Vb), CPVC=1/(1+OA·ρp/93.5), Λ=PVC/CPVC; Λ is only a geometric filling estimate — polishing/leaching must be verified separately.</li><li>Sandbox radar / route scores (manual scoring rules): coefficients are demonstration assumptions without same-system calibration; FRC is not penalised for having no release and SPC is not automatically judged a poor barrier. Each technology uses mechanism-specific indicators (release systems: flux; self-polishing: erosion/renewal; foul-release: detachment; physical assistance: covered area).</li><li>Microcapsules: loading w=composite particles/dry film, drug loading a=CA/composite particles, encapsulation efficiency ≠ drug loading, η=releasable fraction; all four are entered separately.</li></ul>";if(window.CUR_LANG==="en"){var md=document.getElementById("model-details");if(md)md.innerHTML=window.__MODEL_DETAILS_EN;}</script><script>
+<section id="model-details" style="max-width:1100px;margin:24px auto;padding:16px;"><h2>Model Details / 模型详情（教学演示模式）</h2><p>数据版本：V1.0-global（2026-12-26）· 软件构建版本：build v0.9.1。未标定定量输出均为教学演示假设，非实测、非工程保证，不生成置信区间。证据分级：直接证据 / 相似材料证据 / 机理类比 / 演示假设。文献中辣椒素、MBT@介孔硅仅为机理类比证据，不能证明 CA 阈值。</p><ul><li>质量平衡（物理计算）：M=100·h·ρ·w·a (µg 活性物质/cm²，按 CA 或 Cu 计），M可用=M·η，t上限=M可用/J，储量倍数 R=J×T/M可用。ISO 10890:2010 仅按质量平衡估平均释放率及最初14天累计量；ISO 15181-2 为铜释放测定，不为 CA 阈值背书。</li><li>PVC/CPVC（物理/经验）：PVC=Vp/(Vp+Vb)，CPVC=1/(1+OA·ρp/93.5)，Λ=PVC/CPVC；Λ 仅几何填充估计，抛光/浸出待核实。</li><li>沙盒雷达/航线评分（人工评分规则）：系数为演示假设，未经同体系标定；FRC 不因无释放扣分，SPC 不自动判屏障差，各技术用机理指标（释放型看通量、自抛光看磨蚀/更新、污损释放看脱附、物理辅助看覆盖区域）。</li><li>采样敏感性（Module 3D，schedule-1 精确有理数，与 core-1 分离）：至多遗漏 k 个内部分界/时点时，公共区间 B &lt; J ≤ M 是否在所有允许安排与上下界下成立；否定结果仅表示该数学判据无法保证，不判断防污有效性，J=7 为算例输入。</li><li>微胶囊：掺量 w=复合颗粒/干膜，载药率 a=CA/复合颗粒，包封率≠载药率，η=可释放比例，四者分开输入。</li></ul></section><script>window.__MODEL_DETAILS_ZH="<h2>Model Details / 模型详情（教学演示模式）</h2><p>数据版本：V1.0-global（2026-12-26）· 软件构建版本：build v0.9.1。未标定定量输出均为教学演示假设，非实测、非工程保证，不生成置信区间。证据分级：直接证据 / 相似材料证据 / 机理类比 / 演示假设。文献中辣椒素、MBT@介孔硅仅为机理类比证据，不能证明 CA 阈值。</p><ul><li>质量平衡（物理计算）：M=100·h·ρ·w·a (µg 活性物质/cm²，按 CA 或 Cu 计），M可用=M·η，t上限=M可用/J，储量倍数 R=J×T/M可用。ISO 10890:2010 仅按质量平衡估平均释放率及最初14天累计量；ISO 15181-2 为铜释放测定，不为 CA 阈值背书。</li><li>PVC/CPVC（物理/经验）：PVC=Vp/(Vp+Vb)，CPVC=1/(1+OA·ρp/93.5)，Λ=PVC/CPVC；Λ 仅几何填充估计，抛光/浸出待核实。</li><li>沙盒雷达/航线评分（人工评分规则）：系数为演示假设，未经同体系标定；FRC 不因无释放扣分，SPC 不自动判屏障差，各技术用机理指标（释放型看通量、自抛光看磨蚀/更新、污损释放看脱附、物理辅助看覆盖区域）。</li><li>采样敏感性（Module 3D，schedule-1 精确有理数，与 core-1 分离）：至多遗漏 k 个内部分界/时点时，公共区间 B &lt; J ≤ M 是否在所有允许安排与上下界下成立；否定结果仅表示该数学判据无法保证，不判断防污有效性，J=7 为算例输入。</li><li>微胶囊：掺量 w=复合颗粒/干膜，载药率 a=CA/复合颗粒，包封率≠载药率，η=可释放比例，四者分开输入。</li></ul>";window.__MODEL_DETAILS_EN="<h2>Model Details (Teaching / Demonstration Mode)</h2><p>Data version: V1.0-global (2026-12-26) · Software build: v0.9.1. Uncalibrated quantitative outputs are teaching/demonstration assumptions — not measurements, not engineering guarantees, and no confidence intervals are generated. Evidence grades: direct evidence / similar-material evidence / mechanistic analogy / demonstration assumption. Capsaicin and MBT@mesoporous-silica literature is mechanistic-analogy evidence only and cannot establish a CA threshold.</p><ul><li>Mass balance (physical calculation): M=100·h·ρ·w·a (µg active substance/cm², as CA or Cu), M usable=M·η, t upper bound=M usable/J, inventory ratio R=J×T/M usable. ISO 10890:2010 estimates average release rate and cumulative release over the first 14 days by mass balance only; ISO 15181-2 measures copper release and does not endorse a CA threshold.</li><li>PVC/CPVC (physical/empirical): PVC=Vp/(Vp+Vb), CPVC=1/(1+OA·ρp/93.5), Λ=PVC/CPVC; Λ is only a geometric filling estimate — polishing/leaching must be verified separately.</li><li>Sandbox radar / route scores (manual scoring rules): coefficients are demonstration assumptions without same-system calibration; FRC is not penalised for having no release and SPC is not automatically judged a poor barrier. Each technology uses mechanism-specific indicators (release systems: flux; self-polishing: erosion/renewal; foul-release: detachment; physical assistance: covered area).</li><li>Sampling sensitivity (Module 3D, schedule-1 exact rational arithmetic, separate from core-1): whether the common interval B &lt; J ≤ M holds across all allowed schedules and bounds when up to k interior boundaries/points are omitted; a negative result only means this mathematical criterion is not guaranteed and does not judge antifouling efficacy. J=7 is an example input.</li><li>Microcapsules: loading w=composite particles/dry film, drug loading a=CA/composite particles, encapsulation efficiency ≠ drug loading, η=releasable fraction; all four are entered separately.</li></ul>";if(window.CUR_LANG==="en"){var md=document.getElementById("model-details");if(md)md.innerHTML=window.__MODEL_DETAILS_EN;}</script><script>
 /* Module 3D — Sampling Sensitivity Analysis (schedule-1 exact rational core, separate from core-1) */
 // MarineCoatSim companion, revision 1. Exact rational arithmetic, no dependencies.
 // Inputs: decimal strings or integer fractions. Paths report times in original units.
@@ -4971,38 +4971,84 @@ const S3D_PRESETS=[["Arcachon · C1", "interval", "0,15,56,119,182", "5.6,6.3,5,
 (function(){
  const $=id=>document.getElementById(id); if(!$('c4-preset'))return;
  const en=()=>window.CUR_LANG==='en';
- let state=null;
- const T={zh:{title:'D. 采样敏感性分析 (Sampling Sensitivity Analysis)',preset:'文献预设（38 个）',kind:'观测类型',interval:'区间速率 · 按时长合并',point:'时点速率 · 线性插值',times:'时间（天，逗号分隔）',low:'下界速率',high:'上界速率',target:'目标 J',budget:'最多遗漏数 k',calc:'计算',json:'导出 JSON',custom:'自定义记录',
-  persists:'差异在所有允许安排下成立',notguar:'差异无法保证',nothresh:'无共同阈值',range:(k,a,b)=>'至多遗漏 '+k+' 个时，共同范围为 ('+a+', '+b+']。',empty:'两界之间无共同范围。',omit:'两组极值对应的遗漏日期',bAt:'B（上界速率）— ',mAt:'M（下界速率）— ',none:'无',day:'第 ',dayS:' 天',protect:'保护单个日期',already:'该判定在所有允许安排下已成立。',restored:d=>'单独保留 '+d+' 即可恢复保证（每个列出的日期单独有效）。',norestore:'保留任一单个内部分界都无法保证该判定。',stale:'输入已修改，点击计算更新结果。',check:'请检查输入。',rounded:'显示保留四位小数；导出 JSON 含精确分数、原始输入与判定。',k:'k',b:'B（开）',m:'M（闭）',p:'成立'},
- en:{title:'D. Sampling Sensitivity Analysis',preset:'Literature presets (38)',kind:'Observations',interval:'Interval rates · merge by duration',point:'Point rates · interpolate linearly',times:'Times in days (comma-separated)',low:'Lower rates',high:'Upper rates',target:'Target J',budget:'Max. omissions k',calc:'Calculate',json:'Export JSON',custom:'Custom record',
-  persists:'Disagreement persists',notguar:'Disagreement is not guaranteed',nothresh:'No common threshold',range:(k,a,b)=>'For up to '+k+' omissions, the common range is ('+a+', '+b+'].',empty:'The two bounds leave no shared range.',omit:'Dates omitted at the two limits',bAt:'B at upper rates — ',mAt:'M at lower rates — ',none:'none',day:'day ',dayS:'',protect:'Protecting one date',already:'The decision already holds across the allowed schedules.',restored:d=>'Retaining '+d+' is sufficient. Each listed date works on its own.',norestore:'No single interior date can guarantee this decision.',stale:'Inputs changed — select Calculate to update.',check:'Check the inputs.',rounded:'Display rounded to four decimal places; export for exact fractions, inputs and decisions.',k:'k',b:'B (open)',m:'M (closed)',p:'Persists'}};
+ let snap=null; // {sig, meta, result} — display/export read only this snapshot
+ const BUILD='v0.9.1';
+ const T={zh:{title:'D. 采样敏感性分析 (Sampling Sensitivity Analysis)',preset:'文献预设（38 个）',kind:'观测类型',interval:'区间速率 · 按时长合并',point:'时点速率 · 线性插值',times:'时间（天，逗号分隔）',low:'下界速率',high:'上界速率',target:'目标 J',budget:'最多遗漏数 k',calc:'计算',json:'导出 JSON',reset:'恢复默认值 (J=7, k=1)',custom:'自定义记录',yes:'是',no:'否',
+  desc:'检验：当至多遗漏 k 个内部分界/时点时，“全程平均达到目标 J、但至少一段低于 J”这一差异是否在所有允许的采样安排与上下界组合下都成立。判定为 B &lt; J ≤ M（左开右闭）；B ≥ M 时区间为空。否定结果仅表示无法保证这一数学判据成立，不能据此判断防污有效性。J=7 是算例输入。端点始终保留；目标值与上下界须同一化学口径、相同单位。独立路径：<a href="schedules/">/schedules/</a>。',
+  note:'输入逗号分隔的十进制数或分数；区间数据速率个数比日期少一个。示例速率单位 µg Cu·cm⁻²·d⁻¹，J 为数值情景（默认 7 为算例输入）。切换预设保留 J 与 k；修改任一输入后旧结果失效，须重新计算。',
+  howS:'如何解读结果',how:'每个遗漏预算下，B 是可能的最小段速率的最大值，M 是可能的全程平均的最小值。所有允许安排都出现“低段 + 平均达标”，当且仅当 B &lt; J ≤ M。区间模式下删去分界即合并相邻时段；时点模式下删去时点会改变梯形积分。两组极值的遗漏日期可能不同，不得解释为同一条实测曲线。否定结果仅表示无法保证这一数学判据成立，不能据此判断防污有效性、安全暴露或连续时间最小值。上下界仅为敏感性情景。',
+  source:'出处与许可：数值预设改编自 <a href="https://doi.org/10.1016/j.porgcoat.2024.108928" target="_blank" rel="noopener">Lagerström et al. (2025), Table 2</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）与 <a href="https://doi.org/10.1080/08927014.2013.841891" target="_blank" rel="noopener">Earley et al. (2014), Table 1</a>（<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>）。时点预设为第 1–60 天。边际限值与 ±1 SD 构成矩形敏感性情景，不带联合置信水平。本模块计算内核为 schedule-1（精确有理数），与 core-1 分离。',
+  persists:'差异在所有允许安排下成立',notguar:'差异无法保证',nothresh:'无共同阈值',range:(k,a,b)=>'至多遗漏 '+k+' 个时，共同范围为 ('+a+', '+b+']。',empty:'两界之间无共同范围。',omit:'两组极值对应的遗漏日期',bAt:'B（上界速率）— ',mAt:'M（下界速率）— ',none:'无',day:'第 ',dayS:' 天',protect:'保护单个日期',already:'该判定在所有允许安排下已成立。',restored:d=>'单独保留 '+d+' 即可恢复保证（每个列出的日期单独有效）。',norestore:'保留任一单个内部分界都无法保证该判定。',stale:'输入已修改或表单已恢复，点击计算更新结果。',check:'请检查输入。',rounded:'显示保留四位小数；导出 JSON 含精确分数、原始输入与判定。',k:'k',b:'B（开）',m:'M（闭）',p:'成立',krange:(a,b)=>'k 超出该预设允许范围（'+a+'–'+b+'），已暂停导出，请改 k 后重新计算。',mismatch:'表单与上次计算不一致，已阻止导出，请重新计算。'},
+ en:{title:'D. Sampling Sensitivity Analysis',preset:'Literature presets (38)',kind:'Observations',interval:'Interval rates · merge by duration',point:'Point rates · interpolate linearly',times:'Times in days (comma-separated)',low:'Lower rates',high:'Upper rates',target:'Target J',budget:'Max. omissions k',calc:'Calculate',json:'Export JSON',reset:'Reset defaults (J=7, k=1)',custom:'Custom record',yes:'Yes',no:'No',
+  desc:'Tests whether, when up to k interior boundaries/points are omitted, the disagreement “whole-period mean reaches target J while at least one segment falls below J” holds across every allowed schedule and lower/upper-bound combination. The criterion is B &lt; J ≤ M (open left, closed right); B ≥ M means the interval is empty. A negative result only means this mathematical criterion is not guaranteed; it does not judge antifouling efficacy. J=7 is an example input. Endpoints always stay; target and bounds must share the same chemical basis and units. Standalone path: <a href="schedules/">/schedules/</a>.',
+  note:'Enter comma-separated decimals or fractions; interval data have one fewer rate than dates. Example rates are in µg Cu·cm⁻²·d⁻¹ and J is a numerical scenario (default 7 is an example input). Switching presets preserves J and k; changing any input invalidates the previous result.',
+  howS:'How to read the results',how:'For each omission budget, B is the largest possible minimum segment rate and M is the smallest possible whole-period mean. Every admissible schedule shows a low segment with an adequate mean exactly when B &lt; J ≤ M. In interval mode a removed boundary merges adjacent periods; in point mode an omitted point changes the trapezoidal integral. The two witness omission sets may differ and must not be read as one measured curve. A negative result only means this mathematical criterion is not guaranteed; it does not judge antifouling efficacy, safe exposure, or a continuous-time minimum. Bounds are sensitivity scenarios only.',
+  source:'Source and licence: numerical presets adapted from <a href="https://doi.org/10.1016/j.porgcoat.2024.108928" target="_blank" rel="noopener">Lagerström et al. (2025), Table 2</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) and <a href="https://doi.org/10.1080/08927014.2013.841891" target="_blank" rel="noopener">Earley et al. (2014), Table 1</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>). Point presets use days 1–60. Marginal limits and ±1 SD define rectangular sensitivity scenarios without a joint confidence level. Calculation core: schedule-1 (exact rational arithmetic), separate from core-1.',
+  persists:'Disagreement persists',notguar:'Disagreement is not guaranteed',nothresh:'No common threshold',range:(k,a,b)=>'For up to '+k+' omissions, the common range is ('+a+', '+b+'].',empty:'The two bounds leave no shared range.',omit:'Dates omitted at the two limits',bAt:'B at upper rates — ',mAt:'M at lower rates — ',none:'none',day:'day ',dayS:'',protect:'Protecting one date',already:'The decision already holds across the allowed schedules.',restored:d=>'Retaining '+d+' is sufficient. Each listed date works on its own.',norestore:'No single interior date can guarantee this decision.',stale:'Inputs changed or the form was restored — select Calculate to update.',check:'Check the inputs.',rounded:'Display rounded to four decimal places; export for exact fractions, inputs and decisions.',k:'k',b:'B (open)',m:'M (closed)',p:'Persists',krange:(a,b)=>'k is outside the allowed range for this record ('+a+'–'+b+'); export paused — change k and recalculate.',mismatch:'The form no longer matches the last calculation; export blocked — please recalculate.'}};
  const dec=x=>{const a=s3dRead(x,true),v=Number(a[0])/Number(a[1]);if(!Number.isFinite(v))throw Error('Display range exceeded.');return v};
  const fmt=s=>dec(s).toFixed(4);
  const list=id=>$(id).value.split(',').map(x=>x.trim());
- function labels(){const t=en()?T.en:T.zh;$('c4-title').textContent=t.title;$('c4-l-preset').textContent=t.preset;$('c4-l-kind').textContent=t.kind;$('c4-kind').options[0].textContent=t.interval;$('c4-kind').options[1].textContent=t.point;$('c4-l-times').textContent=t.times;$('c4-l-low').textContent=t.low;$('c4-l-high').textContent=t.high;$('c4-l-target').textContent=t.target;$('c4-l-budget').textContent=t.budget;$('c4-calc').textContent=t.calc;$('c4-json').textContent=t.json;
+ const slug=n=>n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/±/g,'pm').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ function metaFor(idx,edited){
+  if(idx<0)return{presetId:'custom',presetName:'Custom record',custom:true,edited:true,sourceDoi:null,source:null,chemicalBasis:'user-specified (must match target J)',units:'µg Cu·cm⁻²·d⁻¹ (example rates); times in days',uncertaintyScenario:'custom bounds'};
+  const name=S3D_PRESETS[idx][0],point=S3D_PRESETS[idx][1]==='point';
+  return{presetId:slug(name),presetName:name,custom:false,edited:!!edited,
+   sourceDoi:point?'10.1080/08927014.2013.841891':'10.1016/j.porgcoat.2024.108928',
+   source:point?'Earley et al. (2014), Table 1 (CC BY 3.0)':'Lagerström et al. (2025), Table 2 (CC BY 4.0)',
+   chemicalBasis:point?(name.includes('dissolved')?'dissolved Cu':'total Cu'):'Cu (elemental, XRF film inventory)',
+   units:'µg Cu·cm⁻²·d⁻¹; times in days',
+   uncertaintyScenario:name.includes('marginal')?'marginal 95% limits (rectangular, no joint confidence level)':name.includes('±1 SD')?'±1 SD bounds (rectangular scenario)':'reported point values (lower = upper)'};}
+ function readForm(){
+  const idx=Number($('c4-preset').value);
+  const input={kind:$('c4-kind').value,t:list('c4-times'),lower:list('c4-low'),upper:list('c4-high'),budget:Number($('c4-budget').value)};
+  const target=$('c4-target').value.trim();
+  let edited=false;
+  if(idx>=0){const r=S3D_PRESETS[idx];edited=!(input.kind===r[1]&&input.t.join(',')===r[2]&&input.lower.join(',')===r[3]&&input.upper.join(',')===r[4]);}
+  const meta=metaFor(idx,edited);
+  const sig=JSON.stringify({preset:idx,...input,target});
+  return{idx,input,target,meta,sig};}
+ function labels(){const t=en()?T.en:T.zh;$('c4-title').textContent=t.title;$('c4-desc').innerHTML=t.desc;$('c4-note').textContent=t.note;$('c4-how-s').textContent=t.howS;$('c4-how').textContent=t.how;$('c4-source').innerHTML=t.source;$('c4-l-preset').textContent=t.preset;$('c4-l-kind').textContent=t.kind;$('c4-kind').options[0].textContent=t.interval;$('c4-kind').options[1].textContent=t.point;$('c4-l-times').textContent=t.times;$('c4-l-low').textContent=t.low;$('c4-l-high').textContent=t.high;$('c4-l-target').textContent=t.target;$('c4-l-budget').textContent=t.budget;$('c4-calc').textContent=t.calc;$('c4-json').textContent=t.json;$('c4-reset').textContent=t.reset;
   const cur=$('c4-preset').value;$('c4-preset').innerHTML='';S3D_PRESETS.forEach((r,i)=>$('c4-preset').add(new Option(r[0],i)));$('c4-preset').add(new Option(t.custom,-1));$('c4-preset').value=cur;}
- function invalidate(){state=null;$('c4-json').disabled=true;$('c4-out').textContent=(en()?T.en:T.zh).stale;$('c4-err').textContent='';}
- function show(){const t=en()?T.en:T.zh;invalidate();
-  try{const args={kind:$('c4-kind').value,t:list('c4-times'),lower:list('c4-low'),upper:list('c4-high'),budget:Number($('c4-budget').value)};
-   state=s3dAssess(args,$('c4-target').value);const rows=state.ranges,r=rows.at(-1);
-   const wit=q=>q.length?q.map(d=>t.day+d+t.dayS).join(', '):t.none;
-   $('c4-out').innerHTML='<p style="font-weight:700;font-size:1rem;">'+(r.persistent?t.persists:r.nonempty?t.notguar:t.nothresh)+'</p><p>'+(r.nonempty?t.range(r.budget,fmt(r.lowerOpen),fmt(r.upperClosed)):t.empty)+'</p>'
-    +'<table style="border-collapse:collapse;min-width:340px;font-variant-numeric:tabular-nums;"><tr><th>'+t.k+'</th><th>'+t.b+'</th><th>'+t.m+'</th><th>'+t.p+'</th></tr>'
-    +rows.map(v=>'<tr><td>'+v.budget+'</td><td>'+fmt(v.lowerOpen)+'</td><td>'+fmt(v.upperClosed)+'</td><td>'+(v.persistent?'Yes':'No')+'</td></tr>').join('')+'</table>'
-    +'<p><b>'+t.omit+'</b><br>'+t.bAt+wit(r.lowerOmissions)+'<br>'+t.mAt+wit(r.upperOmissions)+'</p>'
-    +'<p><b>'+t.protect+'</b><br>'+(state.protection.status==='already'?t.already:state.protection.status==='restored'?t.restored(state.protection.dates.map(d=>t.day+d+t.dayS).join(' / ')):t.norestore)+'</p>'
-    +'<p class="muted" style="font-size:.76rem;">'+t.rounded+'</p>';
-   $('c4-json').disabled=false;
-  }catch(e){$('c4-err').textContent=e.message;$('c4-out').textContent=t.check;}}
- function choose(){if($('c4-preset').value==='-1'){invalidate();return}
-  const r=S3D_PRESETS[Number($('c4-preset').value)];$('c4-kind').value=r[1];$('c4-times').value=r[2];$('c4-low').value=r[3];$('c4-high').value=r[4];$('c4-target').value='7';$('c4-budget').value='1';show();}
+ function invalidate(msg){snap=null;$('c4-json').disabled=true;$('c4-out').textContent=(en()?T.en:T.zh).stale;$('c4-err').textContent=msg||'';}
+ function render(){const t=en()?T.en:T.zh;if(!snap){invalidate();return}
+  const state=snap.result,rows=state.ranges,r=rows.at(-1);
+  const wit=q=>q.length?q.map(d=>t.day+d+t.dayS).join(', '):t.none;
+  $('c4-out').innerHTML='<p style="font-weight:700;font-size:1rem;">'+(r.persistent?t.persists:r.nonempty?t.notguar:t.nothresh)+'</p><p>'+(r.nonempty?t.range(r.budget,fmt(r.lowerOpen),fmt(r.upperClosed)):t.empty)+'</p>'
+   +'<table style="border-collapse:collapse;min-width:340px;font-variant-numeric:tabular-nums;"><tr><th>'+t.k+'</th><th>'+t.b+'</th><th>'+t.m+'</th><th>'+t.p+'</th></tr>'
+   +rows.map(v=>'<tr><td>'+v.budget+'</td><td>'+fmt(v.lowerOpen)+'</td><td>'+fmt(v.upperClosed)+'</td><td>'+(v.persistent?t.yes:t.no)+'</td></tr>').join('')+'</table>'
+   +'<p><b>'+t.omit+'</b><br>'+t.bAt+wit(r.lowerOmissions)+'<br>'+t.mAt+wit(r.upperOmissions)+'</p>'
+   +'<p><b>'+t.protect+'</b><br>'+(state.protection.status==='already'?t.already:state.protection.status==='restored'?t.restored(state.protection.dates.map(d=>t.day+d+t.dayS).join(' / ')):t.norestore)+'</p>'
+   +'<p class="muted" style="font-size:.76rem;">'+t.rounded+'</p>';
+  $('c4-json').disabled=false;$('c4-err').textContent='';}
+ function show(){const t=en()?T.en:T.zh;
+  try{const f=readForm();
+   const n=f.input.t.length-1,maxK=Math.min(32,n-1);
+   if(!Number.isInteger(f.input.budget)||f.input.budget<0||f.input.budget>maxK){invalidate(t.krange(0,Math.max(maxK,0)));return}
+   const result=s3dAssess(f.input,f.target);
+   snap={sig:f.sig,meta:f.meta,result};
+   render();
+  }catch(e){invalidate();$('c4-err').textContent=e.message;$('c4-out').textContent=t.check;}}
+ function choose(){const idx=Number($('c4-preset').value);
+  if(idx<0){invalidate();return}
+  const r=S3D_PRESETS[idx];$('c4-kind').value=r[1];$('c4-times').value=r[2];$('c4-low').value=r[3];$('c4-high').value=r[4];
+  show();} // J and k preserved across presets
+ function recheck(){ // history navigation / bfcache / form restore
+  try{const f=readForm();if(!snap||f.sig!==snap.sig)show();}catch(e){invalidate();}}
  labels();$('c4-preset').value=S3D_PRESETS.findIndex(r=>r[0]==='Tjärnö · C4');choose();
  $('c4-preset').addEventListener('change',choose);
  ['c4-kind','c4-times','c4-low','c4-high','c4-target','c4-budget'].forEach(id=>$(id).addEventListener('input',()=>{if(['c4-kind','c4-times','c4-low','c4-high'].includes(id))$('c4-preset').value=-1;invalidate();}));
  $('c4-calc').addEventListener('click',show);
- $('c4-json').addEventListener('click',()=>{if(!state)return;const u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='marinecoatsim-3d-sampling.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);});
- const lt=$('lang-toggle-btn');if(lt)lt.addEventListener('click',()=>setTimeout(()=>{labels();if(state)show();else invalidate();},0));
- window.__s3d={assess:s3dAssess,presets:S3D_PRESETS,show};
+ $('c4-reset').addEventListener('click',()=>{$('c4-target').value='7';$('c4-budget').value='1';show();});
+ $('c4-json').addEventListener('click',()=>{
+  if(!snap)return;
+  let f;try{f=readForm();}catch(e){invalidate((en()?T.en:T.zh).mismatch);return}
+  if(f.sig!==snap.sig){invalidate((en()?T.en:T.zh).mismatch);return} // never export stale/restored-mismatch data
+  const out={...snap.result,build:BUILD,preset:{id:snap.meta.presetId,name:snap.meta.presetName},sourceDoi:snap.meta.sourceDoi,source:snap.meta.source,chemicalBasis:snap.meta.chemicalBasis,units:snap.meta.units,uncertaintyScenario:snap.meta.uncertaintyScenario,custom:snap.meta.custom,edited:snap.meta.edited};
+  const u=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='marinecoatsim-3d-sampling.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);});
+ window.addEventListener('pageshow',()=>{recheck();setTimeout(recheck,0);setTimeout(recheck,300);});
+ window.addEventListener('popstate',()=>setTimeout(recheck,0));
+ const lt=$('lang-toggle-btn');if(lt)lt.addEventListener('click',()=>setTimeout(()=>{labels();try{const f=readForm();if(snap&&f.sig===snap.sig)render();else show();}catch(e){invalidate();}},0));
+ window.__s3d={assess:s3dAssess,presets:S3D_PRESETS,show,recheck,getSnapshot:()=>snap};
 })();
 </script>
 </body>
