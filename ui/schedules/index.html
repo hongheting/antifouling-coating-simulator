@@ -10,11 +10,11 @@
 <label>Lower rates<input id="low" required></label><label>Upper rates<input id="high" required></label>
 <p class="small">Enter comma-separated decimal values or fractions. Use one fewer rate than dates for interval data. Keep the units consistent.</p>
 <div class="pair"><label>Target J<input id="target" required value="7"></label><label>Max. omissions<input type="number" min="0" max="32" step="1" id="budget" required value="1"></label></div>
-<button type="submit">Calculate</button><button type="button" id="save" disabled>Export JSON</button><p role="alert" id="m"></p></form>
-<p class="small">For custom inputs, edit both bounds and select Calculate. Example rates in µg Cu cm⁻² d⁻¹. Endpoints always stay. The first and last rates in point mode belong to the first and last dates. Example values of J are numerical scenarios only.</p></section>
+<button type="submit">Calculate</button><button type="button" id="save" disabled>Export JSON</button><button type="button" id="reset">Reset defaults (J=7, k=1)</button><p role="alert" id="m"></p></form>
+<p class="small">For custom inputs, edit both bounds and select Calculate. Example rates in µg Cu cm⁻² d⁻¹. Endpoints always stay. The first and last rates in point mode belong to the first and last dates. J=7 is an example input only. A negative result only means the mathematical criterion B &lt; J ≤ M is not guaranteed; it does not judge antifouling efficacy. Switching presets preserves J and k.</p></section>
 <section><h2>2　Inspect the decision</h2><div id="out" aria-live="polite"></div>
 <details><summary>How to read the results</summary><p>For each omission budget, B is the largest possible minimum segment rate. M is the smallest possible whole-period mean. Every admissible schedule has a low segment and an adequate mean precisely when B &lt; J ≤ M. If B ≥ M, this interval is empty.</p><p>In interval mode, a removed boundary combines adjacent reported loads. In point mode, an omitted value changes the trapezoids. Witness dates show one set of omissions attaining each limit. Bounds describe sensitivity only. Do not infer biological efficacy, safe exposure or a continuous-time minimum.</p></details></section></article></main>
-<footer><p>Local analysis only. This standalone implementation accompanies the paper and is part of the hosted web release v0.9.0 (Module 3D). Numerical presets adapted from <a href="https://doi.org/10.1016/j.porgcoat.2024.108928">Lagerström et al. (2025), Table 2</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and <a href="https://doi.org/10.1080/08927014.2013.841891">Earley et al. (2014), Table 1</a> under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Point presets use days 1–60. Marginal limits and ±1 SD define rectangular sensitivity scenarios without a joint confidence level.</p></footer>
+<footer><p>Local analysis only. This standalone implementation accompanies the paper and is part of the hosted web release v0.9.1 (Module 3D). Numerical presets adapted from <a href="https://doi.org/10.1016/j.porgcoat.2024.108928">Lagerström et al. (2025), Table 2</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and <a href="https://doi.org/10.1080/08927014.2013.841891">Earley et al. (2014), Table 1</a> under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Point presets use days 1–60. Marginal limits and ±1 SD define rectangular sensitivity scenarios without a joint confidence level.</p></footer>
 <script>
 // MarineCoatSim companion, revision 1. Exact rational arithmetic, no dependencies.
 // Inputs: decimal strings or integer fractions. Paths report times in original units.
@@ -90,16 +90,36 @@ function assess(input,target){
 const presets=[["Arcachon · C1", "interval", "0,15,56,119,182", "5.6,6.3,5,3.2", "5.6,6.3,5,3.2"], ["Arcachon · C1 · marginal limits", "interval", "0,15,56,119,182", "4.8,5.5,2.8,0.1", "6.4,7.1,7.2,6.3"], ["Arcachon · C2", "interval", "0,15,56,119,182", "8,8.7,5.7,0.2", "8,8.7,5.7,0.2"], ["Arcachon · C2 · marginal limits", "interval", "0,15,56,119,182", "7,5.6,3,-2.6", "9,11.8,8.4,3"], ["Arcachon · C3", "interval", "0,15,56,119,182", "8.6,10.7,9.5,1.4", "8.6,10.7,9.5,1.4"], ["Arcachon · C3 · marginal limits", "interval", "0,15,56,119,182", "8,8.4,7.2,-1.8", "9.2,13,11.8,4.6"], ["Arcachon · C4", "interval", "0,15,56,119,182", "25.1,24.8,24.4,10.3", "25.1,24.8,24.4,10.3"], ["Arcachon · C4 · marginal limits", "interval", "0,15,56,119,182", "19.8,19.9,18.6,0.1", "30.4,29.7,30.2,20.5"], ["Arcachon · C5", "interval", "0,15,56,119,182", "6.5,34.1,15.2,20.5", "6.5,34.1,15.2,20.5"], ["Arcachon · C5 · marginal limits", "interval", "0,15,56,119,182", "0.4,22.9,7.7,15", "12.6,45.3,22.7,26"], ["Hundested · C1", "interval", "0,14,56,119,182", "1.4,5.5,3.9,1.6", "1.4,5.5,3.9,1.6"], ["Hundested · C1 · marginal limits", "interval", "0,14,56,119,182", "1.3,4.5,2.9,0.7", "1.5,6.5,4.9,2.5"], ["Hundested · C2", "interval", "0,14,56,119,182", "3.6,5.5,5.5,0.2", "3.6,5.5,5.5,0.2"], ["Hundested · C2 · marginal limits", "interval", "0,14,56,119,182", "2.4,5,4.8,-0.6", "4.8,6,6.2,1"], ["Hundested · C3", "interval", "0,14,56,119,182", "4,5.9,6.2,1.3", "4,5.9,6.2,1.3"], ["Hundested · C3 · marginal limits", "interval", "0,14,56,119,182", "3,4.7,4.5,-0.9", "5,7.1,7.9,3.5"], ["Hundested · C4", "interval", "0,14,56,119,182", "6.6,22.7,14.3,8.4", "6.6,22.7,14.3,8.4"], ["Hundested · C4 · marginal limits", "interval", "0,14,56,119,182", "4.8,21,12,4.8", "8.4,24.4,16.6,12"], ["Hundested · C5", "interval", "0,14,56,119,182", "0,14.1,21.9,13.4", "0,14.1,21.9,13.4"], ["Hundested · C5 · marginal limits", "interval", "0,14,56,119,182", "0,9.4,18.4,11.6", "0,18.8,25.4,15.2"], ["Tjärnö · C1", "interval", "0,14,56,119,182", "2.6,3.7,4.6,3.2", "2.6,3.7,4.6,3.2"], ["Tjärnö · C1 · marginal limits", "interval", "0,14,56,119,182", "1.9,2.4,3.2,2", "3.3,5,6,4.4"], ["Tjärnö · C2", "interval", "0,14,56,119,182", "3.7,5.6,5.6,1", "3.7,5.6,5.6,1"], ["Tjärnö · C2 · marginal limits", "interval", "0,14,56,119,182", "1.3,4.6,4.2,-3.3", "6.1,6.6,7,5.3"], ["Tjärnö · C3", "interval", "0,14,56,119,182", "6.3,5.2,4.6,2.3", "6.3,5.2,4.6,2.3"], ["Tjärnö · C3 · marginal limits", "interval", "0,14,56,119,182", "5.7,4.1,3.3,0.2", "6.9,6.3,5.9,4.4"], ["Tjärnö · C4", "interval", "0,14,56,119,182", "9.4,19.6,14.6,3.9", "9.4,19.6,14.6,3.9"], ["Tjärnö · C4 · marginal limits", "interval", "0,14,56,119,182", "2.6,14.6,11.2,1", "16.2,24.6,18,6.8"], ["Tjärnö · C5", "interval", "0,14,56,119,182", "0,3.3,15.8,15.7", "0,3.3,15.8,15.7"], ["Tjärnö · C5 · marginal limits", "interval", "0,14,56,119,182", "0,-0.5,11.1,9", "0,7.1,20.5,22.4"], ["Epoxy · dissolved", "point", "1,2,3,5,7,15,30,45,60", "36.1,32.6,43.9,38.2,42.9,10.2,3.09,4.47,2.95", "36.1,32.6,43.9,38.2,42.9,10.2,3.09,4.47,2.95"], ["Epoxy · dissolved · ±1 SD", "point", "1,2,3,5,7,15,30,45,60", "24.3,24.6,34,33.78,29.3,6.76,2.7,4,2.49", "47.9,40.6,53.8,42.62,56.5,13.64,3.48,4.94,3.41"], ["Epoxy · total", "point", "1,2,3,5,7,15,30,45,60", "37,34.7,46.4,41.3,46.7,11.5,3.37,5.65,3.45", "37,34.7,46.4,41.3,46.7,11.5,3.37,5.65,3.45"], ["Epoxy · total · ±1 SD", "point", "1,2,3,5,7,15,30,45,60", "26.8,24.5,37.37,35.76,35.4,7.9,3.06,4.34,2.65", "47.2,44.9,55.43,46.84,58,15.1,3.68,6.96,4.25"], ["Ablative · dissolved", "point", "1,2,3,5,7,15,30,45,60", "20.6,35.6,46.6,43.7,37.3,11.1,3.02,3.47,3.7", "20.6,35.6,46.6,43.7,37.3,11.1,3.02,3.47,3.7"], ["Ablative · dissolved · ±1 SD", "point", "1,2,3,5,7,15,30,45,60", "17.06,18.5,30.3,35.93,36.09,6.69,2.52,2.49,2.62", "24.14,52.7,62.9,51.47,38.51,15.51,3.52,4.45,4.78"], ["Ablative · total", "point", "1,2,3,5,7,15,30,45,60", "21.2,37.4,50.6,44.1,39.1,13.3,3.97,4.21,4.02", "21.2,37.4,50.6,44.1,39.1,13.3,3.97,4.21,4.02"], ["Ablative · total · ±1 SD", "point", "1,2,3,5,7,15,30,45,60", "18.28,19.7,31.9,38.54,36.78,7.24,2.35,3.11,3.18", "24.12,55.1,69.3,49.66,41.42,19.36,5.59,5.31,4.86"]]
 const $=id=>document.getElementById(id)
 for(const [i,r] of presets.entries())$('preset').add(new Option(r[0],i))
-let state
+$('preset').add(new Option('Custom record',-1))
+let snap=null
+const BUILD='v0.9.1'
 const dec=x=>{const a=read(x,true),v=Number(a[0])/Number(a[1]);if(!Number.isFinite(v))throw Error("Display range exceeded. Try simpler fractions.");return v}
 const fmt=s=>dec(s).toFixed(4)
 const list=id=>$(id).value.split(',').map(x=>x.trim())
-function invalidate(){$('save').disabled=true;$('out').textContent='Select Calculate to update the results.';$('m').textContent=''}
+const slug=n=>n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/±/g,'pm').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+function metaFor(idx,edited){
+ if(idx<0)return{presetId:'custom',presetName:'Custom record',custom:true,edited:true,sourceDoi:null,source:null,chemicalBasis:'user-specified (must match target J)',units:'µg Cu·cm⁻²·d⁻¹ (example rates); times in days',uncertaintyScenario:'custom bounds'}
+ const name=presets[idx][0],point=presets[idx][1]==='point'
+ return{presetId:slug(name),presetName:name,custom:false,edited:!!edited,
+  sourceDoi:point?'10.1080/08927014.2013.841891':'10.1016/j.porgcoat.2024.108928',
+  source:point?'Earley et al. (2014), Table 1 (CC BY 3.0)':'Lagerström et al. (2025), Table 2 (CC BY 4.0)',
+  chemicalBasis:point?(name.includes('dissolved')?'dissolved Cu':'total Cu'):'Cu (elemental, XRF film inventory)',
+  units:'µg Cu·cm⁻²·d⁻¹; times in days',
+  uncertaintyScenario:name.includes('marginal')?'marginal 95% limits (rectangular, no joint confidence level)':name.includes('±1 SD')?'±1 SD bounds (rectangular scenario)':'reported point values (lower = upper)'}}
+function readForm(){
+ const idx=Number($('preset').value)
+ const input={kind:$('kind').value,t:list('times'),lower:list('low'),upper:list('high'),budget:Number($('budget').value)}
+ const target=$('target').value.trim()
+ let edited=false
+ if(idx>=0){const r=presets[idx];edited=!(input.kind===r[1]&&input.t.join(',')===r[2]&&input.lower.join(',')===r[3]&&input.upper.join(',')===r[4])}
+ return{idx,input,target,meta:metaFor(idx,edited),sig:JSON.stringify({preset:idx,...input,target})}}
+function invalidate(msg){snap=null;$('save').disabled=true;$('out').textContent='Inputs changed or the form was restored — select Calculate to update the results.';$('m').textContent=msg||''}
 function show(){
- invalidate()
  try{
-  const args={kind:$('kind').value,t:list('times'),lower:list('low'),upper:list('high'),budget:Number($('budget').value)}
-  state=assess(args,$('target').value)
+  const f=readForm(),n=f.input.t.length-1,maxK=Math.min(32,n-1)
+  if(!Number.isInteger(f.input.budget)||f.input.budget<0||f.input.budget>maxK){invalidate('k is outside the allowed range for this record (0–'+Math.max(maxK,0)+'); export paused — change k and recalculate.');return}
+  const state=assess(f.input,f.target)
+  snap={sig:f.sig,meta:f.meta,result:state}
   const rows=state.ranges,r=rows.at(-1),J=dec(state.target),values=[J,...rows.flatMap(v=>[dec(v.lowerOpen),dec(v.upperClosed)])]
   const a=Math.min(...values),b=Math.max(...values),x=v=>65+355*(v-a)/(b-a||1)
   let H=rows.length*26+36
@@ -107,19 +127,31 @@ function show(){
    let y=32+26*i,l=x(dec(v.lowerOpen)),u=x(dec(v.upperClosed)),c=v.persistent?'#006d68':'#526679'
    return '<text x="3" y="'+(y+4)+'" font-size="13">k = '+i+'</text>'+(v.nonempty?'<line x1="'+l+'" x2="'+u+'" y1="'+y+'" y2="'+y+'" stroke="'+c+'" stroke-width="3"/><circle cx="'+l+'" cy="'+y+'" r="4" fill="white" stroke="'+c+'" stroke-width="2"/><circle cx="'+u+'" cy="'+y+'" r="4" fill="'+c+'"/>':'<text x="65" y="'+(y+4)+'" fill="#78491c" font-size="13">Empty interval</text>')}).join('')+'</svg>'
   const witness=q=>q.length?'day '+q.join(', '):'none'
-  $('out').innerHTML='<p id="headline" class="'+(r.persistent?'':'weak')+'">'+(r.persistent?'Disagreement persists':r.nonempty?'Disagreement is not guaranteed':'No common threshold')+'</p><p>For up to '+r.budget+' omissions, '+(r.nonempty?'the common range is ('+fmt(r.lowerOpen)+', '+fmt(r.upperClosed)+'].':'the two bounds leave no shared range.')+'</p><div class="scroll">'+picture+'<table><tr><th>k</th><th>B (open)</th><th>M (closed)</th><th>Persists</th></tr>'+rows.map(v=>'<tr><td>'+v.budget+'</td><td>'+fmt(v.lowerOpen)+'</td><td>'+fmt(v.upperClosed)+'</td><td>'+(v.persistent?'Yes':'No')+'</td></tr>').join('')+'</table></div><p id="detail"><b>Dates omitted at the two limits</b><br>B at upper rates — '+witness(r.lowerOmissions)+'<br>M at lower rates — '+witness(r.upperOmissions)+'</p><p class="small">The two schedules may differ. Display rounded to four decimal places. Export for exact fractions, inputs and decisions.</p>'
+  $('out').innerHTML='<p id="headline" class="'+(r.persistent?'':'weak')+'">'+(r.persistent?'Disagreement persists':r.nonempty?'Disagreement is not guaranteed':'No common threshold')+'</p><p>For up to '+r.budget+' omissions, '+(r.nonempty?'the common range is ('+fmt(r.lowerOpen)+', '+fmt(r.upperClosed)+'].':'the two bounds leave no shared range.')+'</p><div class="scroll">'+picture+'<table><tr><th>k</th><th>B (open)</th><th>M (closed)</th><th>Persists</th></tr>'+rows.map(v=>'<tr><td>'+v.budget+'</td><td>'+fmt(v.lowerOpen)+'</td><td>'+fmt(v.upperClosed)+'</td><td>'+(v.persistent?'Yes':'No')+'</td></tr>').join('')+'</table></div><p id="detail"><b>Dates omitted at the two limits</b><br>B at upper rates — '+witness(r.lowerOmissions)+'<br>M at lower rates — '+witness(r.upperOmissions)+'</p><p class="small">The two schedules may differ. A negative result only means this mathematical criterion is not guaranteed; it does not judge antifouling efficacy. Display rounded to four decimal places. Export for exact fractions, inputs and decisions.</p>'
   const plan=state.protection
   $('out').innerHTML+='<p><b>Protecting one date</b><br>'+(plan.status==='already'?'The decision already holds across the allowed schedules.':plan.status==='restored'?'Retaining '+plan.dates.map(d=>'day '+d).join(' or ')+' is sufficient. Each listed date works on its own.':'No single interior date can guarantee this decision.')+'</p>'
-  $('save').disabled=false
- }catch(e){$('m').textContent=e.message;$('out').textContent='Check the inputs.'}
+  $('save').disabled=false;$('m').textContent=''
+ }catch(e){invalidate();$('m').textContent=e.message;$('out').textContent='Check the inputs.'}
 }
 function choose(){
- if($('preset').value==="-1"){invalidate();return}
- const [name,kind,t,lo,hi]=presets[Number($('preset').value)]
- $('kind').value=kind;$('times').value=t;$('low').value=lo;$('high').value=hi;$('target').value='7';$('budget').value='1';show()
+ const idx=Number($('preset').value)
+ if(idx<0){invalidate();return}
+ const [name,kind,t,lo,hi]=presets[idx]
+ $('kind').value=kind;$('times').value=t;$('low').value=lo;$('high').value=hi;show() // J and k preserved
 }
-$('preset').add(new Option('Custom record',-1))
-$('form').oninput=e=>{if(['kind','times','low','high'].includes(e.target.id))$('preset').value=-1;invalidate()};$('form').onsubmit=e=>{e.preventDefault();show()}
-$('save').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})), a=document.createElement('a');a.href=url;a.download='sampling-schedule.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
-$('preset').onchange=choose;$('preset').value=presets.findIndex(r=>r[0]==='Tjärnö · C4');choose()
+function recheck(){try{const f=readForm();if(!snap||f.sig!==snap.sig)show()}catch(e){invalidate()}}
+$('form').oninput=e=>{if(['kind','times','low','high'].includes(e.target.id))$('preset').value=-1;invalidate()}
+$('form').onsubmit=e=>{e.preventDefault();show()}
+$('reset').onclick=()=>{$('target').value='7';$('budget').value='1';show()}
+$('save').onclick=()=>{
+ if(!snap)return
+ let f;try{f=readForm()}catch(e){invalidate('The form no longer matches the last calculation; export blocked — please recalculate.');return}
+ if(f.sig!==snap.sig){invalidate('The form no longer matches the last calculation; export blocked — please recalculate.');return}
+ const out={...snap.result,build:BUILD,preset:{id:snap.meta.presetId,name:snap.meta.presetName},sourceDoi:snap.meta.sourceDoi,source:snap.meta.source,chemicalBasis:snap.meta.chemicalBasis,units:snap.meta.units,uncertaintyScenario:snap.meta.uncertaintyScenario,custom:snap.meta.custom,edited:snap.meta.edited}
+ const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'})), a=document.createElement('a');a.href=url;a.download='sampling-schedule.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+$('preset').onchange=choose
+window.addEventListener('pageshow',()=>{recheck();setTimeout(recheck,0);setTimeout(recheck,300)})
+window.addEventListener('popstate',()=>setTimeout(recheck,0))
+window.__s3d={assess,presets,show,recheck,getSnapshot:()=>snap}
+$('preset').value=presets.findIndex(r=>r[0]==='Tjärnö · C4');choose()
 </script></html>
