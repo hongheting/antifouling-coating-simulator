@@ -3,6 +3,31 @@
 All notable changes to MarineCoatSim. The **web version** is versioned
 independently of the desktop/mobile installers (still v0.6.0).
 
+## [v0.9.1] - 2026-12-31 — Module 3D form-restore/export integrity fix (web)
+
+- Fixed browser back/forward form-restore mismatch in Module 3D
+  (workbench and /schedules/): calculation saves a normalized full
+  input snapshot (preset, kind, times, bounds, J, k, units/scenario,
+  source) and display/export read only that snapshot; input change,
+  preset switch or calculation failure invalidates the old result;
+  pageshow/history navigation re-checks and recomputes from the
+  current form; export re-reads and compares the full form against
+  the snapshot and blocks on mismatch.
+- Preset switching now preserves user J and k (explicit reset to
+  J=7, k=1 added); out-of-range k shows the allowed range and pauses
+  export.
+- JSON export keeps existing numeric fields/precision and adds web
+  build, stable preset ID/name, source DOI, chemical basis, units,
+  uncertainty scenario, and custom/edited flags; both entries agree.
+- i18n completed for 3D (English description/hints/source/
+  interpretation; Chinese result table 是/否）; negative result
+  stated as mathematical criterion not guaranteed, not antifouling
+  efficacy; J=7 labelled example input. Homepage/model details now
+  state 3D is online; Cite/BibTeX synced to v0.9.1 with fixed
+  release link, frozen v0.8.2 baseline retained.
+- Data **V1.0-global**, **core-1** and schedule-1 formulas unchanged.
+  Frozen v0.8.2/v0.8.8/v0.9.0 tags untouched. Web only.
+
 ## [v0.9.0] - 2026-12-30 — Module 3D sampling sensitivity analysis (web)
 
 - New Module 3D — Sampling Sensitivity Analysis after 3C
