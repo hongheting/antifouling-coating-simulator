@@ -1,7 +1,7 @@
 # MarineCoatSim · Antifouling Coating Simulator
 
 [![Live demo](https://img.shields.io/badge/live%20demo-simulator.jassyhong.top-0a8f9c)](https://simulator.jassyhong.top)
-[![Web panel](https://img.shields.io/badge/web%20panel-v0.8.8-1f6feb)](https://simulator.jassyhong.top)
+[![Web panel](https://img.shields.io/badge/web%20panel-v0.9.0-1f6feb)](https://simulator.jassyhong.top)
 [![Desktop / Android](https://img.shields.io/badge/installers-v0.6.0-8b949e)](https://github.com/hongheting/antifouling-coating-simulator/releases/tag/v0.6.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/hongheting/antifouling-coating-simulator?style=social)](https://github.com/hongheting/antifouling-coating-simulator/stargazers)
@@ -42,11 +42,11 @@ There is no single magic optimum. The usual path is sandbox or Track A → Track
 
 ## Formulation sandbox
 
-First-class module on the **Interactive simulator** tab (web panel v0.8.8). Move the dose controls and the panel redraws three linked views:
+First-class module on the **Interactive simulator** tab (web panel v0.9.0). Move the dose controls and the panel redraws three linked views:
 
 1. **Dose–response sandbox** — resin family, active filler loading, dispersant level, DFT, and substrate. You get a five-axis radar (adhesion, release continuity, smoothness, barrier, static antifouling), an agglomeration / roughness risk, and the nearest Track A slot.
 2. **Route–speed–idle coupler** — pick one of 12 corridors, then vary steaming speed, port-idle share, docking cycle, and optional UV-C or ultrasound. Technology classes are re-ranked as a *relative fit* under the GCB growth–adhesion frame.
-3. **Engineering calculators** — ISO 10890 / CEPE mass-balance leaching life and minimum DFT, plus PVC/CPVC, volume solids, and theoretical spreading rate. Module 3 deep links open the workbench directly: [`#calc-3a`](https://simulator.jassyhong.top/#calc-3a) (active inventory), [`#calc-3b`](https://simulator.jassyhong.top/#calc-3b) (PVC/CPVC), [`#calc-3c`](https://simulator.jassyhong.top/#calc-3c) (paired copper loss). 3A interval scenarios are named and judged from the actual bounds — η only (default for D1/D2), h and ρ each ±2% only, all seven inputs ±2%, fixed, or custom — and results/exports carry the substance unit (µg CA/cm² or µg Cu/cm²; flux µg CA·cm⁻²·d⁻¹ or µg Cu·cm⁻²·d⁻¹).
+3. **Engineering calculators** — ISO 10890 / CEPE mass-balance leaching life and minimum DFT, plus PVC/CPVC, volume solids, and theoretical spreading rate. Module 3 deep links open the workbench directly: [`#calc-3a`](https://simulator.jassyhong.top/#calc-3a) (active inventory), [`#calc-3b`](https://simulator.jassyhong.top/#calc-3b) (PVC/CPVC), [`#calc-3c`](https://simulator.jassyhong.top/#calc-3c) (paired copper loss). [`#calc-3d`](https://simulator.jassyhong.top/#calc-3d) (sampling sensitivity analysis; standalone at [`/schedules/`](https://simulator.jassyhong.top/schedules/)). 3A interval scenarios are named and judged from the actual bounds — η only (default for D1/D2), h and ρ each ±2% only, all seven inputs ±2%, fixed, or custom — and results/exports carry the substance unit (µg CA/cm² or µg Cu/cm²; flux µg CA·cm⁻²·d⁻¹ or µg Cu·cm⁻²·d⁻¹).
 
 Every sandbox output is tagged **framework inference / model envelope**. It is a screening picture for formulators, not an ISO 4624 pull-off report, an HPLC flux, or a dry-dock inspection. The live panel’s formulation sandbox is shown below.
 
@@ -122,13 +122,13 @@ More images: [`docs/screenshots/en/`](docs/screenshots/en/).
 
 | Platform | What you get |
 |---|---|
-| **Web v0.8.8** | Live panel at [simulator.jassyhong.top](https://simulator.jassyhong.top). Static nginx image `coating-simulator-web:0.8.8` (`web/`). Chinese / English toggle in the header. The **frozen SCI-paper baseline remains v0.8.2** (see below) |
+| **Web v0.9.0** | Live panel at [simulator.jassyhong.top](https://simulator.jassyhong.top). Static nginx image `coating-simulator-web:0.9.0` (`web/`). Chinese / English toggle in the header. The **frozen SCI-paper baseline remains v0.8.2** (see below) |
 | **Windows 0.6.0** | Electron installer and portable build. Same family of UI as the phone app, plus signed UI hot-update (Ed25519; unsigned bundles are rejected). [Release](https://github.com/hongheting/antifouling-coating-simulator/releases/tag/v0.6.0) |
 | **Android 0.6.0** | Capacitor APK on the same release |
 | **iOS** | Capacitor project in `mobile/`. A signed build needs Xcode on a Mac; there is no App Store binary in v0.6.0 |
 | **WeChat miniprogram** | `miniprogram/` tool build: data bundled, offline, no user-generated posts. Route page includes an offline canvas sketch map |
 
-The **web panel is v0.8.8** (paper baseline frozen at v0.8.2). Desktop and Android **installers stay at v0.6.0** and have **not** been synchronised with the web versions; do not cite the installers as v0.8.2/v0.8.3/v0.8.8.
+The **web panel is v0.9.0** (paper baseline frozen at v0.8.2). Desktop and Android **installers stay at v0.6.0** and have **not** been synchronised with the web versions; do not cite the installers as v0.8.2/v0.8.3/v0.8.8/v0.9.0.
 
 [Setup `.exe`](https://github.com/hongheting/antifouling-coating-simulator/releases/download/v0.6.0/AntifoulingCoatingSimulator-0.6.0-setup-x64.exe) · [Portable `.exe`](https://github.com/hongheting/antifouling-coating-simulator/releases/download/v0.6.0/AntifoulingCoatingSimulator-0.6.0-portable-x64.exe) · [APK](https://github.com/hongheting/antifouling-coating-simulator/releases/download/v0.6.0/coating-simulator-0.6.0.apk)
 
@@ -158,8 +158,8 @@ python3 ui/rebuild-snapshot.py
 Build context is the **repository root** (the image copies only `ui/index.html`, `ui/data-snapshot.js`, and `ui/world-land.js`):
 
 ```bash
-docker build --platform linux/amd64 -f web/Dockerfile -t coating-simulator-web:0.8.8 .
-docker run --rm -p 8080:8080 -e PORT=8080 coating-simulator-web:0.8.8
+docker build --platform linux/amd64 -f web/Dockerfile -t coating-simulator-web:0.9.0 .
+docker run --rm -p 8080:8080 -e PORT=8080 coating-simulator-web:0.9.0
 curl -s http://127.0.0.1:8080/health
 ```
 

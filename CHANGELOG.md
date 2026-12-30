@@ -3,6 +3,27 @@
 All notable changes to MarineCoatSim. The **web version** is versioned
 independently of the desktop/mobile installers (still v0.6.0).
 
+## [v0.9.0] - 2026-12-30 — Module 3D sampling sensitivity analysis (web)
+
+- New Module 3D — Sampling Sensitivity Analysis after 3C
+  (`#calc-3d`, standalone path `/schedules/`): tests whether the
+  "full-exposure mean meets target J while at least one interval
+  falls below J" discrepancy persists when up to k interior sampling
+  boundaries/time points are omitted, over all admissible schedules
+  and bound combinations. Decision B < J ≤ M (left-open,
+  right-closed); empty when B ≥ M. 38 literature presets
+  (Lagerström et al. 2025, CC BY 4.0; Earley et al. 2014,
+  CC BY 3.0), exact-rational schedule-1 core separate from core-1,
+  protection status (already/restored/none) with omitted dates for
+  both extremes, JSON export with exact fractions, input-change
+  invalidation, zh/en toggle.
+- Benchmarks: Tjärnö C4, J=7, k=1 => (9.25, 11.65], protection
+  day 119; k=0 => (3.90, 11.65]; Ablative dissolved ±1 SD, J=7,
+  k=2 extremes omit 30/45 and 5/7 days.
+- Data **V1.0-global** and calculation **core-1** unchanged.
+  Frozen SCI-paper baseline remains **v0.8.2** (tag/Release/source
+  untouched). Web only; installers remain v0.6.0.
+
 ## [v0.8.8] - 2026-12-29 — module 3 desktop layout, endpoint warning (web)
 
 - Module 3 desktop layout: 3A/3B now share the full content width
